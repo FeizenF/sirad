@@ -316,7 +316,7 @@ export default function DosenLowonganDetailPage() {
                       </span>
                       <span>
                         <span className="font-medium text-slate-700">{item.nama}</span>
-                        <span className="ml-1 text-xs text-slate-400">
+                        <span className="ml-1 text-xs text-slate-500">
                           ({item.wajib ? 'wajib' : 'opsional'})
                         </span>
                       </span>

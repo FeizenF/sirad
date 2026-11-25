@@ -533,7 +533,7 @@ export default function PendaftaranDetailPage() {
                 <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-slate-600">
                   {pendaftaran.pengumuman.isi}
                 </p>
-                <p className="mt-3 text-xs text-slate-400">
+                <p className="mt-3 text-xs text-slate-500">
                   Dipublikasikan {formatDateTime(pendaftaran.pengumuman.published_at)}
                 </p>
               </CardBody>

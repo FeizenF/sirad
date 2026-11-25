@@ -266,7 +266,7 @@ export default function LaporanPage() {
           )}
         </Card>
 
-        <p className="mt-4 text-xs text-slate-400">
+        <p className="mt-4 text-xs text-slate-500">
           Laporan dihasilkan otomatis dari data pendaftaran, penilaian, dan keputusan akhir
           admin. Gunakan tombol cetak untuk mencetak atau menyimpan sebagai PDF.
         </p>

@@ -37,7 +37,7 @@ export default function Pagination({ page = 1, pages = 1, total, perPage, onChan
         </button>
         {pageWindow(page, pages).map((item, index) =>
           item === '...' ? (
-            <span key={`ellipsis-${index}`} className="px-1 text-xs text-slate-400">
+            <span key={`ellipsis-${index}`} className="px-1 text-xs text-slate-500">
               …
             </span>
           ) : (

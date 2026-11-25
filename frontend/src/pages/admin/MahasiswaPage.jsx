@@ -158,12 +158,12 @@ export default function MahasiswaPage() {
                         <div className="min-w-[180px]">
                           <p className="font-semibold text-slate-800">{item.nama}</p>
                           <p className="text-xs text-slate-500">{item.nim}</p>
-                          <p className="text-xs text-slate-400">{item.email}</p>
+                          <p className="text-xs text-slate-500">{item.email}</p>
                         </div>
                       </TD>
                       <TD>
                         <p className="text-sm text-slate-700">{item.program_studi}</p>
-                        <p className="text-xs text-slate-400">{item.fakultas || '-'}</p>
+                        <p className="text-xs text-slate-500">{item.fakultas || '-'}</p>
                       </TD>
                       <TD className="text-center text-sm">{item.semester}</TD>
                       <TD className="text-center text-sm font-semibold text-slate-800">
@@ -448,7 +448,7 @@ function MahasiswaFormModal({ open, onClose, mahasiswa, onSaved }) {
           />
         )}
         {mahasiswa && (
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500">
             Terakhir diperbarui: {formatDate(mahasiswa.created_at, { short: true })}
           </p>
         )}

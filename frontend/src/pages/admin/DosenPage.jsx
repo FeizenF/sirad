@@ -155,7 +155,7 @@ export default function DosenPage() {
                         <div className="min-w-[180px]">
                           <p className="font-semibold text-slate-800">{item.nama}</p>
                           <p className="text-xs text-slate-500">{item.nidn}</p>
-                          <p className="text-xs text-slate-400">{item.email}</p>
+                          <p className="text-xs text-slate-500">{item.email}</p>
                         </div>
                       </TD>
                       <TD className="text-sm">{item.program_studi}</TD>

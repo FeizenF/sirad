@@ -90,7 +90,7 @@ export default function AuthLayout({
           )}
         </div>
 
-        <div className="relative px-12 pb-10 text-xs text-slate-400">
+        <div className="relative px-12 pb-10 text-xs text-slate-300">
           © {new Date().getFullYear()} SIRAD. Sistem Informasi Rekrutmen Asisten Dosen.
         </div>
       </div>

@@ -141,7 +141,7 @@ export default function HasilSeleksiPage() {
                         {pengumuman?.isi ||
                           'Pengumuman hasil seleksi telah dipublikasikan.'}
                       </p>
-                      <p className="mt-3 text-xs text-slate-400">
+                      <p className="mt-3 text-xs text-slate-500">
                         Dipublikasikan{' '}
                         {pengumuman?.published_at
                           ? formatDateTime(pengumuman.published_at)

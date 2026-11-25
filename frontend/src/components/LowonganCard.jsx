@@ -18,7 +18,7 @@ export default function LowonganCard({ lowongan, to, footer }) {
         <h3 className="mt-4 line-clamp-2 text-base font-bold leading-snug text-slate-900 transition group-hover:text-brand-700">
           {lowongan.judul}
         </h3>
-        <p className="mt-1 text-xs font-medium text-slate-400">
+        <p className="mt-1 text-xs font-medium text-slate-500">
           {lowongan.kode_lowongan}
         </p>
         <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-500">

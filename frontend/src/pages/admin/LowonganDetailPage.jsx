@@ -223,7 +223,7 @@ export default function LowonganDetailPage() {
           </p>
           <p className="mt-2 text-2xl font-bold text-slate-900">
             {lowongan.kuota}
-            <span className="ml-2 text-sm font-semibold text-slate-400">
+            <span className="ml-2 text-sm font-semibold text-slate-500">
               sisa {lowongan.sisa_kuota ?? '-'}
             </span>
           </p>

@@ -115,7 +115,7 @@ function SidebarLink({ item, onNavigate }) {
           'group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
           isActive
             ? 'bg-white/10 text-white shadow-sm ring-1 ring-white/10'
-            : 'text-slate-400 hover:bg-white/5 hover:text-white',
+            : 'text-slate-300 hover:bg-white/5 hover:text-white',
         )
       }
     >
@@ -124,7 +124,7 @@ function SidebarLink({ item, onNavigate }) {
           <Icon
             className={cn(
               'h-4.5 w-4.5 shrink-0 transition',
-              isActive ? 'text-white' : 'text-slate-500 group-hover:text-slate-300',
+              isActive ? 'text-white' : 'text-slate-400 group-hover:text-white',
             )}
           />
           <span className="truncate">{item.label}</span>
@@ -160,7 +160,7 @@ function Sidebar({ menu, open, onClose, user }) {
               <span className="block text-sm font-bold tracking-wide text-white">
                 SIRAD
               </span>
-              <span className="block text-[10px] font-medium text-slate-400">
+              <span className="block text-2xs font-medium text-slate-300">
                 Rekrutmen Asisten Dosen
               </span>
             </span>
@@ -197,7 +197,7 @@ function Sidebar({ menu, open, onClose, user }) {
               <p className="truncate text-sm font-semibold text-white">
                 {user?.nama}
               </p>
-              <p className="truncate text-xs text-slate-400">
+              <p className="truncate text-xs text-slate-500">
                 {ROLE_LABELS[user?.role] || 'Pengguna'}
               </p>
             </div>
@@ -343,7 +343,7 @@ export default function DashboardLayout() {
           <Outlet />
         </main>
 
-        <footer className="mx-auto max-w-7xl px-4 pb-8 text-xs text-slate-400 sm:px-6 lg:px-8 no-print">
+        <footer className="mx-auto max-w-7xl px-4 pb-8 text-xs text-slate-500 sm:px-6 lg:px-8 no-print">
           © {new Date().getFullYear()} SIRAD — Sistem Informasi Rekrutmen Asisten Dosen
         </footer>
       </div>

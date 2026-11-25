@@ -327,7 +327,7 @@ export default function AdminDashboard() {
         ))}
       </div>
 
-      <p className="mt-6 text-xs text-slate-400">
+      <p className="mt-6 text-xs text-slate-500">
         Data ditampilkan secara langsung dari database. Gunakan menu{' '}
         <Link to="/admin/users" className={buttonClasses({ variant: 'ghost', size: 'xs' })}>
           Akun Pengguna

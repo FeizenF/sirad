@@ -187,12 +187,12 @@ export default function PublicLayout() {
                 </span>
                 <div>
                   <p className="text-base font-bold text-white">SIRAD</p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-300">
                     Sistem Informasi Rekrutmen Asisten Dosen
                   </p>
                 </div>
               </div>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-300">
                 Platform terintegrasi untuk mengelola publikasi lowongan,
                 pendaftaran, verifikasi berkas, seleksi, penilaian dosen, hingga
                 pengumuman hasil rekrutmen asisten dosen.
@@ -225,7 +225,7 @@ export default function PublicLayout() {
             </div>
             <div>
               <p className="text-sm font-semibold text-white">Kontak</p>
-              <ul className="mt-3 space-y-2 text-sm text-slate-400">
+              <ul className="mt-3 space-y-2 text-sm text-slate-300">
                 <li>Bagian Akademik</li>
                 <li>Gedung Rektorat, Lantai 2</li>
                 <li>akademik@kampus.ac.id</li>
@@ -233,7 +233,7 @@ export default function PublicLayout() {
               </ul>
             </div>
           </div>
-          <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-slate-300 sm:flex-row sm:items-center sm:justify-between">
             <p>© {new Date().getFullYear()} SIRAD. Seluruh hak cipta dilindungi.</p>
             <p>Sistem Informasi Rekrutmen Asisten Dosen</p>
           </div>
