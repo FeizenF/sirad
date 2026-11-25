@@ -130,10 +130,13 @@ export default function RegisterPage() {
         </span>
       }
     >
-      <div className="surface p-5 sm:p-8">
-
-        <div>
-          <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+      <div>
+        <div className="border-b border-slate-200 pb-5">
+          <div className="flex items-center gap-2">
+            <span className="h-3 w-0.5 bg-brand-600" aria-hidden="true" />
+            <span className="eyebrow">Pendaftaran akun mahasiswa</span>
+          </div>
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900">
             Buat akun mahasiswa
           </h2>
           <p className="mt-1 text-sm text-slate-500">
@@ -181,7 +184,7 @@ export default function RegisterPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword((value) => !value)}
-                className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-800"
+                className="mt-2 inline-flex items-center gap-1 py-1 text-xs font-medium text-slate-600 hover:text-slate-900"
               >
                 {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                 {showPassword ? 'Sembunyikan' : 'Tampilkan'} password
@@ -199,7 +202,7 @@ export default function RegisterPage() {
             />
           </div>
 
-          <div className="border-t border-slate-100 pt-5">
+          <div className="border-t border-slate-200 pt-5">
             <p className="mb-4 text-sm font-semibold text-slate-800">Data Akademik</p>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Input
@@ -273,7 +276,7 @@ export default function RegisterPage() {
             />
           </div>
 
-          <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-slate-500">
               Sudah punya akun?{' '}
               <Link to="/login" className="font-semibold text-brand-600 hover:underline">

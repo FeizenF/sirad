@@ -76,31 +76,31 @@ export default function LowonganDetailPublikPage() {
               <p className="whitespace-pre-line text-sm leading-relaxed text-slate-600">
                 {lowongan.deskripsi}
               </p>
-              <div className="mt-6 grid grid-cols-1 gap-4 border-t border-slate-100 pt-5 sm:grid-cols-3">
-                <div className="rounded-xl bg-slate-50 p-3">
-                  <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                    <CalendarDays className="h-3.5 w-3.5" />
+              <div className="mt-6 grid grid-cols-1 divide-y divide-slate-200 border-y border-slate-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                <div className="px-0 py-3 sm:px-4 sm:first:pl-0">
+                  <p className="flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-[0.12em] text-slate-500">
+                    <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
                     Mulai
                   </p>
-                  <p className="mt-1 text-sm font-semibold text-slate-800">
+                  <p className="mt-1 text-sm font-semibold text-slate-900">
                     {formatDate(lowongan.periode_mulai)}
                   </p>
                 </div>
-                <div className="rounded-xl bg-slate-50 p-3">
-                  <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                    <CalendarDays className="h-3.5 w-3.5" />
+                <div className="px-0 py-3 sm:px-4">
+                  <p className="flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-[0.12em] text-slate-500">
+                    <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
                     Selesai
                   </p>
-                  <p className="mt-1 text-sm font-semibold text-slate-800">
+                  <p className="mt-1 text-sm font-semibold text-slate-900">
                     {formatDate(lowongan.periode_selesai)}
                   </p>
                 </div>
-                <div className="rounded-xl bg-slate-50 p-3">
-                  <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                    <Users className="h-3.5 w-3.5" />
+                <div className="px-0 py-3 sm:px-4">
+                  <p className="flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-[0.12em] text-slate-500">
+                    <Users className="h-3.5 w-3.5" aria-hidden="true" />
                     Kuota
                   </p>
-                  <p className="mt-1 text-sm font-semibold text-slate-800">
+                  <p className="mt-1 text-sm font-semibold text-slate-900">
                     {lowongan.kuota} orang
                   </p>
                 </div>
@@ -116,9 +116,9 @@ export default function LowonganDetailPublikPage() {
             />
             <CardBody>
               {lowongan.persyaratan?.length ? (
-                <ul className="space-y-3">
+                <ul className="divide-y divide-slate-200 border-t border-slate-200">
                   {lowongan.persyaratan.map((item) => (
-                    <li key={item.id} className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/50 p-3.5">
+                    <li key={item.id} className="flex items-start gap-3 py-3.5">
                       <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-emerald-600" />
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
@@ -148,17 +148,15 @@ export default function LowonganDetailPublikPage() {
         <div className="space-y-6">
           <Card>
             <CardBody>
-              <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
-                  <GraduationCap className="h-5 w-5" />
-                </span>
+              <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
+                <GraduationCap className="h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
                 <div>
                   <p className="text-xs text-slate-500">Program studi</p>
                   <p className="text-sm font-semibold text-slate-900">{lowongan.program_studi}</p>
                 </div>
               </div>
 
-              <div className="mt-4 rounded-xl border border-slate-100 bg-slate-50/60 p-3 text-xs leading-relaxed text-slate-600">
+              <div className="mt-4 border-l-2 border-brand-500 bg-slate-50 px-3 py-2.5 text-xs leading-relaxed text-slate-600">
                 {lowongan.berjalan
                   ? 'Pendaftaran sedang dibuka. Pastikan profil akademik Anda sudah lengkap sebelum mendaftar.'
                   : 'Periode pendaftaran lowongan ini telah berakhir.'}

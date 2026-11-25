@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { GraduationCap, LogIn, Menu, UserPlus, X } from 'lucide-react'
+import { ArrowRight, GraduationCap, LogIn, Menu, UserPlus, X } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { buttonClasses } from '../components/ui/Button'
 import { cn } from '../utils/format'
@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { label: 'Keunggulan', to: '/#keunggulan' },
 ]
 
-function NavbarLink({ item, onClick }) {
+function NavbarLink({ item, onClick, mobile = false }) {
   const location = useLocation()
   if (item.to.startsWith('/#')) {
     const hash = item.to.slice(1)
@@ -27,7 +27,11 @@ function NavbarLink({ item, onClick }) {
       <a
         href={item.to}
         onClick={handleClick}
-        className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+        className={
+          mobile
+            ? 'block border-b border-slate-100 py-3 text-sm font-medium text-slate-700'
+            : 'border-b-2 border-transparent py-2 text-sm font-medium text-slate-600 transition hover:border-slate-300 hover:text-slate-900'
+        }
       >
         {item.label}
       </a>
@@ -39,15 +43,49 @@ function NavbarLink({ item, onClick }) {
       onClick={onClick}
       className={({ isActive }) =>
         cn(
-          'rounded-lg px-3 py-2.5 text-sm font-medium transition',
+          mobile
+            ? 'block border-b border-slate-100 py-3 text-sm font-medium transition'
+            : 'border-b-2 py-2 text-sm font-medium transition',
           isActive
-            ? 'bg-brand-50 text-brand-700'
-            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+            ? mobile
+              ? 'text-brand-700'
+              : 'border-brand-600 text-brand-700'
+            : mobile
+              ? 'text-slate-700'
+              : 'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900',
         )
       }
     >
       {item.label}
     </NavLink>
+  )
+}
+
+function Wordmark({ light = false }) {
+  return (
+    <span className="flex items-center gap-2.5">
+      <span
+        className={cn(
+          'flex h-8 w-8 items-center justify-center border',
+          light ? 'border-white/25 text-white' : 'border-navy-800 bg-navy-800 text-white',
+        )}
+      >
+        <GraduationCap className="h-4.5 w-4.5" aria-hidden="true" />
+      </span>
+      <span className="leading-tight">
+        <span
+          className={cn(
+            'block text-base font-semibold tracking-tight',
+            light ? 'text-white' : 'text-slate-900',
+          )}
+        >
+          SIRAD
+        </span>
+        <span className={cn('block text-2xs', light ? 'text-slate-300' : 'text-slate-500')}>
+          Rekrutmen Asisten Dosen
+        </span>
+      </span>
+    </span>
   )
 }
 
@@ -73,23 +111,13 @@ export default function PublicLayout() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy-800 text-white shadow-sm">
-              <GraduationCap className="h-5 w-5" />
-            </span>
-            <span className="leading-tight">
-              <span className="block text-base font-bold tracking-tight text-slate-900">
-                SIRAD
-              </span>
-              <span className="block text-2xs font-medium text-slate-500">
-                Rekrutmen Asisten Dosen
-              </span>
-            </span>
+          <Link to="/" className="rounded-sm" aria-label="SIRAD, ke beranda">
+            <Wordmark />
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav className="hidden items-center gap-6 lg:flex" aria-label="Navigasi utama">
             {NAV_LINKS.map((item) => (
               <NavbarLink key={item.label} item={item} />
             ))}
@@ -99,6 +127,7 @@ export default function PublicLayout() {
             {user ? (
               <Link to={`/${user.role}`} className={buttonClasses({ size: 'sm' })}>
                 Dashboard
+                <ArrowRight className="h-4 w-4" />
               </Link>
             ) : (
               <>
@@ -119,7 +148,7 @@ export default function PublicLayout() {
 
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center border border-slate-300 text-slate-600 lg:hidden"
             onClick={() => setMobileOpen((value) => !value)}
             aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'}
             aria-expanded={mobileOpen}
@@ -129,16 +158,17 @@ export default function PublicLayout() {
         </div>
 
         {mobileOpen && (
-          <div className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-slate-100 bg-white lg:hidden">
-            <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4">
+          <div className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-slate-200 bg-white lg:hidden">
+            <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
               {NAV_LINKS.map((item) => (
                 <NavbarLink
                   key={item.label}
                   item={item}
+                  mobile
                   onClick={() => setMobileOpen(false)}
                 />
               ))}
-              <div className="mt-3 flex flex-col gap-2 border-t border-slate-100 pt-3">
+              <div className="flex flex-col gap-2 py-4">
                 {user ? (
                   <button
                     type="button"
@@ -177,55 +207,33 @@ export default function PublicLayout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-slate-200 bg-navy-800 text-slate-300">
+      <footer className="border-t-2 border-brand-600 bg-navy-800 text-slate-300">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
-            <div className="md:col-span-2">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white">
-                  <GraduationCap className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-base font-bold text-white">SIRAD</p>
-                  <p className="text-xs text-slate-300">
-                    Sistem Informasi Rekrutmen Asisten Dosen
-                  </p>
-                </div>
-              </div>
+          <div className="grid gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
+            <div>
+              <Wordmark light />
               <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-300">
-                Platform terintegrasi untuk mengelola publikasi lowongan,
-                pendaftaran, verifikasi berkas, seleksi, penilaian dosen, hingga
-                pengumuman hasil rekrutmen asisten dosen.
+                Platform rekrutmen asisten dosen untuk mengelola lowongan,
+                pendaftaran, verifikasi berkas, penilaian, dan pengumuman hasil
+                dalam satu alur kerja.
               </p>
             </div>
             <div>
-              <p className="text-sm font-semibold text-white">Navigasi</p>
-              <ul className="mt-3 space-y-2 text-sm">
-                <li>
-                  <Link to="/" className="transition hover:text-white">
-                    Beranda
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/lowongan" className="transition hover:text-white">
-                    Lowongan
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/login" className="transition hover:text-white">
-                    Masuk
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/register" className="transition hover:text-white">
-                    Registrasi
-                  </Link>
-                </li>
+              <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-white">
+                Navigasi
+              </p>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                <li><Link to="/" className="transition hover:text-white">Beranda</Link></li>
+                <li><Link to="/lowongan" className="transition hover:text-white">Lowongan</Link></li>
+                <li><Link to="/login" className="transition hover:text-white">Masuk</Link></li>
+                <li><Link to="/register" className="transition hover:text-white">Registrasi</Link></li>
               </ul>
             </div>
             <div>
-              <p className="text-sm font-semibold text-white">Kontak</p>
-              <ul className="mt-3 space-y-2 text-sm text-slate-300">
+              <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-white">
+                Kontak akademik
+              </p>
+              <ul className="mt-4 space-y-2.5 text-sm">
                 <li>Bagian Akademik</li>
                 <li>Gedung Rektorat, Lantai 2</li>
                 <li>akademik@kampus.ac.id</li>
@@ -233,7 +241,7 @@ export default function PublicLayout() {
               </ul>
             </div>
           </div>
-          <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-slate-300 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-slate-300 sm:flex-row sm:items-center sm:justify-between">
             <p>© {new Date().getFullYear()} SIRAD. Seluruh hak cipta dilindungi.</p>
             <p>Sistem Informasi Rekrutmen Asisten Dosen</p>
           </div>

@@ -90,17 +90,21 @@ export default function LoginPage() {
         },
       ]}
     >
-      <div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+      <div className="border-b border-slate-200 pb-5">
+        <div className="flex items-center gap-2">
+          <span className="h-3 w-0.5 bg-brand-600" aria-hidden="true" />
+          <span className="eyebrow">Akses sistem</span>
+        </div>
+        <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900">
           Masuk ke akun Anda
         </h2>
-        <p className="mt-1.5 text-sm text-slate-500">
+        <p className="mt-1.5 text-sm text-slate-600">
           Gunakan email dan password yang telah terdaftar untuk melanjutkan.
         </p>
       </div>
 
       {error && (
-        <div className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="mt-5 border-l-2 border-red-500 bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -134,7 +138,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() => setShowPassword((value) => !value)}
-            className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-slate-500 transition hover:text-slate-800"
+            className="mt-2 inline-flex items-center gap-1 py-1 text-xs font-medium text-slate-600 transition hover:text-slate-900"
           >
             {showPassword ? (
               <>
@@ -166,10 +170,10 @@ export default function LoginPage() {
         </Link>
       </p>
 
-      <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="mt-8 border-t border-slate-200 pt-5">
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-4 w-4 text-brand-600" />
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
             Akun demo pengujian
           </p>
         </div>
@@ -179,7 +183,7 @@ export default function LoginPage() {
               key={account.role}
               type="button"
               onClick={() => setForm({ email: account.email, password: account.password })}
-              className="flex w-full items-center justify-between gap-3 rounded-lg border border-slate-100 bg-slate-50/60 px-3 py-2 text-left transition hover:border-brand-200 hover:bg-brand-50/50"
+              className="flex w-full items-center justify-between gap-3 border-b border-slate-200 px-3 py-2.5 text-left transition hover:bg-slate-50"
             >
               <span>
                 <span className="block text-xs font-semibold text-slate-800">

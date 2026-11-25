@@ -3,8 +3,8 @@ import { ArrowLeft, GraduationCap } from 'lucide-react'
 import { cn } from '../utils/format'
 
 /**
- * Shared authentication shell so login and registration feel like one flow.
- * `items` accepts { icon, title, text } or { title, text } (rendered with a step number).
+ * Shared authentication shell. The navy panel reads like an information sheet,
+ * not a decorative split-screen: a short statement followed by numbered steps.
  */
 export default function AuthLayout({
   badge,
@@ -17,39 +17,29 @@ export default function AuthLayout({
   className,
 }) {
   return (
-    <div className={cn('flex min-h-screen bg-slate-50', className)}>
-      <div className="relative hidden w-1/2 overflow-hidden bg-navy-800 lg:flex lg:flex-col lg:justify-between">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.35),transparent_55%)]"
-        />
-        <div className="absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-brand-600/20 blur-3xl" />
+    <div className={cn('flex min-h-screen bg-white', className)}>
+      <div className="relative hidden w-[42%] flex-col justify-between border-r border-slate-200 bg-navy-800 px-10 py-10 text-white lg:flex xl:px-14">
+        <Link to="/" className="inline-flex items-center gap-2.5" aria-label="SIRAD, ke beranda">
+          <span className="flex h-8 w-8 items-center justify-center border border-white/25">
+            <GraduationCap className="h-4.5 w-4.5" aria-hidden="true" />
+          </span>
+          <span className="leading-tight">
+            <span className="block text-base font-semibold">SIRAD</span>
+            <span className="block text-2xs text-slate-300">Rekrutmen Asisten Dosen</span>
+          </span>
+        </Link>
 
-        <div className="relative px-12 pt-12">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-3 rounded-xl transition hover:opacity-90"
-          >
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-white">
-              <GraduationCap className="h-6 w-6" aria-hidden="true" />
-            </span>
-            <span>
-              <span className="block text-lg font-bold text-white">SIRAD</span>
-              <span className="block text-xs text-slate-300">
-                Rekrutmen Asisten Dosen
-              </span>
-            </span>
-          </Link>
-        </div>
-
-        <div className="relative px-12">
+        <div className="py-12">
           {badge && (
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-brand-100">
-              {BadgeIcon && <BadgeIcon className="h-3.5 w-3.5" aria-hidden="true" />}
-              {badge}
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="h-3 w-0.5 bg-brand-400" aria-hidden="true" />
+              <span className="text-2xs font-semibold uppercase tracking-[0.18em] text-brand-300">
+                {BadgeIcon && <BadgeIcon className="mr-1.5 inline h-3.5 w-3.5" aria-hidden="true" />}
+                {badge}
+              </span>
+            </div>
           )}
-          <h1 className="mt-6 text-3xl font-bold leading-tight text-white xl:text-4xl">
+          <h1 className="mt-5 max-w-md text-2xl font-semibold leading-snug tracking-tight xl:text-3xl">
             {title}
           </h1>
           {description && (
@@ -59,59 +49,54 @@ export default function AuthLayout({
           )}
 
           {items.length > 0 && (
-            <div className="mt-9 space-y-4">
+            <ol className="mt-9 max-w-md divide-y divide-white/15 border-y border-white/15">
               {items.map((item, index) => {
                 const Icon = item.icon
                 return (
-                  <div key={item.title} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-brand-100">
-                      {Icon ? (
-                        <Icon className="h-4.5 w-4.5" aria-hidden="true" />
-                      ) : (
-                        <span className="text-xs font-bold">{index + 1}</span>
-                      )}
+                  <li key={item.title} className="flex gap-3 py-3.5">
+                    <span className="w-6 shrink-0 font-mono text-xs text-brand-300">
+                      {String(index + 1).padStart(2, '0')}
                     </span>
-                    <div>
-                      <p className="text-sm font-semibold text-white">{item.title}</p>
-                      <p className="mt-0.5 text-xs leading-relaxed text-slate-300">
-                        {item.text}
+                    <div className="min-w-0">
+                      <p className="flex items-center gap-2 text-sm font-medium text-white">
+                        {Icon && <Icon className="h-4 w-4 text-slate-300" aria-hidden="true" />}
+                        {item.title}
                       </p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-slate-300">{item.text}</p>
                     </div>
-                  </div>
+                  </li>
                 )
               })}
-            </div>
+            </ol>
           )}
 
           {note && (
-            <div className="mt-8 rounded-xl border border-white/10 bg-white/5 p-4 text-xs leading-relaxed text-slate-200">
+            <div className="mt-6 border-l-2 border-brand-400 pl-4 text-xs leading-relaxed text-slate-200">
               {note}
             </div>
           )}
         </div>
 
-        <div className="relative px-12 pb-10 text-xs text-slate-300">
+        <p className="text-xs text-slate-300">
           © {new Date().getFullYear()} SIRAD. Sistem Informasi Rekrutmen Asisten Dosen.
-        </div>
+        </p>
       </div>
 
-      <div className="flex w-full flex-col px-4 py-10 sm:px-8 lg:w-1/2 lg:px-16 xl:px-24">
-        <div className="mx-auto my-auto w-full max-w-md">
-          <div className="mb-8 flex items-center justify-between lg:hidden">
-            <Link to="/" className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy-800 text-white">
-                <GraduationCap className="h-5 w-5" aria-hidden="true" />
+      <div className="flex w-full flex-col px-4 py-10 sm:px-8 lg:w-[58%] lg:px-14 xl:px-20">
+        <div className="mx-auto my-auto w-full max-w-lg">
+          <div className="mb-10 flex items-center justify-between lg:hidden">
+            <Link to="/" className="inline-flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center border border-navy-800 bg-navy-800 text-white">
+                <GraduationCap className="h-4.5 w-4.5" aria-hidden="true" />
               </span>
-              <span>
-                <span className="block text-base font-bold text-slate-900">SIRAD</span>
-                <span className="block text-2xs text-slate-500">
-                  Rekrutmen Asisten Dosen
-                </span>
+              <span className="leading-tight">
+                <span className="block text-base font-semibold text-slate-900">SIRAD</span>
+                <span className="block text-2xs text-slate-500">Rekrutmen Asisten Dosen</span>
               </span>
             </Link>
             <Link
               to="/"
-              className="inline-flex items-center gap-1 rounded-lg px-1 text-xs font-semibold text-slate-500 transition hover:text-slate-800"
+              className="inline-flex items-center gap-1 rounded-sm px-1 py-1 text-xs font-medium text-slate-500 transition hover:text-slate-900"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Beranda
