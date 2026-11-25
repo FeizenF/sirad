@@ -112,10 +112,10 @@ function SidebarLink({ item, onNavigate }) {
       onClick={onNavigate}
       className={({ isActive }) =>
         cn(
-          'group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
+          'group flex items-center gap-3 border-l-2 px-3 py-2.5 text-sm font-medium transition',
           isActive
-            ? 'bg-white/10 text-white shadow-sm ring-1 ring-white/10'
-            : 'text-slate-300 hover:bg-white/5 hover:text-white',
+            ? 'border-brand-400 bg-white/10 text-white'
+            : 'border-transparent text-slate-300 hover:bg-white/5 hover:text-white',
         )
       }
     >
@@ -153,8 +153,8 @@ function Sidebar({ menu, open, onClose, user }) {
       >
         <div className="flex h-16 items-center justify-between gap-3 border-b border-white/10 px-5">
           <Link to={`/${user?.role || 'mahasiswa'}`} className="flex min-w-0 items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white">
-              <GraduationCap className="h-5 w-5" />
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/25 text-white">
+              <GraduationCap className="h-4.5 w-4.5" />
             </span>
             <span className="min-w-0 leading-tight">
               <span className="block text-sm font-bold tracking-wide text-white">
@@ -191,7 +191,7 @@ function Sidebar({ menu, open, onClose, user }) {
         </nav>
 
         <div className="border-t border-white/10 p-4">
-          <div className="flex items-center gap-3 rounded-xl bg-white/5 p-3">
+          <div className="flex items-center gap-3 border-t border-white/10 pt-3">
             <Avatar name={user?.nama} size="sm" tone="navy" />
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-white">
@@ -234,7 +234,7 @@ function ProfileMenu() {
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white py-1.5 pl-1.5 pr-2.5 transition hover:bg-slate-50"
+        className="flex items-center gap-2 rounded-md border border-slate-200 bg-white py-1.5 pl-1.5 pr-2.5 transition hover:bg-slate-50"
         aria-expanded={open}
       >
         <Avatar name={user?.nama} size="sm" />
@@ -250,7 +250,7 @@ function ProfileMenu() {
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-64 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card animate-scale-in">
+        <div className="absolute right-0 z-50 mt-2 w-64 overflow-hidden rounded-md border border-slate-200 bg-white shadow-lg animate-scale-in">
           <div className="border-b border-slate-100 px-4 py-3">
             <p className="truncate text-sm font-semibold text-slate-900">
               {user?.nama}

@@ -3,333 +3,339 @@ import {
   ArrowRight,
   Award,
   Briefcase,
-  CalendarDays,
+  CalendarClock,
   ClipboardCheck,
+  Clock3,
   FileText,
-  GraduationCap,
-  Megaphone,
-  TrendingUp,
   Users,
 } from 'lucide-react'
 import useApi from '../../hooks/useApi'
 import { adminService } from '../../services/adminService'
-import StatCard from '../../components/ui/StatCard'
 import DashboardHero from '../../components/ui/DashboardHero'
-import { Card, CardBody, CardHeader } from '../../components/ui/Card'
+import { buttonClasses } from '../../components/ui/Button'
+import { StatusBadge } from '../../components/ui/Badge'
 import { Table, TBody, TD, TH, THead, TR, TableWrapper } from '../../components/ui/Table'
-import { LowonganStatusBadge, StatusBadge } from '../../components/ui/Badge'
-import EmptyState from '../../components/ui/EmptyState'
 import ErrorState from '../../components/ui/ErrorState'
 import { PageLoader } from '../../components/ui/Loading'
-import { buttonClasses } from '../../components/ui/Button'
-import { cn, formatDate, formatNumber, STATUS_META } from '../../utils/format'
+import { cn, formatDate, formatDateTime, formatNumber } from '../../utils/format'
+
+const PIPELINE = [
+  { status: 'menunggu_verifikasi', label: 'Menunggu verifikasi' },
+  { status: 'lolos_administrasi', label: 'Lolos administrasi' },
+  { status: 'dalam_proses_seleksi', label: 'Dalam seleksi' },
+  { status: 'lulus', label: 'Lulus' },
+]
+
+function ScheduleRow({ item, overdue }) {
+  return (
+    <li
+      className={cn(
+        'grid gap-1 border-l-2 py-3 pl-3',
+        overdue ? 'border-amber-500' : 'border-brand-600',
+      )}
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-sm font-medium text-slate-900">{item.mahasiswa_nama || '-'}</span>
+        <span className={cn(
+          'rounded border px-1.5 py-0.5 text-2xs font-medium',
+          overdue ? 'border-amber-200 bg-amber-50 text-amber-700' : 'border-brand-200 bg-brand-50 text-brand-700',
+        )}>
+          {overdue ? 'Terlewat' : 'Terjadwal'}
+        </span>
+      </div>
+      <p className="text-xs text-slate-600">{item.lowongan_judul || '-'}</p>
+      <p className="mt-0.5 text-xs text-slate-500">
+        {formatDateTime(item.jadwal)} · {item.tahap || 'Seleksi'}
+      </p>
+    </li>
+  )
+}
 
 export default function AdminDashboard() {
   const { data, loading, error, reload } = useApi(() => adminService.dashboard(), [])
+  const { data: seleksiData } = useApi(
+    () => adminService.seleksi({ per_page: 20 }),
+    [],
+  )
 
-  if (loading) return <PageLoader label="Memuat dashboard admin..." />
+  if (loading) return <PageLoader label="Memuat workspace administrator..." />
   if (error) return <ErrorState message={error.message} onRetry={reload} />
 
   const ringkasan = data?.ringkasan || {}
   const distribution = data?.status_distribution || []
   const recent = data?.recent_pendaftaran || []
   const lowongan = data?.lowongan_terbaru || []
-  const bulanan = data?.pendaftar_bulanan || []
-  const totalStatus = distribution.reduce((sum, item) => sum + item.jumlah, 0)
-  const maxBulanan = Math.max(...bulanan.map((item) => item.jumlah), 1)
+  const count = (status) =>
+    distribution.find((item) => item.status === status)?.jumlah || 0
+
+  const pending = count('menunggu_verifikasi')
+  const inSelection = count('lolos_administrasi') + count('dalam_proses_seleksi')
+  const queue = recent.filter((item) =>
+    ['menunggu_verifikasi', 'berkas_tidak_lengkap'].includes(item.status),
+  )
+  const schedules = (seleksiData?.items || []).filter(
+    (item) => item.status !== 'selesai' && item.status !== 'dibatalkan',
+  )
+  const now = Date.now()
+  const upcoming = schedules.filter(
+    (item) => new Date(item.jadwal).getTime() >= now,
+  )
+  const overdue = schedules.filter(
+    (item) => new Date(item.jadwal).getTime() < now,
+  )
+  const agenda = [...overdue, ...upcoming].slice(0, 5)
 
   return (
     <div>
       <DashboardHero
-        eyebrow="Panel Administrator"
-        icon={ClipboardCheck}
-        title="Ringkasan Rekrutmen"
-        description="Pantau seluruh proses rekrutmen asisten dosen, mulai dari pendaftaran, verifikasi berkas, seleksi, hingga pengumuman hasil."
+        eyebrow="Workspace Administrator"
+        title="Kondisi rekrutmen saat ini"
+        description="Pantau antrean verifikasi, jadwal seleksi, dan beban proses rekrutmen. Bagian yang memerlukan tindakan ditampilkan lebih awal."
       >
-        <Link
-          to="/admin/pendaftaran"
-          className={buttonClasses({ variant: 'onNavy' })}
-        >
-          <FileText className="h-4 w-4" />
-          Verifikasi Pendaftaran
+        <Link to="/admin/pendaftaran" className={buttonClasses({ size: 'sm' })}>
+          <ClipboardCheck className="h-4 w-4" />
+          Verifikasi pendaftaran
         </Link>
-        <Link
-          to="/admin/lowongan"
-          className={buttonClasses({ variant: 'onNavy-ghost' })}
-        >
+        <Link to="/admin/lowongan" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
           <Briefcase className="h-4 w-4" />
-          Kelola Lowongan
+          Kelola lowongan
         </Link>
       </DashboardHero>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        <StatCard
-          icon={Users}
-          label="Total Mahasiswa"
-          value={formatNumber(ringkasan.total_mahasiswa)}
-          hint="Akun mahasiswa terdaftar"
-          tone="brand"
-        />
-        <StatCard
-          icon={GraduationCap}
-          label="Total Dosen"
-          value={formatNumber(ringkasan.total_dosen)}
-          hint="Dosen penilai terdaftar"
-          tone="navy"
-        />
-        <StatCard
-          icon={Briefcase}
-          label="Lowongan Aktif"
-          value={formatNumber(ringkasan.lowongan_aktif)}
-          hint="Periode pendaftaran sedang dibuka"
-          tone="info"
-        />
-        <StatCard
-          icon={FileText}
-          label="Total Pendaftar"
-          value={formatNumber(ringkasan.total_pendaftar)}
-          hint="Seluruh pendaftaran masuk"
-          tone="warning"
-        />
-        <StatCard
-          icon={Award}
-          label="Dinyatakan Lulus"
-          value={formatNumber(ringkasan.total_lulus)}
-          hint="Hasil seleksi selesai"
-          tone="success"
-        />
-        <StatCard
-          icon={TrendingUp}
-          label="Pendaftar Bulan Ini"
-          value={formatNumber(ringkasan.pendaftar_bulan_ini)}
-          hint="Pendaftaran pada bulan berjalan"
-          tone="brand"
-        />
+      <div className="metric-strip grid-cols-2 lg:grid-cols-4">
+        <div className="metric-cell">
+          <span className="metric-label">Total pendaftar</span>
+          <p className="metric-value">{formatNumber(ringkasan.total_pendaftar)}</p>
+        </div>
+        <div className="metric-cell">
+          <span className="metric-label">Lowongan aktif</span>
+          <p className="metric-value">{formatNumber(ringkasan.lowongan_aktif)}</p>
+        </div>
+        <div className="metric-cell">
+          <span className="metric-label">Menunggu verifikasi</span>
+          <p className="metric-value">{formatNumber(pending)}</p>
+        </div>
+        <div className="metric-cell">
+          <span className="metric-label">Dalam seleksi</span>
+          <p className="metric-value">{formatNumber(inSelection)}</p>
+        </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <CardHeader
-            title="Tren Pendaftar"
-            description="Jumlah pendaftaran pada enam bulan terakhir."
-            icon={TrendingUp}
-          />
-          <CardBody>
-            {bulanan.length === 0 ? (
-              <p className="text-sm text-slate-500">Belum ada data pendaftaran.</p>
+      <section className="mt-8">
+        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 pb-3">
+          <div>
+            <p className="eyebrow">Recruitment pipeline</p>
+            <h2 className="mt-1 text-base font-semibold text-slate-900">Posisi pendaftar dalam alur</h2>
+          </div>
+          <span className="text-xs text-slate-500">
+            {formatNumber(ringkasan.total_pendaftar)} pendaftaran tercatat
+          </span>
+        </div>
+        <div className="grid grid-cols-2 divide-x divide-y divide-slate-200 border-x border-b border-slate-200 sm:grid-cols-4 sm:divide-y-0">
+          {PIPELINE.map((stage) => (
+            <div key={stage.status} className="min-w-0 px-4 py-4">
+              <p className="truncate text-xs text-slate-600">{stage.label}</p>
+              <p className="mt-1.5 text-xl font-semibold tracking-tight text-slate-900">
+                {formatNumber(count(stage.status))}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div className="min-w-0 space-y-10">
+          <section>
+            <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 pb-3">
+              <div>
+                <p className="eyebrow">Pending verification</p>
+                <h2 className="mt-1 text-base font-semibold text-slate-900">Antrean pemeriksaan berkas</h2>
+              </div>
+              <Link
+                to="/admin/pendaftaran"
+                className="-my-1 py-1 text-xs font-medium text-brand-600 hover:underline"
+              >
+                Buka semua pendaftaran
+              </Link>
+            </div>
+            {queue.length === 0 ? (
+              <p className="border-b border-slate-200 py-5 text-sm text-slate-500">
+                Tidak ada pendaftaran yang menunggu verifikasi saat ini.
+              </p>
             ) : (
-              <div className="flex h-52 items-end gap-3 sm:gap-5">
-                {bulanan.map((item) => (
-                  <div key={item.label} className="flex min-w-0 flex-1 flex-col items-center gap-2">
-                    <span className="text-xs font-semibold text-slate-700">
-                      {item.jumlah}
-                    </span>
-                    <div className="flex w-full flex-1 items-end">
-                      <div
-                        className="w-full rounded-t-lg bg-brand-500/80 transition hover:bg-brand-600"
-                        style={{
-                          height: `${Math.max((item.jumlah / maxBulanan) * 100, item.jumlah > 0 ? 6 : 2)}%`,
-                        }}
-                        title={`${item.label}: ${item.jumlah} pendaftar`}
-                      />
+              <div className="divide-y divide-slate-200 border-b border-slate-200">
+                {queue.map((item) => (
+                  <Link
+                    key={item.id}
+                    to={`/admin/pendaftaran/${item.id}`}
+                    className="flex flex-col gap-2 py-4 transition-colors hover:bg-slate-50 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-slate-900">
+                        {item.mahasiswa?.nama || '-'}
+                        <span className="ml-2 font-mono text-2xs text-slate-500">
+                          {item.mahasiswa?.nim}
+                        </span>
+                      </p>
+                      <p className="mt-1 truncate text-xs text-slate-600">
+                        {item.lowongan?.judul || '-'}
+                      </p>
                     </div>
-                    <span className="w-full text-center text-[10px] leading-tight text-slate-500 sm:text-[11px]">
-                      {item.label}
-                    </span>
-                  </div>
+                    <div className="flex shrink-0 items-center gap-3">
+                      <StatusBadge status={item.status} />
+                      <ArrowRight className="h-4 w-4 text-slate-300" aria-hidden="true" />
+                    </div>
+                  </Link>
                 ))}
               </div>
             )}
-          </CardBody>
-        </Card>
+          </section>
 
-        <Card>
-          <CardHeader title="Distribusi Status" icon={ClipboardCheck} />
-          <CardBody className="space-y-3">
-            {totalStatus === 0 ? (
-              <p className="text-sm text-slate-500">Belum ada pendaftaran.</p>
-            ) : (
-              distribution.map((item) => {
-                const percent = Math.round((item.jumlah / totalStatus) * 100)
-                const meta = STATUS_META[item.status] || { tone: 'neutral' }
-                return (
-                  <div key={item.status}>
-                    <div className="mb-1 flex items-center justify-between gap-2 text-xs">
-                      <span className="truncate text-slate-600">{item.label}</span>
-                      <span className="font-semibold text-slate-800">{item.jumlah}</span>
-                    </div>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-slate-100">
-                      <div
-                        className={cn(
-                          'h-full rounded-full',
-                          meta.tone === 'success'
-                            ? 'bg-emerald-500'
-                            : meta.tone === 'danger'
-                              ? 'bg-red-500'
-                              : meta.tone === 'warning'
-                                ? 'bg-amber-500'
-                                : meta.tone === 'brand'
-                                  ? 'bg-brand-500'
-                                  : 'bg-sky-500',
-                        )}
-                        style={{ width: `${Math.max(percent, item.jumlah > 0 ? 4 : 0)}%` }}
-                      />
-                    </div>
-                  </div>
-                )
-              })
-            )}
-          </CardBody>
-        </Card>
-      </div>
-
-      <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
-        <Card className="overflow-hidden lg:col-span-2">
-          <CardHeader
-            title="Pendaftaran Terbaru"
-            description="Enam pendaftaran terakhir yang masuk ke sistem."
-            icon={FileText}
-            action={
+          <section>
+            <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 pb-3">
+              <div>
+                <p className="eyebrow">Aktivitas terbaru</p>
+                <h2 className="mt-1 text-base font-semibold text-slate-900">Pendaftaran masuk</h2>
+              </div>
               <Link
                 to="/admin/pendaftaran"
-                className="-my-1 inline-flex items-center gap-1 py-1 text-xs font-semibold text-brand-600 hover:underline"
+                className="-my-1 py-1 text-xs font-medium text-brand-600 hover:underline"
               >
-                Lihat semua <ArrowRight className="h-3.5 w-3.5" />
+                Lihat semua
               </Link>
-            }
-          />
-          {recent.length === 0 ? (
-            <EmptyState
-              icon={FileText}
-              title="Belum ada pendaftaran"
-              description="Pendaftaran mahasiswa akan tampil di sini."
-            />
-          ) : (
-            <TableWrapper>
-              <Table minWidth="44rem">
-                <THead>
-                  <TR>
-                    <TH>Mahasiswa</TH>
-                    <TH>Lowongan</TH>
-                    <TH>Tanggal</TH>
-                    <TH>Status</TH>
-                  </TR>
-                </THead>
-                <TBody>
-                  {recent.map((item) => (
-                    <TR key={item.id}>
-                      <TD>
-                        <p className="font-semibold text-slate-800">
-                          {item.mahasiswa?.nama || '-'}
-                        </p>
-                        <p className="text-xs text-slate-500">{item.mahasiswa?.nim || '-'}</p>
-                      </TD>
-                      <TD>
-                        <p className="max-w-[14rem] truncate text-sm text-slate-700">
-                          {item.lowongan?.judul || '-'}
-                        </p>
-                        <p className="text-xs text-slate-500">
-                          {item.lowongan?.kode_lowongan || '-'}
-                        </p>
-                      </TD>
-                      <TD className="whitespace-nowrap text-xs">
-                        {formatDate(item.tanggal_daftar, { short: true })}
-                      </TD>
-                      <TD>
-                        <StatusBadge status={item.status} />
-                      </TD>
-                    </TR>
-                  ))}
-                </TBody>
-              </Table>
-            </TableWrapper>
-          )}
-        </Card>
-
-        <Card>
-          <CardHeader
-            title="Lowongan Terbaru"
-            icon={Briefcase}
-            action={
-              <Link to="/admin/lowongan" className="text-xs font-semibold text-brand-600 hover:underline">
-                Kelola
-              </Link>
-            }
-          />
-          <CardBody>
-            {lowongan.length === 0 ? (
-              <p className="text-sm text-slate-500">Belum ada lowongan dibuat.</p>
+            </div>
+            {recent.length === 0 ? (
+              <p className="border-b border-slate-200 py-5 text-sm text-slate-500">
+                Belum ada pendaftaran masuk.
+              </p>
             ) : (
-              <div className="space-y-4">
+              <TableWrapper>
+                <Table minWidth="42rem">
+                  <THead>
+                    <TR>
+                      <TH>Mahasiswa</TH>
+                      <TH>Lowongan</TH>
+                      <TH>Tanggal</TH>
+                      <TH>Status</TH>
+                    </TR>
+                  </THead>
+                  <TBody>
+                    {recent.map((item) => (
+                      <TR key={item.id}>
+                        <TD>
+                          <p className="font-medium text-slate-900">{item.mahasiswa?.nama || '-'}</p>
+                          <p className="text-xs text-slate-500">{item.mahasiswa?.nim || '-'}</p>
+                        </TD>
+                        <TD>
+                          <p className="max-w-[14rem] truncate text-sm text-slate-700">
+                            {item.lowongan?.judul || '-'}
+                          </p>
+                          <p className="text-xs text-slate-500">{item.lowongan?.kode_lowongan || '-'}</p>
+                        </TD>
+                        <TD className="whitespace-nowrap text-xs">
+                          {formatDate(item.tanggal_daftar, { short: true })}
+                        </TD>
+                        <TD><StatusBadge status={item.status} /></TD>
+                      </TR>
+                    ))}
+                  </TBody>
+                </Table>
+              </TableWrapper>
+            )}
+          </section>
+        </div>
+
+        <div className="space-y-8">
+          <section>
+            <div className="border-b border-slate-200 pb-3">
+              <p className="eyebrow">Jadwal seleksi</p>
+              <h2 className="mt-1 text-base font-semibold text-slate-900">Agenda mendatang</h2>
+            </div>
+            {agenda.length === 0 ? (
+              <p className="py-5 text-sm text-slate-500">Belum ada jadwal seleksi aktif.</p>
+            ) : (
+              <>
+                <ul className="divide-y divide-slate-100">
+                  {agenda.map((item) => (
+                    <ScheduleRow
+                      key={item.id}
+                      item={item}
+                      overdue={new Date(item.jadwal).getTime() < now}
+                    />
+                  ))}
+                </ul>
+                <p className="mt-3 text-xs leading-relaxed text-slate-500">
+                  Jadwal terlewat menandakan penjadwalan ulang, bukan kegagalan kandidat.
+                </p>
+              </>
+            )}
+            <Link
+              to="/admin/seleksi"
+              className="mt-3 inline-flex items-center gap-1.5 py-1 text-xs font-medium text-brand-600 hover:underline"
+            >
+              Kelola jadwal seleksi
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </section>
+
+          <section>
+            <div className="border-b border-slate-200 pb-3">
+              <p className="eyebrow">Lowongan aktif</p>
+              <h2 className="mt-1 text-base font-semibold text-slate-900">Posisi yang sedang dibuka</h2>
+            </div>
+            {lowongan.length === 0 ? (
+              <p className="py-5 text-sm text-slate-500">Belum ada lowongan dibuat.</p>
+            ) : (
+              <div className="divide-y divide-slate-200 border-b border-slate-200">
                 {lowongan.map((item) => (
                   <Link
                     key={item.id}
                     to={`/admin/lowongan/${item.id}`}
-                    className="block rounded-xl border border-slate-100 p-3 transition hover:border-brand-200 hover:bg-brand-50/40"
+                    className="block py-3.5 transition-colors hover:bg-slate-50"
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <p className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-800">
-                        {item.judul}
-                      </p>
-                      <LowonganStatusBadge status={item.status} />
-                    </div>
+                    <p className="text-sm font-medium text-slate-900">{item.judul}</p>
                     <p className="mt-1 text-xs text-slate-500">
-                      {item.kode_lowongan} • {item.jumlah_pendaftar ?? 0} pendaftar • kuota{' '}
-                      {item.kuota}
+                      {item.kode_lowongan} · {item.jumlah_pendaftar ?? 0} pendaftar · sisa kuota{' '}
+                      {item.sisa_kuota ?? item.kuota}
                     </p>
                     <p className="mt-1 flex items-center gap-1 text-xs text-slate-500">
-                      <CalendarDays className="h-3 w-3" />
-                      {formatDate(item.periode_mulai, { short: true })} —{' '}
-                      {formatDate(item.periode_selesai, { short: true })}
+                      <CalendarClock className="h-3 w-3" aria-hidden="true" />
+                      Tutup {formatDate(item.periode_selesai, { short: true })}
                     </p>
                   </Link>
                 ))}
               </div>
             )}
-          </CardBody>
-        </Card>
-      </div>
+          </section>
 
-      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        {[
-          {
-            to: '/admin/seleksi',
-            icon: CalendarDays,
-            title: 'Atur jadwal seleksi',
-            text: 'Tentukan jadwal wawancara bagi pendaftar yang lolos administrasi.',
-          },
-          {
-            to: '/admin/pengumuman',
-            icon: Megaphone,
-            title: 'Publikasikan hasil',
-            text: 'Buat dan publikasikan pengumuman hasil seleksi secara resmi.',
-          },
-          {
-            to: '/admin/laporan',
-            icon: ClipboardCheck,
-            title: 'Unduh laporan',
-            text: 'Lihat rekap dan ekspor data rekrutmen per lowongan.',
-          },
-        ].map((item) => (
-          <Link
-            key={item.title}
-            to={item.to}
-            className="surface flex items-start gap-3 p-4 transition hover:border-brand-200 hover:shadow-card"
-          >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
-              <item.icon className="h-4.5 w-4.5" />
-            </span>
-            <div>
-              <p className="text-sm font-semibold text-slate-800">{item.title}</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-slate-500">{item.text}</p>
+          <section className="border border-slate-200 bg-slate-50 p-4">
+            <p className="eyebrow">Aksi cepat</p>
+            <div className="mt-3 grid gap-1 text-sm">
+              <Link to="/admin/seleksi" className="flex items-center gap-2 py-1.5 hover:text-brand-700">
+                <CalendarClock className="h-4 w-4 text-brand-600" aria-hidden="true" />
+                Atur jadwal dan penugasan dosen
+              </Link>
+              <Link to="/admin/pengumuman" className="flex items-center gap-2 py-1.5 hover:text-brand-700">
+                <Award className="h-4 w-4 text-brand-600" aria-hidden="true" />
+                Publikasikan hasil seleksi
+              </Link>
+              <Link to="/admin/laporan" className="flex items-center gap-2 py-1.5 hover:text-brand-700">
+                <FileText className="h-4 w-4 text-brand-600" aria-hidden="true" />
+                Tinjau laporan rekrutmen
+              </Link>
+              <Link to="/admin/users" className="flex items-center gap-2 py-1.5 hover:text-brand-700">
+                <Users className="h-4 w-4 text-brand-600" aria-hidden="true" />
+                Kelola akun pengguna
+              </Link>
             </div>
-          </Link>
-        ))}
+          </section>
+        </div>
       </div>
 
-      <p className="mt-6 text-xs text-slate-500">
-        Data ditampilkan secara langsung dari database. Gunakan menu{' '}
-        <Link to="/admin/users" className="font-semibold text-brand-600 hover:underline">
+      <p className="mt-8 border-t border-slate-200 pt-4 text-xs text-slate-500">
+        <Clock3 className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
+        Data ditampilkan langsung dari database. Gunakan menu{' '}
+        <Link to="/admin/users" className="font-medium text-brand-600 hover:underline">
           Akun Pengguna
         </Link>{' '}
         untuk mengelola status akun.

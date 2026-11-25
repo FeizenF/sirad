@@ -1,250 +1,254 @@
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
-  Briefcase,
   ClipboardCheck,
   FileSearch,
   GraduationCap,
-  Star,
   UserCheck,
-  Users,
 } from 'lucide-react'
 import useApi from '../../hooks/useApi'
 import { dosenService } from '../../services/dosenService'
-import StatCard from '../../components/ui/StatCard'
 import DashboardHero from '../../components/ui/DashboardHero'
-import { Card, CardBody, CardHeader } from '../../components/ui/Card'
-import { Table, TBody, TD, TH, THead, TR, TableWrapper } from '../../components/ui/Table'
-import { StatusBadge, LowonganStatusBadge } from '../../components/ui/Badge'
-import EmptyState from '../../components/ui/EmptyState'
+import { buttonClasses } from '../../components/ui/Button'
+import { StatusBadge, RekomendasiBadge } from '../../components/ui/Badge'
 import ErrorState from '../../components/ui/ErrorState'
 import { PageLoader } from '../../components/ui/Loading'
-import { buttonClasses } from '../../components/ui/Button'
-import { formatDate, formatNumber, formatScore } from '../../utils/format'
+import { formatDate, formatNumber, formatRelative, formatScore } from '../../utils/format'
 
 export default function DosenDashboard() {
   const { data, loading, error, reload } = useApi(() => dosenService.dashboard(), [])
+  const { data: penilaianData } = useApi(
+    () => dosenService.penilaian({ per_page: 5 }),
+    [],
+  )
 
-  if (loading) return <PageLoader label="Memuat dashboard dosen..." />
+  if (loading) return <PageLoader label="Memuat workspace dosen..." />
   if (error) return <ErrorState message={error.message} onRetry={reload} />
 
   const ringkasan = data?.ringkasan || {}
   const penugasan = data?.penugasan || []
   const pendaftar = data?.pendaftar_terbaru || []
+  const penilaian = penilaianData?.items || []
+  const totalCalon = formatNumber(ringkasan.calon_asisten)
+  const progress = Number(totalCalon) > 0
+    ? Math.round((Number(ringkasan.sudah_dinilai || 0) / Number(totalCalon)) * 100)
+    : 0
 
   return (
     <div>
       <DashboardHero
-        eyebrow="Panel Dosen Penilai"
-        icon={Star}
-        title="Tugas Seleksi Anda"
-        description="Nilai calon asisten dosen pada lowongan yang ditugaskan kepada Anda. Pastikan seluruh calon telah dinilai sebelum hasil seleksi dipublikasikan."
+        eyebrow="Workspace Dosen Penilai"
+        title="Fokus penilaian Anda"
+        description="Kerjakan calon yang masih menunggu nilai, lalu tinjau rekomendasi yang sudah Anda simpan."
       >
-        <Link to="/dosen/tugas" className={buttonClasses({ variant: 'onNavy' })}>
+        <Link to="/dosen/tugas" className={buttonClasses({ size: 'sm' })}>
           <FileSearch className="h-4 w-4" />
-          Lihat Tugas
+          Buka tugas seleksi
         </Link>
-        <Link
-          to="/dosen/penilaian"
-          className={buttonClasses({ variant: 'onNavy-ghost' })}
-        >
-          <ClipboardCheck className="h-4 w-4" />
-          Riwayat Penilaian
+        <Link to="/dosen/penilaian" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+          Riwayat penilaian
         </Link>
       </DashboardHero>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard
-          icon={Briefcase}
-          label="Lowongan Ditugaskan"
-          value={formatNumber(ringkasan.lowongan_ditugaskan)}
-          hint="Lowongan yang Anda nilai"
-          tone="navy"
-        />
-        <StatCard
-          icon={Users}
-          label="Calon Asisten"
-          value={formatNumber(ringkasan.calon_asisten)}
-          hint="Pendaftar yang lolos administrasi"
-          tone="info"
-        />
-        <StatCard
-          icon={UserCheck}
-          label="Sudah Dinilai"
-          value={formatNumber(ringkasan.sudah_dinilai)}
-          hint="Penilaian yang telah Anda simpan"
-          tone="success"
-        />
-        <StatCard
-          icon={ClipboardCheck}
-          label="Belum Dinilai"
-          value={formatNumber(ringkasan.belum_dinilai)}
-          hint="Calon yang menunggu penilaian"
-          tone={ringkasan.belum_dinilai > 0 ? 'warning' : 'brand'}
-        />
+      <div className="metric-strip grid-cols-1 sm:grid-cols-3">
+        <div className="metric-cell">
+          <span className="metric-label">Lowongan ditugaskan</span>
+          <p className="metric-value">{formatNumber(ringkasan.lowongan_ditugaskan)}</p>
+        </div>
+        <div className="metric-cell">
+          <span className="metric-label">Calon asisten</span>
+          <p className="metric-value">{formatNumber(ringkasan.calon_asisten)}</p>
+        </div>
+        <div className="metric-cell">
+          <span className="metric-label">Belum dinilai</span>
+          <p className="metric-value">{formatNumber(ringkasan.belum_dinilai)}</p>
+        </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
-        <Card className="overflow-hidden lg:col-span-2">
-          <CardHeader
-            title="Calon yang Belum Dinilai"
-            description="Enam pendaftar terbaru yang masih menunggu penilaian Anda."
-            icon={FileSearch}
-            action={
-              <Link
-                to="/dosen/tugas"
-                className="-my-1 inline-flex items-center gap-1 py-1 text-xs font-semibold text-brand-600 hover:underline"
-              >
-                Lihat semua <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            }
-          />
+      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <section>
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 pb-3">
+            <div>
+              <p className="eyebrow">Antrean penilaian</p>
+              <h2 className="mt-1 text-base font-semibold text-slate-900">Calon yang belum dinilai</h2>
+            </div>
+            <Link
+              to="/dosen/tugas"
+              className="-my-1 py-1 text-xs font-medium text-brand-600 hover:underline"
+            >
+              Semua tugas
+            </Link>
+          </div>
+
           {pendaftar.length === 0 ? (
-            <EmptyState
-              icon={UserCheck}
-              title="Semua calon sudah dinilai"
-              description="Tidak ada calon asisten dosen yang menunggu penilaian Anda saat ini."
-            />
+            <div className="border-b border-slate-200 py-8 text-center">
+              <UserCheck className="mx-auto h-7 w-7 text-slate-300" aria-hidden="true" />
+              <p className="mt-3 text-sm font-medium text-slate-700">Semua calon sudah dinilai</p>
+              <p className="mt-1 text-sm text-slate-500">
+                Tidak ada calon yang menunggu penilaian Anda saat ini.
+              </p>
+            </div>
           ) : (
-            <TableWrapper>
-              <Table minWidth="44rem">
-                <THead>
-                  <TR>
-                    <TH>Mahasiswa</TH>
-                    <TH>Lowongan</TH>
-                    <TH>Status</TH>
-                    <TH className="text-right">Aksi</TH>
-                  </TR>
-                </THead>
-                <TBody>
-                  {pendaftar.map((item) => (
-                    <TR key={item.id}>
-                      <TD>
-                        <p className="font-semibold text-slate-800">
-                          {item.mahasiswa?.nama || '-'}
-                        </p>
-                        <p className="text-xs text-slate-500">
-                          {item.mahasiswa?.nim || '-'} • {item.mahasiswa?.program_studi || '-'}
-                        </p>
-                      </TD>
-                      <TD>
-                        <p className="max-w-[14rem] truncate text-sm text-slate-700">
-                          {item.lowongan?.judul || '-'}
-                        </p>
-                        <p className="text-xs text-slate-500">
-                          {item.lowongan?.kode_lowongan || '-'}
-                        </p>
-                      </TD>
-                      <TD>
-                        <StatusBadge status={item.status} />
-                      </TD>
-                      <TD className="text-right">
-                        <Link
-                          to={`/dosen/pendaftaran/${item.id}`}
-                          className={buttonClasses({ size: 'xs', variant: 'outline' })}
-                        >
-                          Nilai
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </TD>
-                    </TR>
-                  ))}
-                </TBody>
-              </Table>
-            </TableWrapper>
+            <div className="divide-y divide-slate-200 border-b border-slate-200">
+              {pendaftar.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex flex-col gap-3 py-4 transition-colors hover:bg-slate-50 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-slate-900">
+                      {item.mahasiswa?.nama || '-'}
+                      <span className="ml-2 font-mono text-2xs text-slate-500">
+                        {item.mahasiswa?.nim}
+                      </span>
+                    </p>
+                    <p className="mt-1 truncate text-xs text-slate-600">
+                      {item.lowongan?.judul || '-'}
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                      <StatusBadge status={item.status} />
+                      <span className="text-xs text-slate-500">
+                        {item.mahasiswa?.program_studi || '-'}
+                      </span>
+                    </div>
+                  </div>
+                  <Link
+                    to={`/dosen/pendaftaran/${item.id}`}
+                    className={buttonClasses({ size: 'sm' })}
+                  >
+                    Nilai calon
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              ))}
+            </div>
           )}
-        </Card>
+        </section>
 
-        <Card>
-          <CardHeader
-            title="Rata-rata Penilaian"
-            description="Rata-rata nilai yang Anda berikan."
-            icon={Star}
-          />
-          <CardBody>
-            <div className="rounded-2xl bg-brand-50 px-5 py-6 text-center">
-              <p className="text-4xl font-bold tracking-tight text-brand-700">
-                {ringkasan.rata_rata_nilai != null
-                  ? formatScore(ringkasan.rata_rata_nilai)
-                  : '—'}
-              </p>
-              <p className="mt-1 text-xs font-medium text-brand-700/70">
-                dari skala 0 — 100
-              </p>
+        <div className="space-y-8">
+          <section>
+            <div className="border-b border-slate-200 pb-3">
+              <p className="eyebrow">Progres Anda</p>
+              <h2 className="mt-1 text-base font-semibold text-slate-900">Penilaian selesai</h2>
             </div>
-            <div className="mt-5 space-y-3 text-sm">
-              <div className="flex items-center justify-between">
-                <span className="text-slate-500">Total penilaian</span>
-                <span className="font-semibold text-slate-800">
+            <div className="py-4">
+              <div className="flex items-end justify-between gap-3">
+                <p className="text-3xl font-semibold leading-none tracking-tight text-slate-900">
                   {formatNumber(ringkasan.sudah_dinilai)}
-                </span>
+                  <span className="ml-1 text-sm font-normal text-slate-500">
+                    / {formatNumber(ringkasan.calon_asisten)} calon
+                  </span>
+                </p>
+                <span className="text-xs font-medium text-brand-700">{progress}%</span>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-slate-500">Sisa calon</span>
-                <span className="font-semibold text-slate-800">
-                  {formatNumber(ringkasan.belum_dinilai)}
-                </span>
+              <div
+                className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-200"
+                role="progressbar"
+                aria-valuenow={progress}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label="Progres penilaian"
+              >
+                <div className="h-full bg-brand-600" style={{ width: `${progress}%` }} />
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-slate-500">Notifikasi baru</span>
-                <span className="font-semibold text-slate-800">
-                  {formatNumber(ringkasan.notifikasi_belum_dibaca)}
+              <p className="mt-3 text-xs leading-relaxed text-slate-500">
+                Rata-rata nilai yang Anda berikan:{' '}
+                <span className="font-semibold text-slate-700">
+                  {ringkasan.rata_rata_nilai != null ? formatScore(ringkasan.rata_rata_nilai) : '—'}
                 </span>
-              </div>
+              </p>
             </div>
-          </CardBody>
-        </Card>
+          </section>
+
+          <section>
+            <div className="border-b border-slate-200 pb-3">
+              <p className="eyebrow">Aktivitas terbaru</p>
+              <h2 className="mt-1 text-base font-semibold text-slate-900">Penilaian tersimpan</h2>
+            </div>
+            {penilaian.length === 0 ? (
+              <p className="py-5 text-sm text-slate-500">Belum ada penilaian yang disimpan.</p>
+            ) : (
+              <div className="divide-y divide-slate-200 border-b border-slate-200">
+                {penilaian.map((item) => (
+                  <Link
+                    key={item.id}
+                    to={`/dosen/pendaftaran/${item.pendaftaran_id}`}
+                    className="block py-3.5 transition-colors hover:bg-slate-50"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="min-w-0 truncate text-sm font-medium text-slate-900">
+                        {item.mahasiswa?.nama || '-'}
+                      </p>
+                      <span className="shrink-0 text-sm font-semibold text-brand-700">
+                        {formatScore(item.rata_rata)}
+                      </span>
+                    </div>
+                    <p className="mt-1 truncate text-xs text-slate-600">{item.lowongan?.judul || '-'}</p>
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                      <RekomendasiBadge value={item.rekomendasi} />
+                      <span className="text-xs text-slate-500">{formatRelative(item.updated_at)}</span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+            <Link
+              to="/dosen/penilaian"
+              className="mt-3 inline-flex items-center gap-1.5 py-1 text-xs font-medium text-brand-600 hover:underline"
+            >
+              Lihat riwayat lengkap
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </section>
+        </div>
       </div>
 
-      <Card className="mt-6">
-        <CardHeader
-          title="Lowongan yang Ditugaskan"
-          description="Lowongan seleksi asisten dosen yang menjadi tanggung jawab Anda."
-          icon={GraduationCap}
-        />
+      <section className="mt-10">
+        <div className="border-b border-slate-200 pb-3">
+          <p className="eyebrow">Penugasan</p>
+          <h2 className="mt-1 text-base font-semibold text-slate-900">Lowongan yang menjadi tanggung jawab Anda</h2>
+        </div>
         {penugasan.length === 0 ? (
-          <EmptyState
-            icon={Briefcase}
-            title="Belum ada penugasan"
-            description="Admin belum menugaskan Anda pada lowongan seleksi mana pun."
-          />
+          <p className="border-b border-slate-200 py-5 text-sm text-slate-500">
+            Admin belum menugaskan Anda pada lowongan seleksi mana pun.
+          </p>
         ) : (
-          <CardBody className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {penugasan.map((item) => {
-              const calon = item.jumlah_calon || 0
-              return (
-                <Link
-                  key={item.id}
-                  to={`/dosen/lowongan/${item.id}`}
-                  className="rounded-2xl border border-slate-200 p-4 transition hover:border-brand-200 hover:bg-brand-50/40 hover:shadow-soft"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-800">
-                      {item.judul}
-                    </p>
-                    <LowonganStatusBadge status={item.status} />
-                  </div>
-                  <p className="mt-1 text-xs text-slate-500">
-                    {item.kode_lowongan} • {item.program_studi}
+          <div className="divide-y divide-slate-200 border-b border-slate-200">
+            {penugasan.map((item) => (
+              <Link
+                key={item.id}
+                to={`/dosen/lowongan/${item.id}`}
+                className="flex flex-col gap-2 py-4 transition-colors hover:bg-slate-50 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div className="min-w-0">
+                  <p className="flex items-center gap-2 text-sm font-medium text-slate-900">
+                    <GraduationCap className="h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
+                    {item.judul}
                   </p>
-                  <p className="mt-3 text-xs text-slate-500">
-                    {formatDate(item.periode_mulai, { short: true })} —{' '}
+                  <p className="mt-1 text-xs text-slate-500">
+                    {item.kode_lowongan} · {item.program_studi} · tutup{' '}
                     {formatDate(item.periode_selesai, { short: true })}
                   </p>
-                  <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
-                    <span className="text-slate-500">
-                      {formatNumber(item.jumlah_pendaftar)} pendaftar
-                    </span>
-                    <span className="font-semibold text-brand-700">
-                      {formatNumber(calon)} calon
-                    </span>
-                  </div>
-                </Link>
-              )
-            })}
-          </CardBody>
+                </div>
+                <div className="flex shrink-0 items-center gap-4 text-xs">
+                  <span className="text-slate-500">
+                    {formatNumber(item.jumlah_pendaftar)} pendaftar
+                  </span>
+                  <span className="font-semibold text-brand-700">
+                    {formatNumber(item.jumlah_calon)} calon
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-slate-300" aria-hidden="true" />
+                </div>
+              </Link>
+            ))}
+          </div>
         )}
-      </Card>
+      </section>
+
+      <p className="mt-8 flex items-center gap-2 text-xs text-slate-500">
+        <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
+        Nilai dan rekomendasi hanya dapat diubah melalui form penilaian pada detail kandidat.
+      </p>
     </div>
   )
 }
