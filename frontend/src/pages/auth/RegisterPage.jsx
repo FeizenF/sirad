@@ -1,12 +1,10 @@
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import {
-  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   Eye,
   EyeOff,
-  GraduationCap,
   Lock,
   Mail,
   ShieldCheck,
@@ -14,6 +12,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
+import AuthLayout from '../../layouts/AuthLayout'
 import Button from '../../components/ui/Button'
 import { Input, Select, Textarea } from '../../components/ui/Input'
 import { extractFieldErrors } from '../../utils/format'
@@ -110,228 +109,183 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy-800 text-white">
-              <GraduationCap className="h-5 w-5" />
-            </span>
-            <span>
-              <span className="block text-base font-bold text-slate-900">SIRAD</span>
-              <span className="block text-[11px] text-slate-500">
-                Rekrutmen Asisten Dosen
-              </span>
-            </span>
-          </Link>
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 transition hover:text-slate-800"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Kembali ke beranda
-          </Link>
-        </div>
-      </header>
+    <AuthLayout
+      badge="Registrasi Mahasiswa"
+      badgeIcon={ShieldCheck}
+      title="Mulai perjalanan Anda menjadi asisten dosen."
+      description="Lengkapi data diri dan data akademik dengan benar. Data ini akan digunakan pada proses verifikasi dan penilaian seleksi."
+      items={[
+        { title: 'Isi data akademik', text: 'NIM, program studi, semester, dan IPK.' },
+        { title: 'Pilih lowongan', text: 'Temukan lowongan asisten dosen yang sesuai.' },
+        { title: 'Unggah dokumen', text: 'CV, KHS, transkrip, dan berkas pendukung.' },
+        { title: 'Pantau hasil', text: 'Status seleksi dan pengumuman transparan.' },
+      ]}
+      note={
+        <span className="flex items-start gap-2">
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+          <span>
+            Dokumen yang Anda unggah disimpan secara privat dan hanya dapat diakses
+            oleh admin serta dosen yang ditugaskan.
+          </span>
+        </span>
+      }
+    >
+      <div className="surface p-5 sm:p-8">
 
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-5 lg:px-8 lg:py-12">
-        <div className="hidden lg:col-span-2 lg:block">
-          <div className="sticky top-24 rounded-2xl bg-navy-800 p-8 text-white shadow-card">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-brand-200">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Registrasi Mahasiswa
-            </span>
-            <h1 className="mt-5 text-2xl font-bold leading-tight">
-              Mulai perjalanan Anda menjadi asisten dosen.
-            </h1>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              Lengkapi data diri dan data akademik dengan benar. Data ini akan
-              digunakan pada proses verifikasi dan penilaian seleksi.
-            </p>
-            <div className="mt-8 space-y-5">
-              {[
-                { title: 'Isi data akademik', text: 'NIM, program studi, semester, dan IPK.' },
-                { title: 'Pilih lowongan', text: 'Temukan lowongan asisten dosen yang sesuai.' },
-                { title: 'Unggah dokumen', text: 'CV, KHS, transkrip, dan berkas pendukung.' },
-                { title: 'Pantau hasil', text: 'Status seleksi dan pengumuman transparan.' },
-              ].map((step, index) => (
-                <div key={step.title} className="flex items-start gap-3">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-bold text-brand-200">
-                    {index + 1}
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold">{step.title}</p>
-                    <p className="mt-0.5 text-xs text-slate-400">{step.text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="mt-8 rounded-xl border border-white/10 bg-white/5 p-4 text-xs leading-relaxed text-slate-300">
-              <CheckCircle2 className="mb-2 h-4 w-4 text-emerald-400" />
-              Dokumen yang Anda unggah disimpan secara privat dan hanya dapat diakses
-              oleh admin serta dosen yang ditugaskan.
-            </div>
+        <div>
+          <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            Buat akun mahasiswa
+          </h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Semua kolom bertanda <span className="text-red-500">*</span> wajib diisi.
+          </p>
+        </div>
+
+        <form onSubmit={submit} className="mt-6 space-y-5" noValidate>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Input
+              label="Nama lengkap"
+              icon={UserRound}
+              value={form.nama}
+              onChange={setField('nama')}
+              error={errors.nama}
+              placeholder="Nama sesuai KTM"
+              required
+            />
+            <Input
+              label="Email"
+              type="email"
+              icon={Mail}
+              value={form.email}
+              onChange={setField('email')}
+              error={errors.email}
+              placeholder="nama@kampus.ac.id"
+              autoComplete="email"
+              required
+            />
           </div>
-        </div>
 
-        <div className="lg:col-span-3">
-          <div className="surface p-5 sm:p-8">
+          <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-                Buat akun mahasiswa
-              </h2>
-              <p className="mt-1 text-sm text-slate-500">
-                Semua kolom bertanda <span className="text-red-500">*</span> wajib diisi.
-              </p>
+              <Input
+                label="Password"
+                type={showPassword ? 'text' : 'password'}
+                icon={Lock}
+                value={form.password}
+                onChange={setField('password')}
+                error={errors.password}
+                hint="Minimal 8 karakter, mengandung huruf dan angka."
+                autoComplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((value) => !value)}
+                className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-800"
+              >
+                {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                {showPassword ? 'Sembunyikan' : 'Tampilkan'} password
+              </button>
             </div>
-
-            <form onSubmit={submit} className="mt-6 space-y-5" noValidate>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Input
-                  label="Nama lengkap"
-                  icon={UserRound}
-                  value={form.nama}
-                  onChange={setField('nama')}
-                  error={errors.nama}
-                  placeholder="Nama sesuai KTM"
-                  required
-                />
-                <Input
-                  label="Email"
-                  type="email"
-                  icon={Mail}
-                  value={form.email}
-                  onChange={setField('email')}
-                  error={errors.email}
-                  placeholder="nama@kampus.ac.id"
-                  autoComplete="email"
-                  required
-                />
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <Input
-                    label="Password"
-                    type={showPassword ? 'text' : 'password'}
-                    icon={Lock}
-                    value={form.password}
-                    onChange={setField('password')}
-                    error={errors.password}
-                    hint="Minimal 8 karakter, mengandung huruf dan angka."
-                    autoComplete="new-password"
-                    required
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((value) => !value)}
-                    className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-800"
-                  >
-                    {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                    {showPassword ? 'Sembunyikan' : 'Tampilkan'} password
-                  </button>
-                </div>
-                <Input
-                  label="Konfirmasi password"
-                  type={showPassword ? 'text' : 'password'}
-                  icon={Lock}
-                  value={form.konfirmasi}
-                  onChange={setField('konfirmasi')}
-                  error={errors.konfirmasi}
-                  autoComplete="new-password"
-                  required
-                />
-              </div>
-
-              <div className="border-t border-slate-100 pt-5">
-                <p className="mb-4 text-sm font-semibold text-slate-800">Data Akademik</p>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Input
-                    label="NIM"
-                    value={form.nim}
-                    onChange={setField('nim')}
-                    error={errors.nim}
-                    placeholder="20210001"
-                    required
-                  />
-                  <Select
-                    label="Program studi"
-                    value={form.program_studi}
-                    onChange={setField('program_studi')}
-                    error={errors.program_studi}
-                    placeholder="Pilih program studi"
-                    options={PROGRAM_STUDI.map((prodi) => ({ value: prodi, label: prodi }))}
-                    required
-                  />
-                </div>
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                  <Input
-                    label="Fakultas"
-                    value={form.fakultas}
-                    onChange={setField('fakultas')}
-                    error={errors.fakultas}
-                    placeholder="Fakultas Teknik"
-                  />
-                  <Input
-                    label="Semester"
-                    type="number"
-                    min="1"
-                    max="14"
-                    value={form.semester}
-                    onChange={setField('semester')}
-                    error={errors.semester}
-                    placeholder="6"
-                    required
-                  />
-                </div>
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                  <Input
-                    label="IPK"
-                    type="number"
-                    step="0.01"
-                    min="0"
-                    max="4"
-                    value={form.ipk}
-                    onChange={setField('ipk')}
-                    error={errors.ipk}
-                    placeholder="3.50"
-                    required
-                  />
-                  <Input
-                    label="Nomor HP"
-                    value={form.no_hp}
-                    onChange={setField('no_hp')}
-                    error={errors.no_hp}
-                    placeholder="08xxxxxxxxxx"
-                  />
-                </div>
-                <Textarea
-                  label="Alamat"
-                  value={form.alamat}
-                  onChange={setField('alamat')}
-                  error={errors.alamat}
-                  rows={3}
-                  placeholder="Alamat tempat tinggal saat ini"
-                  className="mt-4"
-                  wrapperClassName="mt-4"
-                />
-              </div>
-
-              <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs text-slate-500">
-                  Sudah punya akun?{' '}
-                  <Link to="/login" className="font-semibold text-brand-600 hover:underline">
-                    Masuk di sini
-                  </Link>
-                </p>
-                <Button type="submit" size="lg" loading={submitting} iconRight={ArrowRight}>
-                  Buat Akun
-                </Button>
-              </div>
-            </form>
+            <Input
+              label="Konfirmasi password"
+              type={showPassword ? 'text' : 'password'}
+              icon={Lock}
+              value={form.konfirmasi}
+              onChange={setField('konfirmasi')}
+              error={errors.konfirmasi}
+              autoComplete="new-password"
+              required
+            />
           </div>
-        </div>
+
+          <div className="border-t border-slate-100 pt-5">
+            <p className="mb-4 text-sm font-semibold text-slate-800">Data Akademik</p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Input
+                label="NIM"
+                value={form.nim}
+                onChange={setField('nim')}
+                error={errors.nim}
+                placeholder="20210001"
+                required
+              />
+              <Select
+                label="Program studi"
+                value={form.program_studi}
+                onChange={setField('program_studi')}
+                error={errors.program_studi}
+                placeholder="Pilih program studi"
+                options={PROGRAM_STUDI.map((prodi) => ({ value: prodi, label: prodi }))}
+                required
+              />
+            </div>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <Input
+                label="Fakultas"
+                value={form.fakultas}
+                onChange={setField('fakultas')}
+                error={errors.fakultas}
+                placeholder="Fakultas Teknik"
+              />
+              <Input
+                label="Semester"
+                type="number"
+                min="1"
+                max="14"
+                value={form.semester}
+                onChange={setField('semester')}
+                error={errors.semester}
+                placeholder="6"
+                required
+              />
+            </div>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <Input
+                label="IPK"
+                type="number"
+                step="0.01"
+                min="0"
+                max="4"
+                value={form.ipk}
+                onChange={setField('ipk')}
+                error={errors.ipk}
+                placeholder="3.50"
+                required
+              />
+              <Input
+                label="Nomor HP"
+                value={form.no_hp}
+                onChange={setField('no_hp')}
+                error={errors.no_hp}
+                placeholder="08xxxxxxxxxx"
+              />
+            </div>
+            <Textarea
+              label="Alamat"
+              value={form.alamat}
+              onChange={setField('alamat')}
+              error={errors.alamat}
+              rows={3}
+              placeholder="Alamat tempat tinggal saat ini"
+              className="mt-4"
+              wrapperClassName="mt-4"
+            />
+          </div>
+
+          <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-slate-500">
+              Sudah punya akun?{' '}
+              <Link to="/login" className="font-semibold text-brand-600 hover:underline">
+                Masuk di sini
+              </Link>
+            </p>
+            <Button type="submit" size="lg" loading={submitting} iconRight={ArrowRight}>
+              Buat Akun
+            </Button>
+          </div>
+        </form>
       </div>
-    </div>
+    </AuthLayout>
   )
 }
