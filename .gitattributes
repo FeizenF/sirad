@@ -1,0 +1,21 @@
+# Normalize line endings to LF in the repository for consistent diffs
+* text=auto eol=lf
+
+# Explicit language hints
+*.py text diff=python
+*.js text
+*.jsx text
+*.json text
+*.css text
+*.md text
+*.yml text
+*.yaml text
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.webp binary

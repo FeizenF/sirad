@@ -1,0 +1,195 @@
+import logging
+import os
+
+from flask import Flask, jsonify, request
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+from werkzeug.exceptions import HTTPException
+
+from config import Config
+from extensions import cors, db, jwt, migrate
+from app.utils.validators import ValidationError
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+)
+
+
+def create_app(config_class=Config):
+    app = Flask(__name__)
+    app.config.from_object(config_class)
+    os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+
+    db.init_app(app)
+    migrate.init_app(app, db)
+    jwt.init_app(app)
+    cors.init_app(
+        app,
+        resources={r"/api/*": {"origins": app.config["CORS_ORIGINS"]}},
+        supports_credentials=False,
+    )
+
+    # Import models so that metadata is registered for migrations.
+    from app import models  # noqa: F401
+    from app.models import TokenBlocklist
+
+    from app.routes.admin import admin_bp
+    from app.routes.auth import auth_bp
+    from app.routes.dosen import dosen_bp
+    from app.routes.files import files_bp
+    from app.routes.mahasiswa import mahasiswa_bp
+    from app.routes.notifikasi import notifikasi_bp
+    from app.routes.public import public_bp
+
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(public_bp)
+    app.register_blueprint(mahasiswa_bp)
+    app.register_blueprint(admin_bp)
+    app.register_blueprint(dosen_bp)
+    app.register_blueprint(notifikasi_bp)
+    app.register_blueprint(files_bp)
+
+    @jwt.token_in_blocklist_loader
+    def token_in_blocklist(jwt_header, jwt_payload):
+        jti = jwt_payload.get("jti")
+        return (
+            db.session.query(TokenBlocklist.id).filter_by(jti=jti).first()
+            is not None
+        )
+
+    @jwt.expired_token_loader
+    def expired_token(jwt_header, jwt_payload):
+        return (
+            jsonify(
+                {
+                    "message": "Sesi Anda telah berakhir. Silakan login kembali.",
+                    "errors": {"token": "expired"},
+                }
+            ),
+            401,
+        )
+
+    @jwt.invalid_token_loader
+    def invalid_token(reason):
+        return (
+            jsonify({"message": "Token autentikasi tidak valid.", "errors": {"token": reason}}),
+            401,
+        )
+
+    @jwt.unauthorized_loader
+    def missing_token(reason):
+        return (
+            jsonify(
+                {
+                    "message": "Autentikasi diperlukan untuk mengakses sumber daya ini.",
+                    "errors": {"token": reason},
+                }
+            ),
+            401,
+        )
+
+    @jwt.revoked_token_loader
+    def revoked_token(jwt_header, jwt_payload):
+        return (
+            jsonify({"message": "Token sudah tidak berlaku. Silakan login kembali."}),
+            401,
+        )
+
+    @app.errorhandler(ValidationError)
+    def handle_validation_error(error):
+        return (
+            jsonify({"message": error.message, "errors": error.errors}),
+            422,
+        )
+
+    @app.errorhandler(IntegrityError)
+    def handle_integrity_error(error):
+        db.session.rollback()
+        app.logger.warning("IntegrityError: %s", error)
+        return (
+            jsonify(
+                {
+                    "message": "Data tidak dapat disimpan karena melanggar aturan keunikan atau relasi."
+                }
+            ),
+            409,
+        )
+
+    @app.errorhandler(413)
+    def too_large(error):
+        limit_mb = app.config["MAX_CONTENT_LENGTH"] // (1024 * 1024)
+        return (
+            jsonify({"message": f"Ukuran file melebihi batas {limit_mb} MB."}),
+            413,
+        )
+
+    @app.errorhandler(404)
+    def not_found(error):
+        return jsonify({"message": "Endpoint atau data tidak ditemukan."}), 404
+
+    @app.errorhandler(405)
+    def method_not_allowed(error):
+        return jsonify({"message": "Metode HTTP tidak diizinkan."}), 405
+
+    @app.errorhandler(HTTPException)
+    def http_exception(error):
+        return jsonify({"message": error.description}), error.code
+
+    @app.errorhandler(SQLAlchemyError)
+    def handle_db_error(error):
+        db.session.rollback()
+        app.logger.exception("Database error: %s", error)
+        return (
+            jsonify({"message": "Terjadi kesalahan pada database."}),
+            500,
+        )
+
+    @app.errorhandler(Exception)
+    def handle_unexpected(error):
+        db.session.rollback()
+        app.logger.exception("Unhandled error: %s", error)
+        return (
+            jsonify(
+                {
+                    "message": "Terjadi kesalahan pada server. Silakan coba lagi atau hubungi admin."
+                }
+            ),
+            500,
+        )
+
+    @app.after_request
+    def security_headers(response):
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "no-referrer")
+        if request.path.startswith("/api/"):
+            response.headers.setdefault("Cache-Control", "no-store")
+        return response
+
+    @app.get("/api/health")
+    def health():
+        return jsonify(
+            {
+                "status": "ok",
+                "service": "Sistem Informasi Rekrutmen Asisten Dosen",
+            }
+        )
+
+    @app.cli.command("seed")
+    def seed_command():
+        """Seed initial accounts and demo vacancies (idempotent)."""
+        from app.utils.seed import seed_data
+
+        seed_data(app)
+
+    @app.cli.command("init-db")
+    def init_db_command():
+        """Create all tables without migrations (development helper)."""
+        db.create_all()
+        print("Tabel database berhasil dibuat.")
+
+    @app.shell_context_processor
+    def shell_context():
+        return {"db": db, "app": app}
+
+    return app

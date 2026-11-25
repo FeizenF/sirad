@@ -1,0 +1,181 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Briefcase, Filter, Search, X } from 'lucide-react'
+import useApi from '../../hooks/useApi'
+import { mahasiswaService } from '../../services/mahasiswaService'
+import { publicService } from '../../services/publicService'
+import PageHeader from '../../components/ui/PageHeader'
+import Button, { buttonClasses } from '../../components/ui/Button'
+import { Input, Select } from '../../components/ui/Input'
+import Pagination from '../../components/ui/Pagination'
+import EmptyState from '../../components/ui/EmptyState'
+import ErrorState from '../../components/ui/ErrorState'
+import { Skeleton } from '../../components/ui/Loading'
+import { StatusBadge } from '../../components/ui/Badge'
+import LowonganCard from '../../components/LowonganCard'
+
+export default function MahasiswaLowonganPage() {
+  const [filters, setFilters] = useState({ search: '', program_studi: '' })
+  const [applied, setApplied] = useState({ search: '', program_studi: '' })
+  const [page, setPage] = useState(1)
+  const { data: prodiData } = useApi(() => publicService.programStudi(), [])
+  const { data, loading, error, reload } = useApi(
+    () =>
+      mahasiswaService.lowongan({
+        page,
+        per_page: 9,
+        search: applied.search || undefined,
+        program_studi: applied.program_studi || undefined,
+      }),
+    [page, applied],
+  )
+
+  const prodiOptions = [
+    { value: '', label: 'Semua program studi' },
+    ...(prodiData || []).map((item) => ({ value: item, label: item })),
+  ]
+
+  const submit = (event) => {
+    event.preventDefault()
+    setPage(1)
+    setApplied({ ...filters })
+  }
+
+  const reset = () => {
+    const empty = { search: '', program_studi: '' }
+    setFilters(empty)
+    setApplied(empty)
+    setPage(1)
+  }
+
+  return (
+    <div>
+      <PageHeader
+        title="Lowongan Tersedia"
+        description="Pilih lowongan yang sesuai dengan program studi dan minat Anda. Baca persyaratan dengan teliti sebelum mendaftar."
+        breadcrumb={[{ label: 'Dashboard', to: '/mahasiswa' }, { label: 'Lowongan' }]}
+      />
+
+      <form
+        onSubmit={submit}
+        className="surface mb-6 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_auto]"
+      >
+        <Input
+          icon={Search}
+          placeholder="Cari judul atau kode lowongan..."
+          value={filters.search}
+          onChange={(event) =>
+            setFilters((current) => ({ ...current, search: event.target.value }))
+          }
+        />
+        <Select
+          value={filters.program_studi}
+          onChange={(event) =>
+            setFilters((current) => ({ ...current, program_studi: event.target.value }))
+          }
+          options={prodiOptions}
+        />
+        <div className="flex gap-2">
+          <Button type="submit" icon={Filter} className="flex-1">
+            Filter
+          </Button>
+          {(applied.search || applied.program_studi) && (
+            <Button type="button" variant="secondary" size="icon" onClick={reset} aria-label="Reset filter">
+              <X className="h-4 w-4" />
+            </Button>
+          )}
+        </div>
+      </form>
+
+      {loading ? (
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, index) => (
+            <div key={index} className="surface space-y-4 p-5">
+              <Skeleton className="h-6 w-28" />
+              <Skeleton className="h-5 w-3/4" />
+              <Skeleton className="h-16 w-full" />
+              <Skeleton className="h-9 w-full" />
+            </div>
+          ))}
+        </div>
+      ) : error ? (
+        <ErrorState message={error.message} onRetry={reload} />
+      ) : data?.items?.length ? (
+        <>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {data.items.map((lowongan) => (
+              <LowonganCard
+                key={lowongan.id}
+                lowongan={lowongan}
+                to={`/mahasiswa/lowongan/${lowongan.id}`}
+                footer={
+                  <div className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 p-2.5">
+                    <div className="min-w-0">
+                      {lowongan.sudah_mendaftar ? (
+                        <>
+                          <p className="text-[10px] font-medium uppercase tracking-wide text-slate-400">
+                            Status Anda
+                          </p>
+                          <div className="mt-1">
+                            <StatusBadge status={lowongan.status_pendaftaran} />
+                          </div>
+                        </>
+                      ) : (
+                        <p className="text-xs text-slate-500">
+                          {lowongan.jumlah_persyaratan} persyaratan
+                        </p>
+                      )}
+                    </div>
+                    {lowongan.sudah_mendaftar ? (
+                      <Link
+                        to={`/mahasiswa/pendaftaran/${lowongan.pendaftaran_id}`}
+                        className={buttonClasses({ size: 'xs', variant: 'secondary' })}
+                      >
+                        Detail
+                      </Link>
+                    ) : (
+                      <Link
+                        to={`/mahasiswa/lowongan/${lowongan.id}`}
+                        className={buttonClasses({ size: 'xs' })}
+                      >
+                        Lihat Detail
+                      </Link>
+                    )}
+                  </div>
+                }
+              />
+            ))}
+          </div>
+          <div className="mt-4">
+            <Pagination
+              page={data.pagination.page}
+              pages={data.pagination.pages}
+              total={data.pagination.total}
+              perPage={data.pagination.per_page}
+              onChange={setPage}
+            />
+          </div>
+        </>
+      ) : (
+        <div className="surface">
+          <EmptyState
+            icon={Briefcase}
+            title="Belum ada lowongan tersedia"
+            description={
+              applied.search || applied.program_studi
+                ? 'Tidak ada lowongan yang cocok dengan filter Anda. Coba reset filter.'
+                : 'Saat ini belum ada lowongan dengan periode pendaftaran aktif.'
+            }
+            action={
+              (applied.search || applied.program_studi) && (
+                <Button variant="secondary" onClick={reset}>
+                  Reset filter
+                </Button>
+              )
+            }
+          />
+        </div>
+      )}
+    </div>
+  )
+}

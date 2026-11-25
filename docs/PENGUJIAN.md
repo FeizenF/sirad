@@ -1,0 +1,205 @@
+# Dokumentasi Pengujian
+
+Dokumen ini mencatat pengujian **black box** end-to-end Sistem Informasi
+Rekrutmen Asisten Dosen (SIRAD). Pengujian dilakukan melalui HTTP API publik
+tanpa mengimpor kode aplikasi, sehingga perilaku diuji dari sisi pengguna.
+
+## 1. Lingkungan Pengujian
+
+| Komponen | Versi / Keterangan |
+| --- | --- |
+| Sistem operasi | Windows (lingkungan pengembangan lokal) |
+| Python | 3.14.7 |
+| Flask | 3.1.x |
+| MariaDB | 10.4.32-MariaDB (XAMPP) |
+| Database uji | `rekrutmen_asisten_dosen_test` (terpisah dari database utama) |
+| Port backend uji | `5001` |
+| Basis pengujian | HTTP API + `urllib` (hanya standard library Python) |
+| Skrip | `backend/tests/blackbox_test.py` |
+
+Database uji dibuat terpisah agar data demonstrasi pada database utama tidak
+tercampur dengan data pengujian. Folder unggahan uji memakai
+`backend/uploads_test`.
+
+## 2. Persiapan Database Uji
+
+```powershell
+# Dari terminal MariaDB / phpMyAdmin
+CREATE DATABASE rekrutmen_asisten_dosen_test
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+# Dari folder backend
+cd backend
+$env:FLASK_APP = "run.py"
+$env:DB_NAME = "rekrutmen_asisten_dosen_test"
+$env:UPLOAD_FOLDER = "uploads_test"
+.\.venv\Scripts\flask.exe db upgrade
+.\.venv\Scripts\flask.exe seed
+```
+
+Database uji harus dalam keadaan bersih (baru di-seed) sebelum pengujian
+dijalankan, karena skenario mengasumsikan lowongan demo `AD-2026-002`
+hanya ditugaskan kepada dosen Sari.
+
+## 3. Menjalankan Pengujian
+
+```powershell
+# Terminal 1 - backend uji
+cd backend
+$env:DB_NAME = "rekrutmen_asisten_dosen_test"
+$env:UPLOAD_FOLDER = "uploads_test"
+.\.venv\Scripts\python.exe -m flask --app run.py run --port 5001
+
+# Terminal 2 - menjalankan skenario
+cd backend
+.\.venv\Scripts\python.exe tests\blackbox_test.py
+```
+
+Skrip keluar dengan kode `1` bila ada skenario gagal, sehingga dapat dipakai
+pada pipeline CI. URL API dapat diganti melalui variabel `BASE_URL`.
+
+## 4. Hasil Pengujian
+
+Tanggal eksekusi: **16 November 2026**
+
+```
+Total skenario: 54 | PASS: 54 | FAIL: 0
+```
+
+### 4.1 Autentikasi dan Otorisasi
+
+| ID | Skenario | Harapan | Hasil | Status |
+| --- | --- | --- | --- | --- |
+| T01 | Health check API tersedia | 200 | 200 | PASS |
+| T02 | Login dengan password salah ditolak | 401 | 401 | PASS |
+| T03-admin | Login akun seed admin | 200 | 200 | PASS |
+| T03-dosen | Login akun seed dosen | 200 | 200 | PASS |
+| T03-dosen2 | Login akun seed dosen kedua | 200 | 200 | PASS |
+| T03-mahasiswa | Login akun seed mahasiswa | 200 | 200 | PASS |
+| T03-mahasiswa2 | Login akun seed mahasiswa kedua | 200 | 200 | PASS |
+| T07 | Akses API tanpa token ditolak | 401 | 401 | PASS |
+| T08 | Mahasiswa tidak dapat membuka dashboard admin | 403 | 403 | PASS |
+| T09 | Mahasiswa tidak dapat membuka dashboard dosen | 403 | 403 | PASS |
+| T10 | Dosen tidak dapat membuka data pendaftaran admin | 403 | 403 | PASS |
+| T49 | Logout mengakhiri sesi | 200 | 200 | PASS |
+| T50 | Token yang sudah logout tidak dapat digunakan | 401 | 401 | PASS |
+
+### 4.2 Registrasi, Validasi, dan Profil
+
+| ID | Skenario | Harapan | Hasil | Status |
+| --- | --- | --- | --- | --- |
+| T04 | Registrasi mahasiswa baru | 201 | 201 | PASS |
+| T05 | Registrasi email duplikat ditolak | 422 | 422 | PASS |
+| T06 | Validasi form registrasi (email & password lemah) | 422 | 422 | PASS |
+| T11 | Mahasiswa memperbarui profil akademik (semester = 6) | 200 | 200 | PASS |
+
+### 4.3 Pengelolaan Lowongan dan Persyaratan
+
+| ID | Skenario | Harapan | Hasil | Status |
+| --- | --- | --- | --- | --- |
+| T12 | Admin membuat lowongan baru | 201 | 201 | PASS |
+| T13 | Kode lowongan duplikat ditolak | 422 | 422 | PASS |
+| T14 | Admin memperbarui kuota lowongan (kuota = 3) | 200 | 200 | PASS |
+| T15 | Admin menambah persyaratan wajib | 201 | 201 | PASS |
+| T16 | Admin menambah persyaratan opsional | 201 | 201 | PASS |
+| T17 | Admin menugaskan dosen penilai | 200 | 200 | PASS |
+| T37 | Dosen tidak dapat membuka lowongan yang bukan tugasnya | 403 | 403 | PASS |
+| T46 | Lowongan dengan pendaftar tidak dapat dihapus | 409 | 409 | PASS |
+| T47 | Persyaratan dengan dokumen tidak dapat dihapus | 409 | 409 | PASS |
+
+### 4.4 Pendaftaran dan Unggah Dokumen
+
+| ID | Skenario | Harapan | Hasil | Status |
+| --- | --- | --- | --- | --- |
+| T18 | Mahasiswa melihat lowongan aktif | 200 | 200 | PASS |
+| T19 | Mahasiswa mendaftar lowongan | 201 | 201 | PASS |
+| T20 | Pendaftaran ganda pada lowongan sama ditolak | 409 | 409 | PASS |
+| T21 | Verifikasi lolos ditolak saat berkas belum lengkap | 400 | 400 | PASS |
+| T22 | Upload format file terlarang ditolak | 400 | 400 | PASS |
+| T23 | Mahasiswa mengunggah dokumen wajib (PDF, berkas lengkap) | 200 | 200 | PASS |
+| T24 | Mahasiswa mengunggah dokumen opsional | 200 | 200 | PASS |
+
+### 4.5 Keamanan Dokumen Privat
+
+| ID | Skenario | Harapan | Hasil | Status |
+| --- | --- | --- | --- | --- |
+| T25 | Dokumen privat tidak dapat diakses tanpa token | 401 | 401 | PASS |
+| T26 | Mahasiswa lain tidak dapat mengunduh dokumen | 403 | 403 | PASS |
+| T27 | Dosen yang tidak ditugaskan tidak dapat mengunduh dokumen | 403 | 403 | PASS |
+| T28 | Pemilik dokumen dapat mengunduh berkas | 200 | 200 | PASS |
+| T29 | Dosen penilai dapat mengunduh dokumen | 200 | 200 | PASS |
+
+### 4.6 Verifikasi, Seleksi, dan Penilaian
+
+| ID | Skenario | Harapan | Hasil | Status |
+| --- | --- | --- | --- | --- |
+| T30 | Admin meloloskan pendaftar setelah berkas lengkap | 200 | 200 | PASS |
+| T31 | Admin membuat jadwal seleksi | 201 | 201 | PASS |
+| T32 | Status otomatis menjadi Dalam Proses Seleksi | 200 | 200 | PASS |
+| T33 | Penilaian dengan nilai di luar 0-100 ditolak | 422 | 422 | PASS |
+| T34 | Dosen menyimpan penilaian (rata-rata = 88.75) | 201 | 201 | PASS |
+| T35 | Penilaian ganda oleh dosen yang sama ditolak | 409 | 409 | PASS |
+| T36 | Dosen memperbarui penilaian | 200 | 200 | PASS |
+| T48 | Jadwal seleksi dapat diperbarui (status = selesai) | 200 | 200 | PASS |
+
+### 4.7 Hasil Akhir, Masking, dan Pengumuman
+
+| ID | Skenario | Harapan | Hasil | Status |
+| --- | --- | --- | --- | --- |
+| T38 | Admin menetapkan status akhir Lulus | 200 | 200 | PASS |
+| T39 | Hasil akhir disembunyikan sebelum pengumuman dipublikasikan | 200 | 200 | PASS |
+| T40 | Admin membuat pengumuman hasil | 201 | 201 | PASS |
+| T41 | Admin mempublikasikan pengumuman | 200 | 200 | PASS |
+| T42 | Mahasiswa melihat hasil final setelah publikasi | 200 | 200 | PASS |
+| T43 | Hasil seleksi tampil pada halaman hasil mahasiswa | 200 | 200 | PASS |
+| T44 | Dosen melihat hasil seleksi yang telah dipublikasikan | 200 | 200 | PASS |
+
+### 4.8 Notifikasi
+
+| ID | Skenario | Harapan | Hasil | Status |
+| --- | --- | --- | --- | --- |
+| T45 | Mahasiswa menerima notifikasi perubahan status | 200 | 200 | PASS |
+
+## 5. Cakupan yang Diuji
+
+- Autentikasi JWT, penolakan password salah, dan token blocklist saat logout.
+- Otorisasi berbasis peran (RBAC) antar mahasiswa, admin, dan dosen.
+- Validasi server-side pada registrasi, lowongan, dan penilaian.
+- Alur lengkap rekrutmen: buat lowongan → daftar → unggah dokumen →
+  verifikasi berkas → jadwal seleksi → penilaian dosen → status akhir →
+  publikasi pengumuman.
+- Integritas relasi: lowongan/persyaratan yang masih dipakai tidak dapat
+  dihapus (HTTP 409).
+- Keamanan berkas privat: hanya pemilik, admin, dan dosen yang ditugaskan
+  yang dapat mengunduh dokumen.
+- Masking hasil akhir sebelum pengumuman dipublikasikan.
+
+## 6. Pengujian Antarmuka (Manual dan Headless)
+
+Selain pengujian API, antarmuka React diverifikasi dengan browser headless
+(Microsoft Edge melalui Playwright) pada 32 halaman utama untuk ketiga peran
+dan halaman publik:
+
+- Halaman publik dan autentikasi (landing, daftar lowongan, detail lowongan,
+  login, registrasi, akses ditolak).
+- Dashboard dan seluruh menu mahasiswa (lowongan, detail lowongan, pendaftaran,
+  dokumen, hasil, notifikasi, profil).
+- Dashboard dan seluruh menu admin (lowongan, persyaratan, pendaftaran,
+  verifikasi, seleksi, penilaian, hasil, pengumuman, pengguna, laporan).
+- Dashboard dan seluruh menu dosen (tugas, detail lowongan, penilaian,
+  hasil).
+
+Hasil: tidak ada error JavaScript di konsol browser dan tidak ada respons
+API 5xx. Tampilan juga diperiksa secara visual pada halaman dashboard ketiga
+peran, detail pendaftaran dosen, dan tabel admin.
+
+## 7. Catatan dan Batasan
+
+- Pengujian memakai server pengembangan Flask dan Vite, bukan konfigurasi
+  produksi.
+- Data uji ditulis ke database terpisah dan folder `uploads_test`; database
+  utama dikembalikan ke kondisi seed bersih setelah pengujian.
+- Skenario keamanan mencakup otorisasi dan validasi umum, tetapi bukan
+  pengujian penetrasi menyeluruh (mis. fuzzing, pemindaian dependensi).
+- Pengujian unggah file memakai berkas PDF contoh berukuran kecil; batas
+  ukuran 5 MB dan tipe file divalidasi oleh server.

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SIRAD">
+  <rect width="64" height="64" rx="14" fill="#172554" />
+  <path d="M32 15 55 26 32 37 9 26Z" fill="#ffffff" />
+  <path d="M20 31v9.5c0 3.3 5.4 6.2 12 6.2s12-2.9 12-6.2V31l-12 5.7Z" fill="#2563EB" />
+  <path d="M51 28v12.5" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+  <circle cx="51" cy="44" r="3.2" fill="#ffffff" />
+</svg>
