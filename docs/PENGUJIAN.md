@@ -60,7 +60,7 @@ pada pipeline CI. URL API dapat diganti melalui variabel `BASE_URL`.
 
 ## 4. Hasil Pengujian
 
-Tanggal eksekusi: **16 November 2026**
+Tanggal eksekusi terakhir: **26 November 2026**
 
 ```
 Total skenario: 54 | PASS: 54 | FAIL: 0
@@ -199,12 +199,37 @@ tabel dapat digeser horizontal pada layar 375 px, serta logout kembali ke
 halaman login. Overlay header (notifikasi, menu profil, dan drawer sidebar)
 diverifikasi berada di dalam viewport pada lebar 320/375/430 px.
 
-Tampilan diperiksa secara visual pada landing, login, registrasi, ketiga
-dashboard, halaman daftar/detail lowongan publik, daftar dan detail
-pendaftaran, tabel admin, serta modal pada layar 375 px.
+Pemeriksaan target sentuh juga dijalankan pada 34 rute di lebar 375 px.
+Seluruh tombol, tautan, dan kontrol input memiliki tinggi minimal 32 px atau
+lebar minimal 200 px: **34/34 rute lolos**. Tidak ada teks di bawah 11 px.
+
+Verifikasi antarmuka bersifat berbasis DOM, metrik layout, dan interaksi
+browser. Screenshot dihasilkan sebagai artefak pendamping, tetapi tidak
+dijadikan klaim inspeksi visual manual.
 
 Regresi API dijalankan ulang setelah perubahan UI: **54/54 skenario PASS**.
 `npm run build` berhasil (hanya peringatan ukuran chunk yang sudah ada).
+
+### 6.1 Catatan Redesain Antarmuka
+
+Redesain memakai tipografi Inter variable dengan `font-feature-settings:
+"ss01", "cv11"`, skala teks yang rapat, permukaan bersuda tajam, garis tipis,
+serta warna SI RAD (navy, biru, netral terang, dan status hijau/amber/merah).
+Komponen bersama disederhanakan: metrik tampil sebagai satu panel terbagi,
+filter memakai tab garis bawah, tabel tetap dapat digeser horizontal, dan
+notifikasi memakai penanda garis tepi bukan kotak ikon berwarna.
+
+Dashboard dibedakan menurut peran:
+
+- **Mahasiswa**: progres pendaftaran, linimasa status berdasarkan data nyata,
+  lowongan tersedia, pengumuman, dan tindakan lanjutan.
+- **Admin**: antrean verifikasi, pipeline pendaftar, jadwal seleksi dari
+  `adminService.seleksi`, lowongan aktif, dan aksi operasional.
+- **Dosen**: calon belum dinilai, progres penilaian, aktivitas penilaian
+  terbaru dari `dosenService.penilaian`, dan penugasan lowongan.
+
+Seluruh angka dan daftar berasal dari API. Tidak ada data tiruan atau nilai
+hardcoded pada antarmuka.
 
 ## 7. Catatan dan Batasan
 
