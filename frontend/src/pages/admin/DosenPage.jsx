@@ -4,6 +4,7 @@ import useApi from '../../hooks/useApi'
 import { useToast } from '../../context/ToastContext'
 import { adminService } from '../../services/adminService'
 import PageHeader from '../../components/ui/PageHeader'
+import FilterBar from '../../components/ui/FilterBar'
 import { Card } from '../../components/ui/Card'
 import { Table, TBody, TD, TH, THead, TR, TableWrapper } from '../../components/ui/Table'
 import Button from '../../components/ui/Button'
@@ -99,35 +100,33 @@ export default function DosenPage() {
         }
       />
 
-      <Card className="mb-5 p-4">
-        <form onSubmit={applyFilter} className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-          <Input
-            label="Cari dosen"
-            placeholder="Nama, email, atau NIDN"
-            icon={Search}
-            value={draft.search}
-            onChange={(event) =>
-              setDraft((current) => ({ ...current, search: event.target.value }))
-            }
-          />
-          <Input
-            label="Program studi"
-            placeholder="Semua program studi"
-            value={draft.program_studi}
-            onChange={(event) =>
-              setDraft((current) => ({ ...current, program_studi: event.target.value }))
-            }
-          />
-          <div className="flex gap-2">
-            <Button type="submit" icon={Search}>
-              Terapkan
-            </Button>
-            <Button type="button" variant="secondary" onClick={resetFilter}>
-              Reset
-            </Button>
-          </div>
-        </form>
-      </Card>
+      <FilterBar columns={3} onSubmit={applyFilter}>
+        <Input
+          label="Cari dosen"
+          placeholder="Nama, email, atau NIDN"
+          icon={Search}
+          value={draft.search}
+          onChange={(event) =>
+            setDraft((current) => ({ ...current, search: event.target.value }))
+          }
+        />
+        <Input
+          label="Program studi"
+          placeholder="Semua program studi"
+          value={draft.program_studi}
+          onChange={(event) =>
+            setDraft((current) => ({ ...current, program_studi: event.target.value }))
+          }
+        />
+        <div className="flex gap-2 sm:col-span-2 lg:col-span-1">
+          <Button type="submit" icon={Search} className="flex-1 lg:flex-none">
+            Terapkan
+          </Button>
+          <Button type="button" variant="secondary" onClick={resetFilter}>
+            Reset
+          </Button>
+        </div>
+      </FilterBar>
 
       {loading ? (
         <TableSkeleton rows={5} cols={6} />

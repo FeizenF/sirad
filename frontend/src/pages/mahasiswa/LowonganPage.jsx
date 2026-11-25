@@ -5,6 +5,7 @@ import useApi from '../../hooks/useApi'
 import { mahasiswaService } from '../../services/mahasiswaService'
 import { publicService } from '../../services/publicService'
 import PageHeader from '../../components/ui/PageHeader'
+import FilterBar from '../../components/ui/FilterBar'
 import Button, { buttonClasses } from '../../components/ui/Button'
 import { Input, Select } from '../../components/ui/Input'
 import Pagination from '../../components/ui/Pagination'
@@ -56,11 +57,9 @@ export default function MahasiswaLowonganPage() {
         breadcrumb={[{ label: 'Dashboard', to: '/mahasiswa' }, { label: 'Lowongan' }]}
       />
 
-      <form
-        onSubmit={submit}
-        className="surface mb-6 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_auto]"
-      >
+      <FilterBar columns={3} onSubmit={submit}>
         <Input
+          aria-label="Cari lowongan"
           icon={Search}
           placeholder="Cari judul atau kode lowongan..."
           value={filters.search}
@@ -69,14 +68,15 @@ export default function MahasiswaLowonganPage() {
           }
         />
         <Select
+          aria-label="Filter program studi"
           value={filters.program_studi}
           onChange={(event) =>
             setFilters((current) => ({ ...current, program_studi: event.target.value }))
           }
           options={prodiOptions}
         />
-        <div className="flex gap-2">
-          <Button type="submit" icon={Filter} className="flex-1">
+        <div className="flex gap-2 sm:col-span-2 lg:col-span-1">
+          <Button type="submit" icon={Filter} className="flex-1 lg:flex-none">
             Filter
           </Button>
           {(applied.search || applied.program_studi) && (
@@ -85,7 +85,7 @@ export default function MahasiswaLowonganPage() {
             </Button>
           )}
         </div>
-      </form>
+      </FilterBar>
 
       {loading ? (
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

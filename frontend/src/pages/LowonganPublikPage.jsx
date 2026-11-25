@@ -4,6 +4,7 @@ import useApi from '../hooks/useApi'
 import { publicService } from '../services/publicService'
 import LowonganCard from '../components/LowonganCard'
 import PageHeader from '../components/ui/PageHeader'
+import FilterBar from '../components/ui/FilterBar'
 import Button from '../components/ui/Button'
 import { Input, Select } from '../components/ui/Input'
 import Pagination from '../components/ui/Pagination'
@@ -60,11 +61,9 @@ export default function LowonganPublikPage() {
         breadcrumb={[{ label: 'Beranda', to: '/' }, { label: 'Lowongan' }]}
       />
 
-      <form
-        onSubmit={submit}
-        className="surface mb-6 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_0.8fr_auto]"
-      >
+      <FilterBar columns={4} onSubmit={submit}>
         <Input
+          aria-label="Cari lowongan"
           icon={Search}
           placeholder="Cari judul, kode, atau deskripsi..."
           value={filters.search}
@@ -73,6 +72,7 @@ export default function LowonganPublikPage() {
           }
         />
         <Select
+          aria-label="Filter program studi"
           value={filters.program_studi}
           onChange={(event) =>
             setFilters((current) => ({ ...current, program_studi: event.target.value }))
@@ -80,14 +80,15 @@ export default function LowonganPublikPage() {
           options={prodiOptions}
         />
         <Select
+          aria-label="Filter status lowongan"
           value={filters.status}
           onChange={(event) =>
             setFilters((current) => ({ ...current, status: event.target.value }))
           }
           options={STATUS_OPTIONS}
         />
-        <div className="flex gap-2">
-          <Button type="submit" icon={Filter} className="flex-1">
+        <div className="flex gap-2 sm:col-span-2 lg:col-span-1">
+          <Button type="submit" icon={Filter} className="flex-1 lg:flex-none">
             Filter
           </Button>
           {(applied.search || applied.program_studi || applied.status) && (
@@ -96,7 +97,7 @@ export default function LowonganPublikPage() {
             </Button>
           )}
         </div>
-      </form>
+      </FilterBar>
 
       {loading ? (
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

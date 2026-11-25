@@ -4,6 +4,8 @@ import { ArrowRight, ClipboardCheck, FileText, Search } from 'lucide-react'
 import useApi from '../../hooks/useApi'
 import { adminService } from '../../services/adminService'
 import PageHeader from '../../components/ui/PageHeader'
+import FilterBar from '../../components/ui/FilterBar'
+import { Input, Select } from '../../components/ui/Input'
 import { Card } from '../../components/ui/Card'
 import { Table, TBody, TD, TH, THead, TR, TableWrapper } from '../../components/ui/Table'
 import Button, { buttonClasses } from '../../components/ui/Button'
@@ -80,77 +82,53 @@ export default function PendaftaranPage() {
         }
       />
 
-      <Card className="mb-5 p-4">
-        <form onSubmit={applyFilter} className="grid gap-3 lg:grid-cols-[1fr_1fr_auto] lg:items-end">
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div>
-              <label htmlFor="cari-pendaftaran" className="field-label">
-                Cari pendaftar
-              </label>
-              <div className="relative">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  id="cari-pendaftaran"
-                  className="field-input pl-10"
-                  placeholder="Nama, NIM, atau lowongan"
-                  value={draft.search}
-                  onChange={(event) =>
-                    setDraft((current) => ({ ...current, search: event.target.value }))
-                  }
-                />
-              </div>
-            </div>
-            <div>
-              <label htmlFor="lowongan-filter" className="field-label">
-                Lowongan
-              </label>
-              <select
-                id="lowongan-filter"
-                className="field-input"
-                value={draft.lowongan_id}
-                onChange={(event) =>
-                  setDraft((current) => ({ ...current, lowongan_id: event.target.value }))
-                }
-              >
-                <option value="">Semua lowongan</option>
-                {lowonganOptions.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.kode_lowongan} — {item.judul}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-          <div>
-            <label htmlFor="status-filter" className="field-label">
-              Status
-            </label>
-            <select
-              id="status-filter"
-              className="field-input"
-              value={draft.status}
-              onChange={(event) =>
-                setDraft((current) => ({ ...current, status: event.target.value }))
-              }
-            >
-              <option value="">Semua status</option>
-              {STATUS_FILTERS.map((item) => (
-                <option key={item.value} value={item.value}>
-                  {item.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="flex gap-2">
-            <Button type="submit" icon={Search}>
-              Terapkan
-            </Button>
-            <Button type="button" variant="secondary" onClick={resetFilter}>
-              Reset
-            </Button>
-          </div>
-        </form>
-      </Card>
+      <FilterBar columns={4} onSubmit={applyFilter}>
+        <Input
+          label="Cari pendaftar"
+          placeholder="Nama, NIM, atau lowongan"
+          icon={Search}
+          value={draft.search}
+          onChange={(event) =>
+            setDraft((current) => ({ ...current, search: event.target.value }))
+          }
+        />
+        <Select
+          label="Lowongan"
+          value={draft.lowongan_id}
+          onChange={(event) =>
+            setDraft((current) => ({ ...current, lowongan_id: event.target.value }))
+          }
+        >
+          <option value="">Semua lowongan</option>
+          {lowonganOptions.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.kode_lowongan} — {item.judul}
+            </option>
+          ))}
+        </Select>
+        <Select
+          label="Status"
+          value={draft.status}
+          onChange={(event) =>
+            setDraft((current) => ({ ...current, status: event.target.value }))
+          }
+        >
+          <option value="">Semua status</option>
+          {STATUS_FILTERS.map((item) => (
+            <option key={item.value} value={item.value}>
+              {item.label}
+            </option>
+          ))}
+        </Select>
+        <div className="flex gap-2 sm:col-span-2 lg:col-span-1">
+          <Button type="submit" icon={Search} className="flex-1 lg:flex-none">
+            Terapkan
+          </Button>
+          <Button type="button" variant="secondary" onClick={resetFilter}>
+            Reset
+          </Button>
+        </div>
+      </FilterBar>
 
       {loading ? (
         <TableSkeleton rows={6} cols={7} />

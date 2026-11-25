@@ -5,12 +5,13 @@ import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import { adminService } from '../../services/adminService'
 import PageHeader from '../../components/ui/PageHeader'
+import FilterBar from '../../components/ui/FilterBar'
 import { Card } from '../../components/ui/Card'
 import { Table, TBody, TD, TH, THead, TR, TableWrapper } from '../../components/ui/Table'
 import Button from '../../components/ui/Button'
 import Badge from '../../components/ui/Badge'
 import Modal from '../../components/ui/Modal'
-import { Input } from '../../components/ui/Input'
+import { Input, Select } from '../../components/ui/Input'
 import Pagination from '../../components/ui/Pagination'
 import EmptyState from '../../components/ui/EmptyState'
 import ErrorState from '../../components/ui/ErrorState'
@@ -121,53 +122,37 @@ export default function UsersPage() {
         breadcrumb={[{ label: 'Dashboard', to: '/admin' }, { label: 'Akun Pengguna' }]}
       />
 
-      <Card className="mb-5 p-4">
-        <form onSubmit={applyFilter} className="grid gap-3 sm:grid-cols-[1fr_auto_auto] sm:items-end">
-          <div>
-            <label htmlFor="cari-user" className="field-label">
-              Cari pengguna
-            </label>
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                id="cari-user"
-                className="field-input pl-10"
-                placeholder="Nama atau email"
-                value={draft.search}
-                onChange={(event) =>
-                  setDraft((current) => ({ ...current, search: event.target.value }))
-                }
-              />
-            </div>
-          </div>
-          <div>
-            <label htmlFor="role-user" className="field-label">
-              Peran
-            </label>
-            <select
-              id="role-user"
-              className="field-input"
-              value={draft.role}
-              onChange={(event) =>
-                setDraft((current) => ({ ...current, role: event.target.value }))
-              }
-            >
-              <option value="">Semua peran</option>
-              <option value="mahasiswa">Mahasiswa</option>
-              <option value="dosen">Dosen</option>
-              <option value="admin">Administrator</option>
-            </select>
-          </div>
-          <div className="flex gap-2">
-            <Button type="submit" icon={Search}>
-              Terapkan
-            </Button>
-            <Button type="button" variant="secondary" onClick={resetFilter}>
-              Reset
-            </Button>
-          </div>
-        </form>
-      </Card>
+      <FilterBar columns={3} onSubmit={applyFilter}>
+        <Input
+          label="Cari pengguna"
+          placeholder="Nama atau email"
+          icon={Search}
+          value={draft.search}
+          onChange={(event) =>
+            setDraft((current) => ({ ...current, search: event.target.value }))
+          }
+        />
+        <Select
+          label="Peran"
+          value={draft.role}
+          onChange={(event) =>
+            setDraft((current) => ({ ...current, role: event.target.value }))
+          }
+        >
+          <option value="">Semua peran</option>
+          <option value="mahasiswa">Mahasiswa</option>
+          <option value="dosen">Dosen</option>
+          <option value="admin">Administrator</option>
+        </Select>
+        <div className="flex gap-2 sm:col-span-2 lg:col-span-1">
+          <Button type="submit" icon={Search} className="flex-1 lg:flex-none">
+            Terapkan
+          </Button>
+          <Button type="button" variant="secondary" onClick={resetFilter}>
+            Reset
+          </Button>
+        </div>
+      </FilterBar>
 
       {loading ? (
         <TableSkeleton rows={6} cols={5} />
