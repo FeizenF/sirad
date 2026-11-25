@@ -96,7 +96,7 @@ export default function LaporanPage() {
       />
 
       <div className="print-area">
-        <div className="mb-5 flex flex-col gap-2 rounded-lg border border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between no-print">
+        <div className="mb-5 flex flex-col gap-2 border-y border-slate-200 py-3 sm:flex-row sm:items-center sm:justify-between no-print">
           <label htmlFor="filter-laporan" className="text-sm font-medium text-slate-700">
             Filter lowongan
           </label>
@@ -122,7 +122,7 @@ export default function LaporanPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+        <div className="metric-strip sm:grid-cols-3 xl:grid-cols-5">
           <StatCard
             icon={FileText}
             label="Total Lowongan"

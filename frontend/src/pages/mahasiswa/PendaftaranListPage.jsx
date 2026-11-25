@@ -8,11 +8,12 @@ import { Card } from '../../components/ui/Card'
 import { Table, TBody, TD, TH, THead, TR, TableWrapper } from '../../components/ui/Table'
 import { StatusBadge } from '../../components/ui/Badge'
 import Pagination from '../../components/ui/Pagination'
+import SegmentedTabs from '../../components/ui/SegmentedTabs'
 import EmptyState from '../../components/ui/EmptyState'
 import ErrorState from '../../components/ui/ErrorState'
 import { TableSkeleton } from '../../components/ui/Loading'
 import { buttonClasses } from '../../components/ui/Button'
-import { cn, formatDate, STATUS_META } from '../../utils/format'
+import { formatDate } from '../../utils/format'
 
 const FILTERS = [
   { value: '', label: 'Semua' },
@@ -51,26 +52,16 @@ export default function PendaftaranListPage() {
         }
       />
 
-      <div className="mb-4 flex flex-wrap gap-2">
-        {FILTERS.map((filter) => (
-          <button
-            key={filter.value}
-            type="button"
-            onClick={() => {
-              setStatus(filter.value)
-              setPage(1)
-            }}
-            className={cn(
-              'rounded-md px-3 py-1.5 text-xs font-semibold transition',
-              status === filter.value
-                ? 'bg-brand-600 text-white shadow-sm'
-                : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
-            )}
-          >
-            {filter.label}
-          </button>
-        ))}
-      </div>
+      <SegmentedTabs
+        className="mb-6"
+        label="Filter status pendaftaran"
+        items={FILTERS}
+        value={status}
+        onChange={(value) => {
+          setStatus(value)
+          setPage(1)
+        }}
+      />
 
       {loading ? (
         <TableSkeleton rows={5} cols={5} />

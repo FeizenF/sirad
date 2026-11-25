@@ -167,7 +167,7 @@ function Sidebar({ menu, open, onClose, user }) {
           </Link>
           <button
             type="button"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white lg:hidden"
+            className="rounded-md p-1.5 text-slate-400 hover:bg-white/10 hover:text-white lg:hidden"
             onClick={onClose}
             aria-label="Tutup sidebar"
           >
@@ -264,7 +264,7 @@ function ProfileMenu() {
             <Link
               to={`/${user?.role}/profil`}
               onClick={() => setOpen(false)}
-              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-slate-900"
+              className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-slate-900"
             >
               <UserRound className="h-4 w-4 text-slate-400" />
               Profil Saya
@@ -272,7 +272,7 @@ function ProfileMenu() {
             <button
               type="button"
               onClick={handleLogout}
-              className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 transition hover:bg-red-50"
+              className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-red-600 transition hover:bg-red-50"
             >
               <LogOut className="h-4 w-4" />
               Keluar

@@ -14,6 +14,7 @@ import useApi from '../hooks/useApi'
 import PageHeader from '../components/ui/PageHeader'
 import { Card } from '../components/ui/Card'
 import Button from '../components/ui/Button'
+import SegmentedTabs from '../components/ui/SegmentedTabs'
 import EmptyState from '../components/ui/EmptyState'
 import ErrorState from '../components/ui/ErrorState'
 import { PageLoader } from '../components/ui/Loading'
@@ -21,10 +22,10 @@ import Badge from '../components/ui/Badge'
 import { cn, formatRelative } from '../utils/format'
 
 const TONES = {
-  success: 'bg-emerald-50 text-emerald-600',
-  warning: 'bg-amber-50 text-amber-600',
-  danger: 'bg-red-50 text-red-600',
-  info: 'bg-brand-50 text-brand-600',
+  success: 'border-emerald-500',
+  warning: 'border-amber-500',
+  danger: 'border-red-500',
+  info: 'border-brand-500',
 }
 
 export default function NotifikasiPage() {
@@ -105,32 +106,16 @@ export default function NotifikasiPage() {
         }
       />
 
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setFilter('all')}
-          className={cn(
-            'rounded-md px-4 py-2.5 text-sm font-semibold transition',
-            filter === 'all'
-              ? 'bg-brand-600 text-white shadow-sm'
-              : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
-          )}
-        >
-          Semua ({items.length})
-        </button>
-        <button
-          type="button"
-          onClick={() => setFilter('unread')}
-          className={cn(
-            'rounded-md px-4 py-2.5 text-sm font-semibold transition',
-            filter === 'unread'
-              ? 'bg-brand-600 text-white shadow-sm'
-              : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
-          )}
-        >
-          Belum dibaca ({unread})
-        </button>
-      </div>
+      <SegmentedTabs
+        className="mb-6"
+        label="Filter notifikasi"
+        items={[
+          { value: 'all', label: `Semua (${items.length})` },
+          { value: 'unread', label: `Belum dibaca (${unread})` },
+        ]}
+        value={filter}
+        onChange={setFilter}
+      />
 
       <Card className="overflow-hidden">
         {visible.length === 0 ? (
@@ -145,18 +130,12 @@ export default function NotifikasiPage() {
               <li
                 key={item.id}
                 className={cn(
-                  'flex gap-4 px-4 py-4 transition sm:px-5',
+                  'flex gap-3 border-l-2 py-4 pl-3 pr-1 transition sm:pl-4',
+                  TONES[item.tipe] || TONES.info,
                   item.is_read ? 'bg-white' : 'bg-brand-50/30',
                 )}
               >
-                <span
-                  className={cn(
-                    'mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md',
-                    TONES[item.tipe] || TONES.info,
-                  )}
-                >
-                  <Megaphone className="h-5 w-5" />
-                </span>
+                <Megaphone className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="flex items-center gap-2">

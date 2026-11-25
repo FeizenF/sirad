@@ -12,6 +12,7 @@ import Modal from '../../components/ui/Modal'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import { Input, Select, Textarea } from '../../components/ui/Input'
 import Pagination from '../../components/ui/Pagination'
+import SegmentedTabs from '../../components/ui/SegmentedTabs'
 import EmptyState from '../../components/ui/EmptyState'
 import ErrorState from '../../components/ui/ErrorState'
 import { TableSkeleton } from '../../components/ui/Loading'
@@ -157,30 +158,21 @@ export default function SeleksiPage() {
         }
       />
 
-      <div className="mb-4 flex flex-wrap gap-2">
-        {[
+      <SegmentedTabs
+        className="mb-6"
+        label="Filter status seleksi"
+        items={[
           { value: '', label: 'Semua' },
           { value: 'dijadwalkan', label: 'Dijadwalkan' },
           { value: 'selesai', label: 'Selesai' },
           { value: 'dibatalkan', label: 'Dibatalkan' },
-        ].map((item) => (
-          <button
-            key={item.value}
-            type="button"
-            onClick={() => {
-              setStatus(item.value)
-              setPage(1)
-            }}
-            className={
-              status === item.value
-                ? 'rounded-md bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm'
-                : 'rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50'
-            }
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
+        ]}
+        value={status}
+        onChange={(value) => {
+          setStatus(value)
+          setPage(1)
+        }}
+      />
 
       {loading ? (
         <TableSkeleton rows={5} cols={7} />
