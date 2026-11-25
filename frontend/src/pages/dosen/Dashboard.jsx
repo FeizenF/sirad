@@ -84,7 +84,7 @@ export default function DosenDashboard() {
         />
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
         <Card className="overflow-hidden lg:col-span-2">
           <CardHeader
             title="Calon yang Belum Dinilai"

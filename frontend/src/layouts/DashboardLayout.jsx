@@ -152,15 +152,15 @@ function Sidebar({ menu, open, onClose, user }) {
         )}
       >
         <div className="flex h-16 items-center justify-between gap-3 border-b border-white/10 px-5">
-          <Link to={`/${user?.role || 'mahasiswa'}`} className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-white">
+          <Link to={`/${user?.role || 'mahasiswa'}`} className="flex min-w-0 items-center gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white">
               <GraduationCap className="h-5 w-5" />
             </span>
-            <span className="leading-tight">
+            <span className="min-w-0 leading-tight">
               <span className="block text-sm font-bold tracking-wide text-white">
                 SIRAD
               </span>
-              <span className="block text-2xs font-medium text-slate-300">
+              <span className="block whitespace-nowrap text-[10px] font-medium text-slate-300 sm:text-2xs">
                 Rekrutmen Asisten Dosen
               </span>
             </span>
@@ -325,7 +325,7 @@ export default function DashboardLayout() {
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="relative flex items-center gap-2">
               <Link
                 to={searchPath}
                 className="hidden h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700 sm:inline-flex"

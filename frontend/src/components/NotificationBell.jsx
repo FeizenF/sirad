@@ -73,7 +73,7 @@ export default function NotificationBell() {
   }
 
   return (
-    <div className="relative" ref={containerRef}>
+    <div ref={containerRef}>
       <button
         type="button"
         onClick={handleOpen}

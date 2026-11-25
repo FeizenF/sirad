@@ -107,7 +107,7 @@ export default function AdminDashboard() {
         />
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader
             title="Tren Pendaftar"
@@ -133,7 +133,7 @@ export default function AdminDashboard() {
                         title={`${item.label}: ${item.jumlah} pendaftar`}
                       />
                     </div>
-                    <span className="w-full truncate text-center text-[11px] text-slate-500">
+                    <span className="w-full text-center text-[10px] leading-tight text-slate-500 sm:text-[11px]">
                       {item.label}
                     </span>
                   </div>
@@ -183,7 +183,7 @@ export default function AdminDashboard() {
         </Card>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
         <Card className="overflow-hidden lg:col-span-2">
           <CardHeader
             title="Pendaftaran Terbaru"
@@ -329,7 +329,7 @@ export default function AdminDashboard() {
 
       <p className="mt-6 text-xs text-slate-500">
         Data ditampilkan secara langsung dari database. Gunakan menu{' '}
-        <Link to="/admin/users" className={buttonClasses({ variant: 'ghost', size: 'xs' })}>
+        <Link to="/admin/users" className="font-semibold text-brand-600 hover:underline">
           Akun Pengguna
         </Link>{' '}
         untuk mengelola status akun.
