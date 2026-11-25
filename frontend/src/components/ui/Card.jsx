@@ -19,22 +19,20 @@ export function CardHeader({
   return (
     <div
       className={cn(
-        'flex flex-col gap-3 border-b border-slate-100 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5',
+        'flex flex-col gap-2 border-b border-slate-200 px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-5',
         className,
       )}
     >
-      <div className="flex min-w-0 items-start gap-3">
-        {Icon && (
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
-            <Icon className="h-4.5 w-4.5" />
-          </span>
-        )}
-        <div className="min-w-0">
-          <h2 className="text-base font-semibold text-slate-900">{title}</h2>
-          {description && (
-            <p className="mt-0.5 text-sm text-slate-500">{description}</p>
-          )}
+      <div className="min-w-0">
+        <div className="flex items-center gap-2">
+          {Icon && <Icon className="h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />}
+          <h2 className="text-sm font-semibold tracking-tight text-slate-900">{title}</h2>
         </div>
+        {description && (
+          <p className="mt-1 text-xs leading-relaxed text-slate-500 sm:text-sm">
+            {description}
+          </p>
+        )}
       </div>
       {action && <div className="shrink-0">{action}</div>}
       {children}
@@ -54,7 +52,7 @@ export function CardFooter({ className, children }) {
   return (
     <div
       className={cn(
-        'flex flex-col gap-3 border-t border-slate-100 px-4 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-5',
+        'flex flex-col gap-3 border-t border-slate-200 px-4 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-5',
         className,
       )}
     >

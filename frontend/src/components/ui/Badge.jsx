@@ -7,22 +7,22 @@ import {
 } from '../../utils/format'
 
 const TONES = {
-  neutral: 'bg-slate-100 text-slate-600 ring-slate-200',
-  brand: 'bg-brand-50 text-brand-700 ring-brand-200',
-  info: 'bg-sky-50 text-sky-700 ring-sky-200',
-  success: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
-  warning: 'bg-amber-50 text-amber-700 ring-amber-200',
-  danger: 'bg-red-50 text-red-700 ring-red-200',
-  purple: 'bg-violet-50 text-violet-700 ring-violet-200',
+  neutral: 'border-slate-200 bg-slate-50 text-slate-600',
+  brand: 'border-brand-200 bg-brand-50 text-brand-700',
+  info: 'border-sky-200 bg-sky-50 text-sky-700',
+  success: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+  warning: 'border-amber-200 bg-amber-50 text-amber-700',
+  danger: 'border-red-200 bg-red-50 text-red-700',
+  purple: 'border-violet-200 bg-violet-50 text-violet-700',
 }
 
 const DOT_TONES = {
   neutral: 'bg-slate-400',
-  brand: 'bg-brand-500',
+  brand: 'bg-brand-600',
   info: 'bg-sky-500',
-  success: 'bg-emerald-500',
+  success: 'bg-emerald-600',
   warning: 'bg-amber-500',
-  danger: 'bg-red-500',
+  danger: 'bg-red-600',
   purple: 'bg-violet-500',
 }
 
@@ -35,14 +35,15 @@ export default function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset',
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded border px-2 py-0.5 text-xs font-medium',
         TONES[tone] || TONES.neutral,
         className,
       )}
     >
       {dot && (
         <span
-          className={cn('h-1.5 w-1.5 rounded-full', DOT_TONES[tone] || DOT_TONES.neutral)}
+          className={cn('h-1.5 w-1.5 shrink-0 rounded-full', DOT_TONES[tone] || DOT_TONES.neutral)}
+          aria-hidden="true"
         />
       )}
       {children}

@@ -13,7 +13,7 @@ export function Spinner({ className }) {
 export function PageLoader({ label = 'Memuat data...' }) {
   return (
     <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-slate-500">
-      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-soft">
+      <div className="flex h-12 w-12 items-center justify-center border border-slate-200 bg-white">
         <Spinner className="h-6 w-6" />
       </div>
       <p className="text-sm font-medium">{label}</p>

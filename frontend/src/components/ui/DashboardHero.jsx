@@ -1,8 +1,8 @@
 import { cn } from '../../utils/format'
 
 /**
- * Shared navy hero used by the mahasiswa, dosen, and admin dashboards.
- * Keeps padding, typography, and action sizing identical across roles.
+ * Editorial page heading shared by role dashboards. Actions stay on the same
+ * reading axis as the title so dashboard pages open with information, not decor.
  */
 export default function DashboardHero({
   eyebrow,
@@ -15,25 +15,26 @@ export default function DashboardHero({
   return (
     <section
       className={cn(
-        'relative mb-6 overflow-hidden rounded-2xl bg-navy-800 p-5 text-white shadow-card sm:p-8',
+        'mb-6 border-b border-slate-200 pb-5',
         className,
       )}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.35),transparent_60%)]"
-      />
-      <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           {eyebrow && (
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-brand-100">
-              {Icon && <Icon className="h-3.5 w-3.5" aria-hidden="true" />}
-              {eyebrow}
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="h-3 w-0.5 bg-brand-600" aria-hidden="true" />
+              <span className="text-2xs font-semibold uppercase tracking-[0.18em] text-brand-600">
+                {Icon && <Icon className="mr-1.5 inline h-3.5 w-3.5" aria-hidden="true" />}
+                {eyebrow}
+              </span>
+            </div>
           )}
-          <h1 className="hero-title mt-3">{title}</h1>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+            {title}
+          </h1>
           {description && (
-            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-200">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
               {description}
             </p>
           )}
