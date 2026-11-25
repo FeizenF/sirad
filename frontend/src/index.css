@@ -5,12 +5,22 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* Keep anchored sections clear of the sticky public/dashboard header */
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
-    @apply bg-slate-50 text-slate-800 antialiased;
+    @apply bg-slate-50 text-slate-700 antialiased;
+    font-family: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'cv11';
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.028em;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -25,6 +35,11 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 
   ::selection {
@@ -37,44 +52,85 @@
 }
 
 @layer components {
+  /* Typography -------------------------------------------------------- */
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-widest text-brand-600;
+    @apply text-2xs font-semibold uppercase tracking-[0.18em] text-brand-600;
   }
 
   .page-title {
-    @apply text-xl font-bold tracking-tight text-slate-900 sm:text-2xl;
+    @apply text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl;
   }
 
   .hero-title {
-    @apply text-2xl font-bold tracking-tight sm:text-3xl;
+    @apply text-2xl font-semibold tracking-tight text-white sm:text-3xl;
   }
 
   .section-title {
-    @apply text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl;
+    @apply text-2xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-3xl;
   }
 
+  .section-lead {
+    @apply mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base;
+  }
+
+  .section-head {
+    @apply border-b border-slate-200 pb-5;
+  }
+
+  .hairline {
+    @apply border-t border-slate-200;
+  }
+
+  /* Surfaces ---------------------------------------------------------- */
+  .surface {
+    @apply rounded-lg border border-slate-200 bg-white;
+  }
+
+  .data-list {
+    @apply divide-y divide-slate-100;
+  }
+
+  .data-row {
+    @apply flex flex-col gap-3 px-5 py-4 transition-colors hover:bg-slate-50/70 sm:flex-row sm:items-center sm:justify-between;
+  }
+
+  /* Metrics are read as a single instrument panel, not separate cards. */
+  .metric-strip {
+    @apply grid grid-cols-2 divide-x divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white sm:grid-cols-4 sm:divide-y-0;
+  }
+
+  .metric-cell {
+    @apply min-w-0 px-4 py-4 sm:px-5;
+  }
+
+  .metric-label {
+    @apply block truncate text-2xs font-semibold uppercase tracking-[0.12em] text-slate-500;
+  }
+
+  .metric-value {
+    @apply mt-2 block text-2xl font-semibold leading-none tracking-tight text-slate-900;
+  }
+
+  /* Forms ------------------------------------------------------------- */
   .field-label {
     @apply mb-1.5 block text-sm font-medium text-slate-700;
   }
 
   .field-input {
-    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500;
+    @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500;
   }
 
   .field-error {
     @apply mt-1.5 flex items-center gap-1 text-xs font-medium text-red-600;
   }
 
-  .surface {
-    @apply rounded-2xl border border-slate-200 bg-white shadow-soft;
-  }
-
+  /* Tables ------------------------------------------------------------ */
   .table-base {
     @apply w-full border-collapse text-left text-sm;
   }
 
   .table-head {
-    @apply border-b border-slate-200 bg-slate-50/80 text-xs font-semibold uppercase tracking-wide text-slate-500;
+    @apply border-b border-slate-200 bg-slate-50 text-2xs font-semibold uppercase tracking-[0.14em] text-slate-500;
   }
 
   .table-head th {
@@ -82,7 +138,7 @@
   }
 
   .table-row {
-    @apply border-b border-slate-100 transition hover:bg-slate-50/70;
+    @apply border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50/70;
   }
 
   .table-row td {
@@ -101,6 +157,19 @@
 
   .scrollbar-thin::-webkit-scrollbar-thumb {
     @apply rounded-full bg-slate-300;
+  }
+
+  /* Public-page reveal: section-level, never per word or control. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
   }
 }
 
