@@ -207,7 +207,7 @@ export default function LowonganDetailPublikPage() {
                 <ul className="space-y-3">
                   {lowongan.dosen.map((dosen) => (
                     <li key={dosen.id} className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600">
                         {dosen.nama
                           ?.split(' ')
                           .slice(0, 2)

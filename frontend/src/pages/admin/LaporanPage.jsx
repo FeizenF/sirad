@@ -96,7 +96,7 @@ export default function LaporanPage() {
       />
 
       <div className="print-area">
-        <div className="mb-5 flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between no-print">
+        <div className="mb-5 flex flex-col gap-2 rounded-lg border border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between no-print">
           <label htmlFor="filter-laporan" className="text-sm font-medium text-slate-700">
             Filter lowongan
           </label>
@@ -116,7 +116,7 @@ export default function LaporanPage() {
         </div>
 
         <div className="mb-5 hidden print:block">
-          <h2 className="text-lg font-bold text-slate-900">Laporan Rekrutmen Asisten Dosen</h2>
+          <h2 className="text-lg font-semibold text-slate-900">Laporan Rekrutmen Asisten Dosen</h2>
           <p className="mt-1 text-sm text-slate-600">
             Dicetak pada {formatDate(new Date().toISOString(), { withTime: true })}
           </p>

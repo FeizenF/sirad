@@ -202,7 +202,7 @@ export default function DosenPendaftaranDetailPage() {
                   ? `/dosen/lowongan/${pendaftaran.lowongan_id}`
                   : '/dosen/tugas'
               }
-              className="inline-flex h-9 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-slate-200 bg-white px-3.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
             >
               <ArrowLeft className="h-4 w-4" />
               Kembali
@@ -213,7 +213,7 @@ export default function DosenPendaftaranDetailPage() {
       />
 
       {pendaftaran.catatan_admin && (
-        <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3.5">
+        <div className="mb-6 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3.5">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
           <div>
             <p className="text-sm font-semibold text-amber-900">Catatan admin</p>
@@ -352,7 +352,7 @@ export default function DosenPendaftaranDetailPage() {
                       <div
                         key={nilai.id}
                         className={cn(
-                          'rounded-xl border p-4',
+                          'rounded-md border p-4',
                           milikSaya
                             ? 'border-brand-200 bg-brand-50/40'
                             : 'border-slate-200',
@@ -389,11 +389,11 @@ export default function DosenPendaftaranDetailPage() {
                     )
                   })}
                   {pendaftaran.rata_rata_nilai != null && (
-                    <div className="flex items-center justify-between rounded-xl bg-slate-100 px-4 py-3">
+                    <div className="flex items-center justify-between rounded-md bg-slate-100 px-4 py-3">
                       <span className="text-sm font-semibold text-slate-700">
                         Rata-rata seluruh penilaian
                       </span>
-                      <span className="text-lg font-bold text-slate-900">
+                      <span className="text-lg font-semibold text-slate-900">
                         {formatScore(pendaftaran.rata_rata_nilai)}
                       </span>
                     </div>
@@ -428,7 +428,7 @@ export default function DosenPendaftaranDetailPage() {
             />
             <CardBody>
               {!bolehMenilai ? (
-                <div className="flex items-start gap-3 rounded-xl bg-amber-50 px-4 py-3">
+                <div className="flex items-start gap-3 rounded-md bg-amber-50 px-4 py-3">
                   <AlertTriangle className="mt-0.5 h-4.5 w-4.5 shrink-0 text-amber-600" />
                   <p className="text-xs leading-relaxed text-amber-800">
                     Penilaian hanya dapat dilakukan setelah pendaftar lolos verifikasi
@@ -456,12 +456,12 @@ export default function DosenPendaftaranDetailPage() {
                     />
                   ))}
 
-                  <div className="rounded-xl bg-slate-50 px-4 py-3">
+                  <div className="rounded-md bg-slate-50 px-4 py-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                         Rata-rata sementara
                       </span>
-                      <span className="text-lg font-bold text-brand-700">
+                      <span className="text-lg font-semibold text-brand-700">
                         {rataRataForm ?? '—'}
                       </span>
                     </div>
@@ -574,7 +574,7 @@ export default function DosenPendaftaranDetailPage() {
           </Card>
 
           {penilaianSaya && (
-            <div className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3.5">
+            <div className="flex items-start gap-3 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3.5">
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
               <div>
                 <p className="text-sm font-semibold text-emerald-900">
@@ -605,10 +605,10 @@ function InfoItem({ label, value, className }) {
 function ScoreItem({ label, value }) {
   return (
     <div className="rounded-lg bg-white px-3 py-2 text-center ring-1 ring-slate-100">
-      <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
+      <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
         {label}
       </p>
-      <p className="mt-0.5 text-base font-bold text-slate-800">{formatScore(value)}</p>
+      <p className="mt-0.5 text-base font-semibold text-slate-800">{formatScore(value)}</p>
     </div>
   )
 }

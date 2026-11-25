@@ -168,7 +168,7 @@ export function Checkbox({ label, description, className, id, ...props }) {
     <label
       htmlFor={inputId}
       className={cn(
-        'flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white p-3 transition hover:border-brand-200 hover:bg-brand-50/40',
+        'flex cursor-pointer items-start gap-3 rounded-md border border-slate-200 bg-white p-3 transition hover:border-brand-200 hover:bg-brand-50/40',
         className,
       )}
     >

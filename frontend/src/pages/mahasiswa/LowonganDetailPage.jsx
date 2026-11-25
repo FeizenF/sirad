@@ -87,7 +87,7 @@ export default function MahasiswaLowonganDetailPage() {
               <p className="whitespace-pre-line text-sm leading-relaxed text-slate-600">
                 {lowongan.deskripsi}
               </p>
-              <div className="mt-6 grid grid-cols-1 gap-4 border-t border-slate-100 pt-5 sm:grid-cols-3">
+              <div className="mt-6 grid grid-cols-1 gap-4 border-t border-slate-200 pt-5 sm:grid-cols-3">
                 <InfoBox icon={CalendarDays} label="Mulai pendaftaran" value={formatDate(lowongan.periode_mulai)} />
                 <InfoBox icon={CalendarDays} label="Akhir pendaftaran" value={formatDate(lowongan.periode_selesai)} />
                 <InfoBox icon={Users} label="Kuota" value={`${lowongan.kuota} orang`} />
@@ -107,7 +107,7 @@ export default function MahasiswaLowonganDetailPage() {
                   {lowongan.persyaratan.map((item) => (
                     <li
                       key={item.id}
-                      className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/50 p-3.5"
+                      className="flex items-start gap-3 rounded-md border border-slate-200 bg-slate-50/50 p-3.5"
                     >
                       <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-emerald-600" />
                       <div className="min-w-0">
@@ -142,7 +142,7 @@ export default function MahasiswaLowonganDetailPage() {
           <Card>
             <CardBody>
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                <span className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-50 text-brand-600">
                   <GraduationCap className="h-5 w-5" />
                 </span>
                 <div>
@@ -151,7 +151,7 @@ export default function MahasiswaLowonganDetailPage() {
                 </div>
               </div>
 
-              <div className="mt-4 rounded-xl border border-slate-100 bg-slate-50/60 p-3 text-xs leading-relaxed text-slate-600">
+              <div className="mt-4 rounded-md border border-slate-200 bg-slate-50/60 p-3 text-xs leading-relaxed text-slate-600">
                 {lowongan.berjalan
                   ? 'Periode pendaftaran sedang dibuka. Anda dapat mendaftar jika profil akademik sudah lengkap.'
                   : 'Periode pendaftaran lowongan ini telah berakhir.'}
@@ -159,8 +159,8 @@ export default function MahasiswaLowonganDetailPage() {
 
               {lowongan.sudah_mendaftar ? (
                 <div className="mt-4 space-y-3">
-                  <div className="rounded-xl border border-brand-100 bg-brand-50/60 p-3">
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-brand-700">
+                  <div className="rounded-md border border-brand-100 bg-brand-50/60 p-3">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-brand-700">
                       Anda sudah mendaftar
                     </p>
                     <div className="mt-1.5">
@@ -203,7 +203,7 @@ export default function MahasiswaLowonganDetailPage() {
                 <ul className="space-y-3">
                   {lowongan.dosen.map((dosen) => (
                     <li key={dosen.id} className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-slate-600">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600">
                         {dosen.nama
                           ?.split(' ')
                           .slice(0, 2)
@@ -242,8 +242,8 @@ export default function MahasiswaLowonganDetailPage() {
 
 function InfoBox({ icon: Icon, label, value }) {
   return (
-    <div className="rounded-xl bg-slate-50 p-3">
-      <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+    <div className="rounded-md bg-slate-50 p-3">
+      <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
         <Icon className="h-3.5 w-3.5" />
         {label}
       </p>

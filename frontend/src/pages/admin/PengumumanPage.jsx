@@ -162,7 +162,7 @@ export default function PengumumanPage() {
       />
 
       {lowonganOptions.length === 0 && !loading && (
-        <div className="mb-5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="mb-5 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
           Belum ada lowongan. Buat lowongan terlebih dahulu sebelum membuat pengumuman hasil.
         </div>
       )}

@@ -77,21 +77,21 @@ export default function NotificationBell() {
       <button
         type="button"
         onClick={handleOpen}
-        className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700"
+        className="relative inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700"
         aria-label="Notifikasi"
         aria-expanded={open}
       >
         <Bell className="h-5 w-5" />
         {unread > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white ring-2 ring-white">
+          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-2xs font-semibold text-white ring-2 ring-white">
             {unread > 9 ? '9+' : unread}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card animate-scale-in">
-          <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
+        <div className="absolute right-0 z-50 mt-2 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-lg border border-slate-200 bg-white  animate-scale-in">
+          <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
             <div>
               <p className="text-sm font-semibold text-slate-900">Notifikasi</p>
               <p className="text-xs text-slate-500">{unread} belum dibaca</p>
@@ -115,7 +115,7 @@ export default function NotificationBell() {
               </div>
             ) : items.length === 0 ? (
               <div className="flex flex-col items-center px-6 py-10 text-center">
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-slate-100 text-slate-400">
                   <Bell className="h-5 w-5" />
                 </span>
                 <p className="mt-3 text-sm font-medium text-slate-700">
@@ -170,7 +170,7 @@ export default function NotificationBell() {
           <Link
             to={`/${role}/notifikasi`}
             onClick={() => setOpen(false)}
-            className="block border-t border-slate-100 px-4 py-3 text-center text-xs font-semibold text-brand-600 transition hover:bg-brand-50"
+            className="block border-t border-slate-200 px-4 py-3 text-center text-xs font-semibold text-brand-600 transition hover:bg-brand-50"
           >
             Lihat semua notifikasi
           </Link>

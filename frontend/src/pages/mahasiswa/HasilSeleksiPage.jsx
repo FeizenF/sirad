@@ -44,19 +44,19 @@ export default function HasilSeleksiPage() {
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
               Hasil Dipublikasikan
             </p>
-            <p className="mt-2 text-2xl font-bold text-slate-900">{items.length}</p>
+            <p className="mt-2 text-2xl font-semibold text-slate-900">{items.length}</p>
           </div>
           <div className="surface p-5">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
               Dinyatakan Lulus
             </p>
-            <p className="mt-2 text-2xl font-bold text-emerald-600">{totalLulus}</p>
+            <p className="mt-2 text-2xl font-semibold text-emerald-600">{totalLulus}</p>
           </div>
           <div className="surface p-5">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
               Total Lowongan
             </p>
-            <p className="mt-2 text-2xl font-bold text-slate-900">
+            <p className="mt-2 text-2xl font-semibold text-slate-900">
               {new Set(items.map((item) => item.pendaftaran?.lowongan_id)).size}
             </p>
           </div>
@@ -86,14 +86,14 @@ export default function HasilSeleksiPage() {
               <Card key={pendaftaran.id}>
                 <div
                   className={cn(
-                    'flex flex-col gap-4 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between',
+                    'flex flex-col gap-4 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between',
                     lulus ? 'bg-emerald-50/60' : 'bg-red-50/40',
                   )}
                 >
                   <div className="flex items-start gap-3">
                     <span
                       className={cn(
-                        'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl',
+                        'flex h-11 w-11 shrink-0 items-center justify-center rounded-lg',
                         lulus
                           ? 'bg-emerald-100 text-emerald-600'
                           : 'bg-red-100 text-red-600',
@@ -109,7 +109,7 @@ export default function HasilSeleksiPage() {
                       <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                         {pendaftaran.lowongan?.kode_lowongan}
                       </p>
-                      <h2 className="mt-0.5 text-base font-bold text-slate-900">
+                      <h2 className="mt-0.5 text-base font-semibold text-slate-900">
                         {pendaftaran.lowongan?.judul}
                       </h2>
                       <p className="mt-1 text-xs text-slate-500">
@@ -149,12 +149,12 @@ export default function HasilSeleksiPage() {
                       </p>
                     </div>
 
-                    <div className="space-y-3 rounded-xl bg-slate-50 p-4">
+                    <div className="space-y-3 rounded-md bg-slate-50 p-4">
                       <div className="flex items-center justify-between gap-2 text-sm">
                         <span className="text-slate-500">Status akhir</span>
                         <span
                           className={cn(
-                            'font-bold',
+                            'font-semibold',
                             lulus ? 'text-emerald-600' : 'text-red-600',
                           )}
                         >
@@ -196,7 +196,7 @@ export default function HasilSeleksiPage() {
       )}
 
       {items.length > 0 && (
-        <div className="mt-5 flex items-start gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3.5">
+        <div className="mt-5 flex items-start gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3.5">
           <FileText className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
           <p className="text-xs leading-relaxed text-slate-500">
             Hasil seleksi bersifat final dan telah disahkan oleh panitia rekrutmen.

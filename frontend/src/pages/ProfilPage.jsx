@@ -125,7 +125,7 @@ export default function ProfilPage() {
           <Card>
             <CardBody className="flex flex-col items-center text-center">
               <Avatar name={user?.nama} size="lg" />
-              <h2 className="mt-3 text-lg font-bold text-slate-900">{user?.nama}</h2>
+              <h2 className="mt-3 text-lg font-semibold text-slate-900">{user?.nama}</h2>
               <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
                 <Mail className="h-3.5 w-3.5" />
                 {user?.email}
@@ -136,7 +136,7 @@ export default function ProfilPage() {
                   {user?.is_active ? 'Akun aktif' : 'Akun nonaktif'}
                 </Badge>
               </div>
-              <div className="mt-5 w-full space-y-2 border-t border-slate-100 pt-4 text-left text-sm">
+              <div className="mt-5 w-full space-y-2 border-t border-slate-200 pt-4 text-left text-sm">
                 {role === 'mahasiswa' && (
                   <>
                     <InfoRow label="NIM" value={form.nim || '-'} />
@@ -297,7 +297,7 @@ export default function ProfilPage() {
                   </>
                 )}
 
-                <div className="flex justify-end border-t border-slate-100 pt-4">
+                <div className="flex justify-end border-t border-slate-200 pt-4">
                   <Button type="submit" icon={Save} loading={saving}>
                     Simpan Perubahan
                   </Button>
@@ -358,7 +358,7 @@ export default function ProfilPage() {
                     autoComplete="new-password"
                   />
                 </div>
-                <div className="flex justify-end border-t border-slate-100 pt-4">
+                <div className="flex justify-end border-t border-slate-200 pt-4">
                   <Button
                     type="submit"
                     variant="secondary"

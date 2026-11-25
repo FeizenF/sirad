@@ -31,7 +31,7 @@ export default function ConfirmDialog({
       }
     >
       <div className="flex items-start gap-4">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-red-600">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600">
           <AlertTriangle className="h-5 w-5" />
         </span>
         <p className="text-sm leading-relaxed text-slate-600">{description}</p>

@@ -189,11 +189,11 @@ export default function LoginPage() {
                 <span className="block text-xs font-semibold text-slate-800">
                   {account.role}
                 </span>
-                <span className="block text-[11px] text-slate-500">
+                <span className="block text-xs text-slate-500">
                   {account.email}
                 </span>
               </span>
-              <span className="text-[11px] font-mono text-slate-500">
+              <span className="text-xs font-mono text-slate-500">
                 {account.password}
               </span>
             </button>

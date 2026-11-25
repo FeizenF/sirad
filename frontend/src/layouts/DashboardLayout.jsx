@@ -157,7 +157,7 @@ function Sidebar({ menu, open, onClose, user }) {
               <GraduationCap className="h-4.5 w-4.5" />
             </span>
             <span className="min-w-0 leading-tight">
-              <span className="block text-sm font-bold tracking-wide text-white">
+              <span className="block text-sm font-semibold tracking-wide text-white">
                 SIRAD
               </span>
               <span className="block text-2xs font-medium leading-tight text-slate-300">
@@ -242,7 +242,7 @@ function ProfileMenu() {
           <span className="block max-w-[10rem] truncate text-xs font-semibold text-slate-800">
             {user?.nama}
           </span>
-          <span className="block text-[10px] text-slate-500">
+          <span className="block text-2xs text-slate-500">
             {ROLE_LABELS[user?.role]}
           </span>
         </span>
@@ -251,7 +251,7 @@ function ProfileMenu() {
 
       {open && (
         <div className="absolute right-0 z-50 mt-2 w-64 overflow-hidden rounded-md border border-slate-200 bg-white shadow-lg animate-scale-in">
-          <div className="border-b border-slate-100 px-4 py-3">
+          <div className="border-b border-slate-200 px-4 py-3">
             <p className="truncate text-sm font-semibold text-slate-900">
               {user?.nama}
             </p>
@@ -312,7 +312,7 @@ export default function DashboardLayout() {
             <div className="flex min-w-0 items-center gap-3">
               <button
                 type="button"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 lg:hidden"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 lg:hidden"
                 onClick={() => setSidebarOpen(true)}
                 aria-label="Buka sidebar"
               >
@@ -328,7 +328,7 @@ export default function DashboardLayout() {
             <div className="relative flex items-center gap-2">
               <Link
                 to={searchPath}
-                className="hidden h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700 sm:inline-flex"
+                className="hidden h-10 w-10 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700 sm:inline-flex"
                 aria-label={user?.role === 'dosen' ? 'Buka tugas seleksi' : 'Cari lowongan'}
               >
                 <Search className="h-5 w-5" />

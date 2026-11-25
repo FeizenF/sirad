@@ -43,7 +43,7 @@ export function CardSkeleton({ rows = 3 }) {
 export function TableSkeleton({ rows = 5, cols = 4 }) {
   return (
     <div className="surface overflow-hidden">
-      <div className="border-b border-slate-100 bg-slate-50 px-5 py-4">
+      <div className="border-b border-slate-200 bg-slate-50 px-5 py-4">
         <Skeleton className="h-4 w-40" />
       </div>
       <div className="space-y-2 p-4">

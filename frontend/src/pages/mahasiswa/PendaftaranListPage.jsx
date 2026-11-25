@@ -61,7 +61,7 @@ export default function PendaftaranListPage() {
               setPage(1)
             }}
             className={cn(
-              'rounded-xl px-3 py-1.5 text-xs font-semibold transition',
+              'rounded-md px-3 py-1.5 text-xs font-semibold transition',
               status === filter.value
                 ? 'bg-brand-600 text-white shadow-sm'
                 : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50',

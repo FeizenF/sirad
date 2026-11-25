@@ -109,11 +109,11 @@ export default function MahasiswaLowonganPage() {
                 lowongan={lowongan}
                 to={`/mahasiswa/lowongan/${lowongan.id}`}
                 footer={
-                  <div className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 p-2.5">
+                  <div className="flex items-center justify-between gap-2 rounded-md bg-slate-50 p-2.5">
                     <div className="min-w-0">
                       {lowongan.sudah_mendaftar ? (
                         <>
-                          <p className="text-[10px] font-medium uppercase tracking-wide text-slate-500">
+                          <p className="text-2xs font-medium uppercase tracking-wide text-slate-500">
                             Status Anda
                           </p>
                           <div className="mt-1">

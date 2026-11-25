@@ -59,7 +59,7 @@ export default function HasilPage() {
                     </span>
                   }
                 />
-                <CardBody className="border-b border-slate-100">
+                <CardBody className="border-b border-slate-200">
                   <p className="whitespace-pre-line text-sm leading-relaxed text-slate-600">
                     {pengumuman.isi}
                   </p>
@@ -131,7 +131,7 @@ export default function HasilPage() {
                   </TableWrapper>
                 )}
 
-                <div className="flex flex-col gap-3 border-t border-slate-100 bg-slate-50/60 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 border-t border-slate-200 bg-slate-50/60 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-xs text-slate-500">
                     Hasil bersifat final dan telah diumumkan secara resmi kepada mahasiswa.
                   </p>

@@ -261,7 +261,7 @@ export default function PendaftaranDetailPage() {
       />
 
       {pendaftaran.catatan_admin && (
-        <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3.5">
+        <div className="mb-6 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3.5">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
           <div>
             <p className="text-sm font-semibold text-amber-900">Catatan admin terakhir</p>
@@ -398,7 +398,7 @@ export default function PendaftaranDetailPage() {
               ) : (
                 <div className="space-y-4">
                   {penilaian.map((nilai) => (
-                    <div key={nilai.id} className="rounded-xl border border-slate-200 p-4">
+                    <div key={nilai.id} className="rounded-md border border-slate-200 p-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="text-sm font-semibold text-slate-800">
                           {nilai.dosen_nama || 'Dosen Penilai'}
@@ -436,11 +436,11 @@ export default function PendaftaranDetailPage() {
                     </div>
                   ))}
                   {pendaftaran.rata_rata_nilai != null && (
-                    <div className="flex items-center justify-between rounded-xl bg-brand-50 px-4 py-3">
+                    <div className="flex items-center justify-between rounded-md bg-brand-50 px-4 py-3">
                       <span className="text-sm font-semibold text-brand-800">
                         Rata-rata seluruh penilaian
                       </span>
-                      <span className="text-lg font-bold text-brand-700">
+                      <span className="text-lg font-semibold text-brand-700">
                         {formatScore(pendaftaran.rata_rata_nilai)}
                       </span>
                     </div>
@@ -645,7 +645,7 @@ export default function PendaftaranDetailPage() {
         <form onSubmit={submitVerify} className="space-y-4" noValidate>
           <div
             className={cn(
-              'flex items-start gap-3 rounded-xl border p-3 text-sm',
+              'flex items-start gap-3 rounded-md border p-3 text-sm',
               pendaftaran.dokumen_lengkap
                 ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
                 : 'border-amber-200 bg-amber-50 text-amber-800',
@@ -727,7 +727,7 @@ export default function PendaftaranDetailPage() {
             placeholder="Alasan atau keterangan perubahan status"
           />
           {['lulus', 'tidak_lulus'].includes(statusForm.status) && (
-            <div className="flex items-start gap-2 rounded-xl bg-amber-50 px-3 py-2.5 text-xs leading-relaxed text-amber-800">
+            <div className="flex items-start gap-2 rounded-md bg-amber-50 px-3 py-2.5 text-xs leading-relaxed text-amber-800">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
               Status akhir tidak akan terlihat oleh mahasiswa sebelum pengumuman hasil
               seleksi dipublikasikan.
@@ -842,8 +842,8 @@ function Row({ label, children }) {
 function Score({ label, value }) {
   return (
     <div className="rounded-lg bg-slate-50 px-3 py-2 text-center">
-      <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">{label}</p>
-      <p className="mt-0.5 text-base font-bold text-slate-800">{formatScore(value)}</p>
+      <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
+      <p className="mt-0.5 text-base font-semibold text-slate-800">{formatScore(value)}</p>
     </div>
   )
 }

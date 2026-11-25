@@ -181,7 +181,7 @@ export default function LowonganPage() {
                       </TD>
                       <TD className="text-center text-sm font-semibold">
                         {item.kuota}
-                        <span className="block text-[11px] font-normal text-slate-500">
+                        <span className="block text-xs font-normal text-slate-500">
                           sisa {item.sisa_kuota ?? '-'}
                         </span>
                       </TD>

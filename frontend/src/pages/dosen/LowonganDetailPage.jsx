@@ -116,7 +116,7 @@ export default function DosenLowonganDetailPage() {
                 <InfoItem label="Calon Dinilai" value={`${sudah} dari ${totalCalon}`} />
               </div>
               {lowongan.deskripsi && (
-                <div className="mt-5 rounded-xl bg-slate-50 px-4 py-3">
+                <div className="mt-5 rounded-md bg-slate-50 px-4 py-3">
                   <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                     Deskripsi
                   </p>
@@ -147,7 +147,7 @@ export default function DosenLowonganDetailPage() {
               />
             ) : (
               <>
-                <div className="border-b border-slate-100 px-5 py-3">
+                <div className="border-b border-slate-200 px-5 py-3">
                   <div className="relative max-w-xs">
                     <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                     <input
@@ -237,7 +237,7 @@ export default function DosenLowonganDetailPage() {
             <CardHeader title="Progres Penilaian" icon={ClipboardCheck} />
             <CardBody>
               <div className="flex items-end justify-between">
-                <p className="text-3xl font-bold tracking-tight text-slate-900">
+                <p className="text-3xl font-semibold tracking-tight text-slate-900">
                   {percent}%
                 </p>
                 <p className="text-xs text-slate-500">
@@ -283,7 +283,7 @@ export default function DosenLowonganDetailPage() {
                   {lowongan.dosen.map((item) => (
                     <div
                       key={item.id}
-                      className="rounded-xl border border-slate-100 px-3 py-2.5"
+                      className="rounded-md border border-slate-200 px-3 py-2.5"
                     >
                       <p className="text-sm font-semibold text-slate-800">{item.nama}</p>
                       <p className="text-xs text-slate-500">
@@ -311,7 +311,7 @@ export default function DosenLowonganDetailPage() {
                 <ol className="space-y-2.5">
                   {persyaratan.map((item) => (
                     <li key={item.id} className="flex items-start gap-2 text-sm text-slate-600">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[10px] font-bold text-slate-500">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-100 text-2xs font-semibold text-slate-500">
                         {item.wajib ? 'W' : 'O'}
                       </span>
                       <span>
@@ -327,7 +327,7 @@ export default function DosenLowonganDetailPage() {
             </CardBody>
           </Card>
 
-          <div className="flex items-start gap-2 rounded-xl bg-slate-100/80 px-4 py-3 text-xs leading-relaxed text-slate-500">
+          <div className="flex items-start gap-2 rounded-md bg-slate-100/80 px-4 py-3 text-xs leading-relaxed text-slate-500">
             <CalendarDays className="mt-0.5 h-4 w-4 shrink-0" />
             Penilaian dapat dilakukan selama pendaftar berstatus Lolos Administrasi,
             Dalam Proses Seleksi, atau setelah hasil ditetapkan.

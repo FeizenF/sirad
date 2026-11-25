@@ -29,7 +29,7 @@ function NavbarLink({ item, onClick, mobile = false }) {
         onClick={handleClick}
         className={
           mobile
-            ? 'block border-b border-slate-100 py-3 text-sm font-medium text-slate-700'
+            ? 'block border-b border-slate-200 py-3 text-sm font-medium text-slate-700'
             : 'border-b-2 border-transparent py-2 text-sm font-medium text-slate-600 transition hover:border-slate-300 hover:text-slate-900'
         }
       >
@@ -44,7 +44,7 @@ function NavbarLink({ item, onClick, mobile = false }) {
       className={({ isActive }) =>
         cn(
           mobile
-            ? 'block border-b border-slate-100 py-3 text-sm font-medium transition'
+            ? 'block border-b border-slate-200 py-3 text-sm font-medium transition'
             : 'border-b-2 py-2 text-sm font-medium transition',
           isActive
             ? mobile

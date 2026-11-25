@@ -213,7 +213,7 @@ export default function LowonganDetailPage() {
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
             Total Pendaftar
           </p>
-          <p className="mt-2 text-2xl font-bold text-slate-900">
+          <p className="mt-2 text-2xl font-semibold text-slate-900">
             {lowongan.jumlah_pendaftar ?? pendaftaran.length}
           </p>
         </div>
@@ -221,7 +221,7 @@ export default function LowonganDetailPage() {
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
             Kuota / Sisa
           </p>
-          <p className="mt-2 text-2xl font-bold text-slate-900">
+          <p className="mt-2 text-2xl font-semibold text-slate-900">
             {lowongan.kuota}
             <span className="ml-2 text-sm font-semibold text-slate-500">
               sisa {lowongan.sisa_kuota ?? '-'}
@@ -232,13 +232,13 @@ export default function LowonganDetailPage() {
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
             Dosen Penilai
           </p>
-          <p className="mt-2 text-2xl font-bold text-slate-900">{dosen.length}</p>
+          <p className="mt-2 text-2xl font-semibold text-slate-900">{dosen.length}</p>
         </div>
         <div className="surface p-5">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
             Jadwal Seleksi
           </p>
-          <p className="mt-2 text-2xl font-bold text-slate-900">{seleksi.length}</p>
+          <p className="mt-2 text-2xl font-semibold text-slate-900">{seleksi.length}</p>
         </div>
       </div>
 
@@ -250,7 +250,7 @@ export default function LowonganDetailPage() {
               <p className="whitespace-pre-line text-sm leading-relaxed text-slate-600">
                 {lowongan.deskripsi}
               </p>
-              <div className="mt-5 grid grid-cols-1 gap-4 border-t border-slate-100 pt-4 sm:grid-cols-3">
+              <div className="mt-5 grid grid-cols-1 gap-4 border-t border-slate-200 pt-4 sm:grid-cols-3">
                 <Info label="Periode Mulai" value={formatDate(lowongan.periode_mulai)} />
                 <Info label="Periode Selesai" value={formatDate(lowongan.periode_selesai)} />
                 <Info label="Dibuat" value={formatDate(lowongan.created_at, { short: true })} />
@@ -432,7 +432,7 @@ export default function LowonganDetailPage() {
               ) : (
                 <div className="space-y-3">
                   {seleksi.map((item) => (
-                    <div key={item.id} className="rounded-xl border border-slate-100 p-3">
+                    <div key={item.id} className="rounded-md border border-slate-200 p-3">
                       <div className="flex items-start justify-between gap-2">
                         <p className="text-sm font-semibold text-slate-800">{item.tahap}</p>
                         <SeleksiStatusBadge status={item.status} />
@@ -468,7 +468,7 @@ export default function LowonganDetailPage() {
               ) : (
                 <div className="space-y-3">
                   {pengumuman.map((item) => (
-                    <div key={item.id} className="rounded-xl border border-slate-100 p-3">
+                    <div key={item.id} className="rounded-md border border-slate-200 p-3">
                       <div className="flex items-start justify-between gap-2">
                         <p className="text-sm font-semibold text-slate-800">{item.judul}</p>
                         <Badge tone={item.is_published ? 'success' : 'warning'} dot>

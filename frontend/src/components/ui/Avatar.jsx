@@ -23,7 +23,7 @@ export default function Avatar({
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-full font-bold',
+        'inline-flex shrink-0 items-center justify-center rounded-full font-semibold',
         SIZES[size] || SIZES.md,
         TONES[tone] || TONES.brand,
         className,

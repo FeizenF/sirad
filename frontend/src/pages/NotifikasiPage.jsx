@@ -110,7 +110,7 @@ export default function NotifikasiPage() {
           type="button"
           onClick={() => setFilter('all')}
           className={cn(
-            'rounded-xl px-4 py-2.5 text-sm font-semibold transition',
+            'rounded-md px-4 py-2.5 text-sm font-semibold transition',
             filter === 'all'
               ? 'bg-brand-600 text-white shadow-sm'
               : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
@@ -122,7 +122,7 @@ export default function NotifikasiPage() {
           type="button"
           onClick={() => setFilter('unread')}
           className={cn(
-            'rounded-xl px-4 py-2.5 text-sm font-semibold transition',
+            'rounded-md px-4 py-2.5 text-sm font-semibold transition',
             filter === 'unread'
               ? 'bg-brand-600 text-white shadow-sm'
               : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
@@ -151,7 +151,7 @@ export default function NotifikasiPage() {
               >
                 <span
                   className={cn(
-                    'mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl',
+                    'mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md',
                     TONES[item.tipe] || TONES.info,
                   )}
                 >

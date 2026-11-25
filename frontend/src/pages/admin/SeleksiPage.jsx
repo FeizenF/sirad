@@ -173,8 +173,8 @@ export default function SeleksiPage() {
             }}
             className={
               status === item.value
-                ? 'rounded-xl bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm'
-                : 'rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50'
+                ? 'rounded-md bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm'
+                : 'rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50'
             }
           >
             {item.label}
@@ -318,7 +318,7 @@ export default function SeleksiPage() {
             />
           )}
           {!editing && !loadingCalon && calonOptions.length === 0 && (
-            <p className="rounded-xl bg-amber-50 px-3 py-2.5 text-xs leading-relaxed text-amber-800">
+            <p className="rounded-md bg-amber-50 px-3 py-2.5 text-xs leading-relaxed text-amber-800">
               Tidak ada pendaftar dengan status Lolos Administrasi. Verifikasi berkas terlebih
               dahulu melalui menu Pendaftaran.
             </p>

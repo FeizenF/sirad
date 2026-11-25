@@ -41,7 +41,7 @@ function ToastItem({ item, onClose }) {
 
   return (
     <div
-      className={`pointer-events-auto relative w-full max-w-sm overflow-hidden rounded-xl border p-4 shadow-card animate-slide-in ${tone.className}`}
+      className={`pointer-events-auto relative w-full max-w-sm overflow-hidden rounded-md border p-4  animate-slide-in ${tone.className}`}
       role="status"
     >
       <div className="flex items-start gap-3">

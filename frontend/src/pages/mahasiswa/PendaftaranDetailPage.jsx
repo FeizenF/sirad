@@ -178,7 +178,7 @@ export default function PendaftaranDetailPage() {
       />
 
       {pendaftaran.catatan_admin && (
-        <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3.5">
+        <div className="mb-6 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3.5">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
           <div>
             <p className="text-sm font-semibold text-amber-900">Catatan dari admin</p>
@@ -192,7 +192,7 @@ export default function PendaftaranDetailPage() {
       {hasilFinal && pendaftaran.hasil_dipublikasikan && (
         <div
           className={cn(
-            'mb-6 flex flex-col gap-3 rounded-2xl border p-5 sm:flex-row sm:items-center sm:justify-between',
+            'mb-6 flex flex-col gap-3 rounded-lg border p-5 sm:flex-row sm:items-center sm:justify-between',
             pendaftaran.status === 'lulus'
               ? 'border-emerald-200 bg-emerald-50'
               : 'border-red-200 bg-red-50',
@@ -207,7 +207,7 @@ export default function PendaftaranDetailPage() {
             <div>
               <p
                 className={cn(
-                  'text-base font-bold',
+                  'text-base font-semibold',
                   pendaftaran.status === 'lulus' ? 'text-emerald-900' : 'text-red-900',
                 )}
               >
@@ -391,7 +391,7 @@ export default function PendaftaranDetailPage() {
               ) : (
                 <div className="space-y-4">
                   {penilaian.map((nilai) => (
-                    <div key={nilai.id} className="rounded-xl border border-slate-200 p-4">
+                    <div key={nilai.id} className="rounded-md border border-slate-200 p-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="text-sm font-semibold text-slate-800">
                           {nilai.dosen_nama || 'Dosen Penilai'}
@@ -412,11 +412,11 @@ export default function PendaftaranDetailPage() {
                     </div>
                   ))}
                   {pendaftaran.rata_rata_nilai != null && (
-                    <div className="flex items-center justify-between rounded-xl bg-brand-50 px-4 py-3">
+                    <div className="flex items-center justify-between rounded-md bg-brand-50 px-4 py-3">
                       <span className="text-sm font-semibold text-brand-800">
                         Rata-rata seluruh penilaian
                       </span>
-                      <span className="text-lg font-bold text-brand-700">
+                      <span className="text-lg font-semibold text-brand-700">
                         {formatScore(pendaftaran.rata_rata_nilai)}
                       </span>
                     </div>
@@ -567,8 +567,8 @@ function InfoItem({ label, value }) {
 function ScoreItem({ label, value }) {
   return (
     <div className="rounded-lg bg-slate-50 px-3 py-2 text-center">
-      <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">{label}</p>
-      <p className="mt-0.5 text-base font-bold text-slate-800">{formatScore(value)}</p>
+      <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
+      <p className="mt-0.5 text-base font-semibold text-slate-800">{formatScore(value)}</p>
     </div>
   )
 }
