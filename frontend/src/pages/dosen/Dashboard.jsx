@@ -12,6 +12,7 @@ import {
 import useApi from '../../hooks/useApi'
 import { dosenService } from '../../services/dosenService'
 import StatCard from '../../components/ui/StatCard'
+import DashboardHero from '../../components/ui/DashboardHero'
 import { Card, CardBody, CardHeader } from '../../components/ui/Card'
 import { Table, TBody, TD, TH, THead, TR, TableWrapper } from '../../components/ui/Table'
 import { StatusBadge, LowonganStatusBadge } from '../../components/ui/Badge'
@@ -33,35 +34,24 @@ export default function DosenDashboard() {
 
   return (
     <div>
-      <div className="mb-6 flex flex-col gap-4 rounded-2xl bg-navy-800 p-6 text-white shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-8">
-        <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-brand-200">
-            <Star className="h-3.5 w-3.5" />
-            Panel Dosen Penilai
-          </span>
-          <h1 className="mt-3 text-2xl font-bold tracking-tight">Tugas Seleksi Anda</h1>
-          <p className="mt-1.5 max-w-2xl text-sm text-slate-300">
-            Nilai calon asisten dosen pada lowongan yang ditugaskan kepada Anda. Pastikan
-            seluruh calon telah dinilai sebelum hasil seleksi dipublikasikan.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Link
-            to="/dosen/tugas"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-navy-800 transition hover:bg-slate-100"
-          >
-            <FileSearch className="h-4 w-4" />
-            Lihat Tugas
-          </Link>
-          <Link
-            to="/dosen/penilaian"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-4 text-sm font-semibold text-white transition hover:bg-white/10"
-          >
-            <ClipboardCheck className="h-4 w-4" />
-            Riwayat Penilaian
-          </Link>
-        </div>
-      </div>
+      <DashboardHero
+        eyebrow="Panel Dosen Penilai"
+        icon={Star}
+        title="Tugas Seleksi Anda"
+        description="Nilai calon asisten dosen pada lowongan yang ditugaskan kepada Anda. Pastikan seluruh calon telah dinilai sebelum hasil seleksi dipublikasikan."
+      >
+        <Link to="/dosen/tugas" className={buttonClasses({ variant: 'onNavy' })}>
+          <FileSearch className="h-4 w-4" />
+          Lihat Tugas
+        </Link>
+        <Link
+          to="/dosen/penilaian"
+          className={buttonClasses({ variant: 'onNavy-ghost' })}
+        >
+          <ClipboardCheck className="h-4 w-4" />
+          Riwayat Penilaian
+        </Link>
+      </DashboardHero>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard

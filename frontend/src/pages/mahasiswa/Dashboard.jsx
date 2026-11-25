@@ -17,6 +17,7 @@ import useApi from '../../hooks/useApi'
 import { mahasiswaService } from '../../services/mahasiswaService'
 import PageHeader from '../../components/ui/PageHeader'
 import StatCard from '../../components/ui/StatCard'
+import DashboardHero from '../../components/ui/DashboardHero'
 import { Card, CardBody, CardHeader } from '../../components/ui/Card'
 import Button, { buttonClasses } from '../../components/ui/Button'
 import { StatusBadge } from '../../components/ui/Badge'
@@ -43,30 +44,20 @@ export default function MahasiswaDashboard() {
 
   return (
     <div>
-      <div className="mb-6 overflow-hidden rounded-2xl bg-navy-800 p-6 text-white shadow-card sm:p-8">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-brand-200">
-              <Sparkles className="h-3.5 w-3.5" />
-              Dashboard Mahasiswa
-            </span>
-            <h1 className="mt-3 text-2xl font-bold tracking-tight">
-              Selamat datang, {user?.nama?.split(' ')[0]}
-            </h1>
-            <p className="mt-1.5 max-w-xl text-sm text-slate-300">
-              Pantau lowongan, kelengkapan berkas, dan perkembangan seleksi Anda di
-              satu tempat.
-            </p>
-          </div>
-          <Link
-            to="/mahasiswa/lowongan"
-            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 text-sm font-semibold text-navy-800 transition hover:bg-slate-100"
-          >
-            <Briefcase className="h-4 w-4" />
-            Jelajahi Lowongan
-          </Link>
-        </div>
-      </div>
+      <DashboardHero
+        eyebrow="Dashboard Mahasiswa"
+        icon={Sparkles}
+        title={`Selamat datang, ${user?.nama?.split(' ')[0] || 'Mahasiswa'}`}
+        description="Pantau lowongan, kelengkapan berkas, dan perkembangan seleksi Anda di satu tempat."
+      >
+        <Link
+          to="/mahasiswa/lowongan"
+          className={buttonClasses({ variant: 'onNavy' })}
+        >
+          <Briefcase className="h-4 w-4" />
+          Jelajahi Lowongan
+        </Link>
+      </DashboardHero>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard

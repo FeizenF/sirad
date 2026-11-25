@@ -14,6 +14,7 @@ import {
 import useApi from '../../hooks/useApi'
 import { adminService } from '../../services/adminService'
 import StatCard from '../../components/ui/StatCard'
+import DashboardHero from '../../components/ui/DashboardHero'
 import { Card, CardBody, CardHeader } from '../../components/ui/Card'
 import { Table, TBody, TD, TH, THead, TR, TableWrapper } from '../../components/ui/Table'
 import { LowonganStatusBadge, StatusBadge } from '../../components/ui/Badge'
@@ -39,35 +40,27 @@ export default function AdminDashboard() {
 
   return (
     <div>
-      <div className="mb-6 flex flex-col gap-4 rounded-2xl bg-navy-800 p-6 text-white shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-8">
-        <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-brand-200">
-            <ClipboardCheck className="h-3.5 w-3.5" />
-            Panel Administrator
-          </span>
-          <h1 className="mt-3 text-2xl font-bold tracking-tight">Ringkasan Rekrutmen</h1>
-          <p className="mt-1.5 max-w-2xl text-sm text-slate-300">
-            Pantau seluruh proses rekrutmen asisten dosen, mulai dari pendaftaran,
-            verifikasi berkas, seleksi, hingga pengumuman hasil.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Link
-            to="/admin/pendaftaran"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-navy-800 transition hover:bg-slate-100"
-          >
-            <FileText className="h-4 w-4" />
-            Verifikasi Pendaftaran
-          </Link>
-          <Link
-            to="/admin/lowongan"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-4 text-sm font-semibold text-white transition hover:bg-white/10"
-          >
-            <Briefcase className="h-4 w-4" />
-            Kelola Lowongan
-          </Link>
-        </div>
-      </div>
+      <DashboardHero
+        eyebrow="Panel Administrator"
+        icon={ClipboardCheck}
+        title="Ringkasan Rekrutmen"
+        description="Pantau seluruh proses rekrutmen asisten dosen, mulai dari pendaftaran, verifikasi berkas, seleksi, hingga pengumuman hasil."
+      >
+        <Link
+          to="/admin/pendaftaran"
+          className={buttonClasses({ variant: 'onNavy' })}
+        >
+          <FileText className="h-4 w-4" />
+          Verifikasi Pendaftaran
+        </Link>
+        <Link
+          to="/admin/lowongan"
+          className={buttonClasses({ variant: 'onNavy-ghost' })}
+        >
+          <Briefcase className="h-4 w-4" />
+          Kelola Lowongan
+        </Link>
+      </DashboardHero>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard
