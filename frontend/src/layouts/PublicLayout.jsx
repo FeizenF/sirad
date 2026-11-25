@@ -39,7 +39,7 @@ function NavbarLink({ item, onClick }) {
       onClick={onClick}
       className={({ isActive }) =>
         cn(
-          'rounded-lg px-3 py-2 text-sm font-medium transition',
+          'rounded-lg px-3 py-2.5 text-sm font-medium transition',
           isActive
             ? 'bg-brand-50 text-brand-700'
             : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
@@ -83,7 +83,7 @@ export default function PublicLayout() {
               <span className="block text-base font-bold tracking-tight text-slate-900">
                 SIRAD
               </span>
-              <span className="block text-[11px] font-medium text-slate-500">
+              <span className="block text-2xs font-medium text-slate-500">
                 Rekrutmen Asisten Dosen
               </span>
             </span>
@@ -129,7 +129,7 @@ export default function PublicLayout() {
         </div>
 
         {mobileOpen && (
-          <div className="border-t border-slate-100 bg-white lg:hidden">
+          <div className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-slate-100 bg-white lg:hidden">
             <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4">
               {NAV_LINKS.map((item) => (
                 <NavbarLink

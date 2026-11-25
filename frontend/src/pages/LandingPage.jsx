@@ -135,7 +135,7 @@ function HeroVisual({ lowongan, stats }) {
               </div>
             ))
           ) : (
-            <div className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-xs text-slate-400">
+            <div className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-xs text-slate-500">
               Belum ada lowongan aktif saat ini.
             </div>
           )}
@@ -143,7 +143,7 @@ function HeroVisual({ lowongan, stats }) {
 
         <div className="mt-4 grid grid-cols-2 gap-2">
           <div className="rounded-xl bg-navy-800 p-3 text-white">
-            <p className="text-[10px] font-medium uppercase tracking-wide text-slate-500">
+            <p className="text-2xs font-medium uppercase tracking-wide text-slate-300">
               Pendaftar
             </p>
             <p className="mt-1 text-xl font-bold">
@@ -456,7 +456,7 @@ export default function LandingPage() {
               </Link>
               <Link
                 to="/lowongan"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white transition hover:bg-white/10"
+                className={buttonClasses({ variant: 'onNavy-ghost', size: 'lg' })}
               >
                 Jelajahi Lowongan
               </Link>
