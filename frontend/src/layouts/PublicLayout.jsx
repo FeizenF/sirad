@@ -223,10 +223,10 @@ export default function PublicLayout() {
                 Navigasi
               </p>
               <ul className="mt-4 space-y-2.5 text-sm">
-                <li><Link to="/" className="transition hover:text-white">Beranda</Link></li>
-                <li><Link to="/lowongan" className="transition hover:text-white">Lowongan</Link></li>
-                <li><Link to="/login" className="transition hover:text-white">Masuk</Link></li>
-                <li><Link to="/register" className="transition hover:text-white">Registrasi</Link></li>
+                <li><Link to="/" className="inline-flex min-h-8 items-center transition hover:text-white">Beranda</Link></li>
+                <li><Link to="/lowongan" className="inline-flex min-h-8 items-center transition hover:text-white">Lowongan</Link></li>
+                <li><Link to="/login" className="inline-flex min-h-8 items-center transition hover:text-white">Masuk</Link></li>
+                <li><Link to="/register" className="inline-flex min-h-8 items-center transition hover:text-white">Registrasi</Link></li>
               </ul>
             </div>
             <div>

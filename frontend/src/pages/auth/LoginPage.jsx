@@ -165,7 +165,7 @@ export default function LoginPage() {
 
       <p className="mt-5 text-center text-sm text-slate-500">
         Belum memiliki akun?{' '}
-        <Link to="/register" className="font-semibold text-brand-600 hover:underline">
+        <Link to="/register" className="inline-flex min-h-8 items-center font-semibold text-brand-600 hover:underline">
           Daftar sebagai mahasiswa
         </Link>
       </p>

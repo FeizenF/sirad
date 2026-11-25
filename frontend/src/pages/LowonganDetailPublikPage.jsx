@@ -37,7 +37,7 @@ export default function LowonganDetailPublikPage() {
       <div className="mx-auto max-w-3xl px-4 py-16">
         <ErrorState message={error.message} onRetry={reload} />
         <div className="mt-4 text-center">
-          <Link to="/lowongan" className="text-sm font-semibold text-brand-600 hover:underline">
+          <Link to="/lowongan" className="inline-flex min-h-8 items-center text-sm font-semibold text-brand-600 hover:underline">
             Kembali ke daftar lowongan
           </Link>
         </div>
@@ -192,7 +192,7 @@ export default function LowonganDetailPublikPage() {
               {!user && lowongan.berjalan && (
                 <p className="mt-3 text-center text-xs text-slate-500">
                   Belum punya akun?{' '}
-                  <Link to="/register" className="font-semibold text-brand-600 hover:underline">
+                  <Link to="/register" className="inline-flex min-h-8 items-center font-semibold text-brand-600 hover:underline">
                     Daftar mahasiswa
                   </Link>
                 </p>
@@ -234,7 +234,7 @@ export default function LowonganDetailPublikPage() {
 
           <Link
             to="/lowongan"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 transition hover:text-slate-800"
+            className="inline-flex min-h-8 items-center gap-1.5 text-sm font-semibold text-slate-500 transition hover:text-slate-800"
           >
             <ArrowLeft className="h-4 w-4" />
             Kembali ke daftar lowongan

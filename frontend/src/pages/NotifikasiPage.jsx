@@ -191,7 +191,7 @@ export default function NotifikasiPage() {
 
       <p className="mt-4 text-xs text-slate-500">
         Ingin melihat semua lowongan?{' '}
-        <Link to={`/${role}/lowongan`} className="font-semibold text-brand-600 hover:underline">
+        <Link to={`/${role}/lowongan`} className="inline-flex min-h-8 items-center font-semibold text-brand-600 hover:underline">
           Buka halaman lowongan
         </Link>
         .

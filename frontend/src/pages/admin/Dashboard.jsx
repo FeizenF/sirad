@@ -335,7 +335,7 @@ export default function AdminDashboard() {
       <p className="mt-8 border-t border-slate-200 pt-4 text-xs text-slate-500">
         <Clock3 className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
         Data ditampilkan langsung dari database. Gunakan menu{' '}
-        <Link to="/admin/users" className="font-medium text-brand-600 hover:underline">
+        <Link to="/admin/users" className="inline-flex min-h-8 items-center font-medium text-brand-600 hover:underline">
           Akun Pengguna
         </Link>{' '}
         untuk mengelola status akun.

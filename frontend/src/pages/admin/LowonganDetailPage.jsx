@@ -324,7 +324,7 @@ export default function LowonganDetailPage() {
               description="Mahasiswa yang mendaftar pada lowongan ini."
               icon={Users}
               action={
-                <Link to={`/admin/pendaftaran?lowongan_id=${lowongan.id}`} className="text-xs font-semibold text-brand-600 hover:underline">
+                <Link to={`/admin/pendaftaran?lowongan_id=${lowongan.id}`} className="inline-flex min-h-8 items-center text-xs font-semibold text-brand-600 hover:underline">
                   Kelola pendaftaran
                 </Link>
               }

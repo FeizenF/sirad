@@ -279,7 +279,7 @@ export default function RegisterPage() {
           <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-slate-500">
               Sudah punya akun?{' '}
-              <Link to="/login" className="font-semibold text-brand-600 hover:underline">
+              <Link to="/login" className="inline-flex min-h-8 items-center font-semibold text-brand-600 hover:underline">
                 Masuk di sini
               </Link>
             </p>

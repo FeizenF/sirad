@@ -41,7 +41,7 @@ export default function MahasiswaLowonganDetailPage() {
       <div>
         <ErrorState message={error.message} onRetry={reload} />
         <div className="mt-4 text-center">
-          <Link to="/mahasiswa/lowongan" className="text-sm font-semibold text-brand-600 hover:underline">
+          <Link to="/mahasiswa/lowongan" className="inline-flex min-h-8 items-center text-sm font-semibold text-brand-600 hover:underline">
             Kembali ke daftar lowongan
           </Link>
         </div>
@@ -188,7 +188,7 @@ export default function MahasiswaLowonganDetailPage() {
 
               <Link
                 to="/mahasiswa/lowongan"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 transition hover:text-slate-800"
+                className="mt-3 inline-flex min-h-8 items-center gap-1.5 text-xs font-semibold text-slate-500 transition hover:text-slate-800"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Kembali ke daftar lowongan
