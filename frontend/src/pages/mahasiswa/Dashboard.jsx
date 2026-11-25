@@ -173,7 +173,7 @@ export default function MahasiswaDashboard() {
             <div className="mt-2 flex flex-wrap items-center gap-4 border-t border-slate-200 pt-4">
               <Link
                 to={`/mahasiswa/pendaftaran/${latest.id}`}
-                className="inline-flex items-center gap-1.5 py-1 text-sm font-medium text-brand-600 hover:underline"
+                className="inline-flex min-h-8 items-center gap-1.5 text-sm font-medium text-brand-600 hover:underline"
               >
                 Buka detail lamaran
                 <ArrowRight className="h-4 w-4" />
@@ -239,7 +239,7 @@ export default function MahasiswaDashboard() {
             </div>
             <Link
               to="/mahasiswa/pendaftaran"
-              className="-my-1 py-1 text-xs font-medium text-brand-600 hover:underline"
+              className="inline-flex min-h-8 items-center text-xs font-medium text-brand-600 hover:underline"
             >
               Lihat semua
             </Link>
@@ -312,7 +312,7 @@ export default function MahasiswaDashboard() {
           )}
           <Link
             to="/mahasiswa/lowongan"
-            className="mt-3 inline-flex items-center gap-1.5 py-1 text-xs font-medium text-brand-600 hover:underline"
+            className="mt-2 inline-flex min-h-8 items-center gap-1.5 text-xs font-medium text-brand-600 hover:underline"
           >
             Semua lowongan
             <ArrowRight className="h-3.5 w-3.5" />
@@ -337,7 +337,7 @@ export default function MahasiswaDashboard() {
               </article>
             ))}
           </div>
-          <Link to="/mahasiswa/hasil" className="-my-1 mt-3 inline-block py-1 text-xs font-medium text-brand-600 hover:underline">
+          <Link to="/mahasiswa/hasil" className="mt-2 inline-flex min-h-8 items-center text-xs font-medium text-brand-600 hover:underline">
             Hasil seleksi
           </Link>
         </section>

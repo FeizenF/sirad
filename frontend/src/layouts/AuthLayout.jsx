@@ -96,7 +96,7 @@ export default function AuthLayout({
             </Link>
             <Link
               to="/"
-              className="inline-flex items-center gap-1 rounded-sm px-1 py-1 text-xs font-medium text-slate-500 transition hover:text-slate-900"
+              className="inline-flex min-h-8 items-center gap-1 rounded-sm px-1 text-xs font-medium text-slate-500 transition hover:text-slate-900"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Beranda

@@ -153,7 +153,7 @@ export default function AdminDashboard() {
               </div>
               <Link
                 to="/admin/pendaftaran"
-                className="-my-1 py-1 text-xs font-medium text-brand-600 hover:underline"
+                className="inline-flex min-h-8 items-center text-xs font-medium text-brand-600 hover:underline"
               >
                 Buka semua pendaftaran
               </Link>
@@ -199,7 +199,7 @@ export default function AdminDashboard() {
               </div>
               <Link
                 to="/admin/pendaftaran"
-                className="-my-1 py-1 text-xs font-medium text-brand-600 hover:underline"
+                className="inline-flex min-h-8 items-center text-xs font-medium text-brand-600 hover:underline"
               >
                 Lihat semua
               </Link>
@@ -271,7 +271,7 @@ export default function AdminDashboard() {
             )}
             <Link
               to="/admin/seleksi"
-              className="mt-3 inline-flex items-center gap-1.5 py-1 text-xs font-medium text-brand-600 hover:underline"
+              className="mt-2 inline-flex min-h-8 items-center gap-1.5 text-xs font-medium text-brand-600 hover:underline"
             >
               Kelola jadwal seleksi
               <ArrowRight className="h-3.5 w-3.5" />

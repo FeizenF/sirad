@@ -100,7 +100,7 @@ export default function NotificationBell() {
               <button
                 type="button"
                 onClick={markAll}
-                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-brand-600 transition hover:bg-brand-50"
+                className="inline-flex min-h-8 items-center gap-1 rounded-md px-2 text-xs font-semibold text-brand-600 transition hover:bg-brand-50"
               >
                 <CheckCheck className="h-3.5 w-3.5" />
                 Tandai semua

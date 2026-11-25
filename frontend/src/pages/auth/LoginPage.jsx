@@ -138,7 +138,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() => setShowPassword((value) => !value)}
-            className="mt-2 inline-flex items-center gap-1 py-1 text-xs font-medium text-slate-600 transition hover:text-slate-900"
+            className="mt-1 inline-flex min-h-8 items-center gap-1 text-xs font-medium text-slate-600 transition hover:text-slate-900"
           >
             {showPassword ? (
               <>

@@ -38,7 +38,7 @@ export default function LowonganCard({ lowongan, to, footer }) {
       ) : (
         <Link
           to={to || `/lowongan/${lowongan.id}`}
-          className="mt-4 inline-flex items-center gap-1.5 py-1 text-sm font-medium text-brand-600 transition-all group-hover:gap-2.5"
+          className="mt-3 inline-flex min-h-8 items-center gap-1.5 text-sm font-medium text-brand-600 transition-all group-hover:gap-2.5"
         >
           Lihat detail
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

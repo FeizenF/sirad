@@ -74,7 +74,7 @@ export default function DosenDashboard() {
             </div>
             <Link
               to="/dosen/tugas"
-              className="-my-1 py-1 text-xs font-medium text-brand-600 hover:underline"
+              className="inline-flex min-h-8 items-center text-xs font-medium text-brand-600 hover:underline"
             >
               Semua tugas
             </Link>
@@ -194,7 +194,7 @@ export default function DosenDashboard() {
             )}
             <Link
               to="/dosen/penilaian"
-              className="mt-3 inline-flex items-center gap-1.5 py-1 text-xs font-medium text-brand-600 hover:underline"
+              className="mt-2 inline-flex min-h-8 items-center gap-1.5 text-xs font-medium text-brand-600 hover:underline"
             >
               Lihat riwayat lengkap
               <ArrowRight className="h-3.5 w-3.5" />

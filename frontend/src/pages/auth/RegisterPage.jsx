@@ -184,7 +184,7 @@ export default function RegisterPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword((value) => !value)}
-                className="mt-2 inline-flex items-center gap-1 py-1 text-xs font-medium text-slate-600 hover:text-slate-900"
+                className="mt-1 inline-flex min-h-8 items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-900"
               >
                 {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                 {showPassword ? 'Sembunyikan' : 'Tampilkan'} password
