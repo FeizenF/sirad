@@ -55,8 +55,9 @@ export default function LowonganDetailPublikPage() {
     : '/login'
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <PageHeader
+        eyebrow="Detail Lowongan"
         title={lowongan.judul}
         description={`${lowongan.kode_lowongan} • ${lowongan.program_studi}`}
         breadcrumb={[

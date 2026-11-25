@@ -27,7 +27,7 @@ function NavbarLink({ item, onClick }) {
       <a
         href={item.to}
         onClick={handleClick}
-        className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+        className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
       >
         {item.label}
       </a>
