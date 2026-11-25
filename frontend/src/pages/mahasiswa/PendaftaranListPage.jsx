@@ -13,7 +13,7 @@ import EmptyState from '../../components/ui/EmptyState'
 import ErrorState from '../../components/ui/ErrorState'
 import { TableSkeleton } from '../../components/ui/Loading'
 import { buttonClasses } from '../../components/ui/Button'
-import { formatDate } from '../../utils/format'
+import { cn, formatDate } from '../../utils/format'
 
 const FILTERS = [
   { value: '', label: 'Semua' },

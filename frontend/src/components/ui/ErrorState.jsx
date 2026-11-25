@@ -23,7 +23,7 @@ export default function ErrorState({
         <button
           type="button"
           onClick={() => onRetry()}
-          className="mt-5 inline-flex items-center gap-2 rounded-md border border-red-200 bg-white px-4 py-2 text-sm font-semibold text-red-700 shadow-sm transition hover:bg-red-50"
+          className="mt-5 inline-flex items-center gap-2 rounded-md border border-red-200 bg-white px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-50"
         >
           <RefreshCw className="h-4 w-4" />
           Coba lagi

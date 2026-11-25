@@ -222,7 +222,7 @@ export default function LandingPage() {
             </div>
             <h1 className="mt-5 text-[2rem] font-semibold leading-[1.08] tracking-[-0.04em] text-slate-900 sm:text-[2.75rem] lg:text-[3.25rem]">
               Rekrutmen asisten dosen yang{' '}
-              <span className="text-brand-600">jelas dan dapat dipertanggungjawabkan.</span>
+              <span className="break-words text-brand-600">jelas dan dapat dipertanggungjawabkan.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600">
               SIRAD menyatukan publikasi lowongan, pendaftaran, verifikasi berkas,
