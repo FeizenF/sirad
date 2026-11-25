@@ -175,7 +175,7 @@ export default function PengumumanPage() {
         <>
           <Card className="overflow-hidden">
             <TableWrapper>
-              <Table>
+              <Table minWidth="52rem">
                 <THead>
                   <TR>
                     <TH>Pengumuman</TH>
@@ -189,7 +189,7 @@ export default function PengumumanPage() {
                   {data.items.map((item) => (
                     <TR key={item.id}>
                       <TD>
-                        <div className="min-w-[200px]">
+                        <div>
                           <p className="font-semibold text-slate-800">{item.judul}</p>
                           <p className="mt-0.5 line-clamp-1 text-xs text-slate-500">
                             {item.isi}

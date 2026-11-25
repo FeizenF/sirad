@@ -145,7 +145,7 @@ export default function LowonganPage() {
         <>
           <Card className="overflow-hidden">
             <TableWrapper>
-              <Table>
+              <Table minWidth="56rem">
                 <THead>
                   <TR>
                     <TH>Lowongan</TH>
@@ -161,7 +161,7 @@ export default function LowonganPage() {
                   {data.items.map((item) => (
                     <TR key={item.id}>
                       <TD>
-                        <div className="min-w-[220px]">
+                        <div>
                           <Link
                             to={`/admin/lowongan/${item.id}`}
                             className="font-semibold text-slate-800 transition hover:text-brand-600"

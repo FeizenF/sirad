@@ -206,7 +206,7 @@ export default function SeleksiPage() {
                   {data.items.map((item) => (
                     <TR key={item.id}>
                       <TD>
-                        <p className="min-w-[150px] font-semibold text-slate-800">
+                        <p className="font-semibold text-slate-800">
                           {item.mahasiswa_nama || '-'}
                         </p>
                       </TD>

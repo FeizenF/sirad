@@ -85,7 +85,7 @@ export default function TugasPage() {
         <>
           <Card className="overflow-hidden">
             <TableWrapper>
-              <Table>
+              <Table minWidth="56rem">
                 <THead>
                   <TR>
                     <TH>Lowongan</TH>
@@ -104,7 +104,7 @@ export default function TugasPage() {
                     return (
                       <TR key={item.id}>
                         <TD>
-                          <div className="min-w-[220px]">
+                          <div>
                             <p className="font-semibold text-slate-800">{item.judul}</p>
                             <p className="mt-0.5 text-xs text-slate-500">
                               {item.kode_lowongan} • {item.program_studi} • kuota {item.kuota}
@@ -125,7 +125,7 @@ export default function TugasPage() {
                           </span>
                         </TD>
                         <TD>
-                          <div className="min-w-[130px]">
+                          <div>
                             <div className="flex items-center justify-between text-xs">
                               <span className="font-semibold text-slate-700">
                                 {sudah}/{calon}

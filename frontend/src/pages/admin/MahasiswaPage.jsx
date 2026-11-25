@@ -139,7 +139,7 @@ export default function MahasiswaPage() {
         <>
           <Card className="overflow-hidden">
             <TableWrapper>
-              <Table>
+              <Table minWidth="56rem">
                 <THead>
                   <TR>
                     <TH>Mahasiswa</TH>
@@ -155,7 +155,7 @@ export default function MahasiswaPage() {
                   {data.items.map((item) => (
                     <TR key={item.id}>
                       <TD>
-                        <div className="min-w-[180px]">
+                        <div>
                           <p className="font-semibold text-slate-800">{item.nama}</p>
                           <p className="text-xs text-slate-500">{item.nim}</p>
                           <p className="text-xs text-slate-500">{item.email}</p>

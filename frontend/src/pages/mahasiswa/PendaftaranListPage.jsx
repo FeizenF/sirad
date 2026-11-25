@@ -80,7 +80,7 @@ export default function PendaftaranListPage() {
         <>
           <Card className="overflow-hidden">
             <TableWrapper>
-              <Table>
+              <Table minWidth="48rem">
                 <THead>
                   <TR>
                     <TH>Lowongan</TH>
@@ -94,7 +94,7 @@ export default function PendaftaranListPage() {
                   {data.items.map((item) => (
                     <TR key={item.id}>
                       <TD>
-                        <div className="min-w-[220px]">
+                        <div>
                           <p className="font-semibold text-slate-800">{item.lowongan?.judul}</p>
                           <p className="mt-0.5 text-xs text-slate-500">
                             {item.lowongan?.kode_lowongan} • {item.lowongan?.program_studi}

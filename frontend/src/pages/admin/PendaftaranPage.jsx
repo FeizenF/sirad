@@ -138,7 +138,7 @@ export default function PendaftaranPage() {
         <>
           <Card className="overflow-hidden">
             <TableWrapper>
-              <Table>
+              <Table minWidth="56rem">
                 <THead>
                   <TR>
                     <TH>Mahasiswa</TH>
@@ -154,7 +154,7 @@ export default function PendaftaranPage() {
                   {data.items.map((item) => (
                     <TR key={item.id}>
                       <TD>
-                        <div className="min-w-[180px]">
+                        <div>
                           <p className="font-semibold text-slate-800">
                             {item.mahasiswa?.nama || '-'}
                           </p>
@@ -164,7 +164,7 @@ export default function PendaftaranPage() {
                         </div>
                       </TD>
                       <TD>
-                        <div className="min-w-[180px]">
+                        <div>
                           <p className="max-w-[15rem] truncate text-sm text-slate-700">
                             {item.lowongan?.judul || '-'}
                           </p>

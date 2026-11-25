@@ -80,7 +80,7 @@ export default function PenilaianPage() {
         <>
           <Card className="overflow-hidden">
             <TableWrapper>
-              <Table>
+              <Table minWidth="72rem">
                 <THead>
                   <TR>
                     <TH>Mahasiswa</TH>
@@ -99,7 +99,7 @@ export default function PenilaianPage() {
                   {data.items.map((item) => (
                     <TR key={item.id}>
                       <TD>
-                        <p className="min-w-[150px] font-semibold text-slate-800">
+                        <p className="font-semibold text-slate-800">
                           {item.mahasiswa?.nama || '-'}
                         </p>
                         <p className="text-xs text-slate-500">

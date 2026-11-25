@@ -120,7 +120,7 @@ export default function DosenDashboard() {
                   {pendaftar.map((item) => (
                     <TR key={item.id}>
                       <TD>
-                        <p className="min-w-[160px] font-semibold text-slate-800">
+                        <p className="font-semibold text-slate-800">
                           {item.mahasiswa?.nama || '-'}
                         </p>
                         <p className="text-xs text-slate-500">

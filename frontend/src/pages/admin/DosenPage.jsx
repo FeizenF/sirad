@@ -136,7 +136,7 @@ export default function DosenPage() {
         <>
           <Card className="overflow-hidden">
             <TableWrapper>
-              <Table>
+              <Table minWidth="56rem">
                 <THead>
                   <TR>
                     <TH>Dosen</TH>
@@ -152,7 +152,7 @@ export default function DosenPage() {
                   {data.items.map((item) => (
                     <TR key={item.id}>
                       <TD>
-                        <div className="min-w-[180px]">
+                        <div>
                           <p className="font-semibold text-slate-800">{item.nama}</p>
                           <p className="text-xs text-slate-500">{item.nidn}</p>
                           <p className="text-xs text-slate-500">{item.email}</p>

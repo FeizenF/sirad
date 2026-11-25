@@ -161,7 +161,7 @@ export default function DosenLowonganDetailPage() {
                   </div>
                 </div>
                 <TableWrapper>
-                  <Table>
+                  <Table minWidth="48rem">
                     <THead>
                       <TR>
                         <TH>Mahasiswa</TH>
@@ -175,7 +175,7 @@ export default function DosenLowonganDetailPage() {
                       {filtered.map((item) => (
                         <TR key={item.id}>
                           <TD>
-                            <p className="min-w-[170px] font-semibold text-slate-800">
+                            <p className="font-semibold text-slate-800">
                               {item.mahasiswa?.nama || '-'}
                             </p>
                             <p className="text-xs text-slate-500">

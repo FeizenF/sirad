@@ -169,7 +169,7 @@ export default function LaporanPage() {
             />
           ) : (
             <TableWrapper>
-              <Table>
+              <Table minWidth="56rem">
                 <THead>
                   <TR>
                     <TH>Lowongan</TH>
@@ -185,7 +185,7 @@ export default function LaporanPage() {
                   {perLowongan.map((item) => (
                     <TR key={item.id}>
                       <TD>
-                        <div className="min-w-[200px]">
+                        <div>
                           <p className="font-semibold text-slate-800">{item.judul}</p>
                           <p className="text-xs text-slate-500">{item.kode_lowongan}</p>
                         </div>
@@ -231,7 +231,7 @@ export default function LaporanPage() {
             />
           ) : (
             <TableWrapper>
-              <Table>
+              <Table minWidth="52rem">
                 <THead>
                   <TR>
                     <TH>Mahasiswa</TH>

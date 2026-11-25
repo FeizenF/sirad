@@ -162,7 +162,7 @@ export default function UsersPage() {
         <>
           <Card className="overflow-hidden">
             <TableWrapper>
-              <Table>
+              <Table minWidth="48rem">
                 <THead>
                   <TR>
                     <TH>Pengguna</TH>
@@ -178,7 +178,7 @@ export default function UsersPage() {
                     return (
                       <TR key={item.id}>
                         <TD>
-                          <div className="min-w-[200px]">
+                          <div>
                             <p className="font-semibold text-slate-800">{item.nama}</p>
                             <p className="text-xs text-slate-500">{item.email}</p>
                           </div>
