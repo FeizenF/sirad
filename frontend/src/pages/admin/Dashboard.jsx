@@ -192,7 +192,7 @@ export default function AdminDashboard() {
             action={
               <Link
                 to="/admin/pendaftaran"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline"
+                className="-my-1 inline-flex items-center gap-1 py-1 text-xs font-semibold text-brand-600 hover:underline"
               >
                 Lihat semua <ArrowRight className="h-3.5 w-3.5" />
               </Link>

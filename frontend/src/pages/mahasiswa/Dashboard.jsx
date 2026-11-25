@@ -99,7 +99,7 @@ export default function MahasiswaDashboard() {
             action={
               <Link
                 to="/mahasiswa/pendaftaran"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline"
+                className="-my-1 inline-flex items-center gap-1 py-1 text-xs font-semibold text-brand-600 hover:underline"
               >
                 Lihat semua <ArrowRight className="h-3.5 w-3.5" />
               </Link>
@@ -193,7 +193,7 @@ export default function MahasiswaDashboard() {
               title="Pengumuman"
               icon={Megaphone}
               action={
-                <Link to="/mahasiswa/hasil" className="text-xs font-semibold text-brand-600 hover:underline">
+                <Link to="/mahasiswa/hasil" className="-my-1 inline-block py-1 text-xs font-semibold text-brand-600 hover:underline">
                   Hasil seleksi
                 </Link>
               }

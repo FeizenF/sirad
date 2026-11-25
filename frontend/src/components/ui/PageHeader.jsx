@@ -27,7 +27,7 @@ export default function PageHeader({
                 {item.to && !last ? (
                   <Link
                     to={item.to}
-                    className="rounded transition hover:text-brand-600"
+                    className="-my-1 rounded py-1 transition hover:text-brand-600"
                   >
                     {item.label}
                   </Link>

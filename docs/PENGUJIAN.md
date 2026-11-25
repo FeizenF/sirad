@@ -177,21 +177,34 @@ Total skenario: 54 | PASS: 54 | FAIL: 0
 ## 6. Pengujian Antarmuka (Manual dan Headless)
 
 Selain pengujian API, antarmuka React diverifikasi dengan browser headless
-(Microsoft Edge melalui Playwright) pada 32 halaman utama untuk ketiga peran
-dan halaman publik:
+(Microsoft Edge melalui Playwright) pada 34 rute untuk ketiga peran dan halaman
+publik. Setiap rute dibuka pada enam lebar layar: 320, 375, 430, 768, 1024,
+dan 1440 piksel — total 204 pemeriksaan.
 
 - Halaman publik dan autentikasi (landing, daftar lowongan, detail lowongan,
   login, registrasi, akses ditolak).
 - Dashboard dan seluruh menu mahasiswa (lowongan, detail lowongan, pendaftaran,
-  dokumen, hasil, notifikasi, profil).
-- Dashboard dan seluruh menu admin (lowongan, persyaratan, pendaftaran,
-  verifikasi, seleksi, penilaian, hasil, pengumuman, pengguna, laporan).
-- Dashboard dan seluruh menu dosen (tugas, detail lowongan, penilaian,
-  hasil).
+  detail pendaftaran, dokumen, hasil, notifikasi, profil).
+- Dashboard dan seluruh menu admin (lowongan, detail lowongan, persyaratan,
+  pendaftaran, detail pendaftaran, verifikasi, seleksi, penilaian, hasil,
+  pengumuman, pengguna, laporan, notifikasi, profil).
+- Dashboard dan seluruh menu dosen (tugas, detail lowongan, detail pendaftaran,
+  penilaian, hasil, notifikasi, profil).
 
-Hasil: tidak ada error JavaScript di konsol browser dan tidak ada respons
-API 5xx. Tampilan juga diperiksa secara visual pada halaman dashboard ketiga
-peran, detail pendaftaran dosen, dan tabel admin.
+Pemeriksaan otomatis mencatat lebar dokumen terhadap lebar viewport dan error
+konsol JavaScript. Hasil: **204/204 pemeriksaan tanpa overflow horizontal dan
+tanpa error konsol**. Alur interaktif juga diuji di browser: login admin,
+pencarian dan reset filter, buka/tutup modal, navigasi ke detail pendaftaran,
+tabel dapat digeser horizontal pada layar 375 px, serta logout kembali ke
+halaman login. Overlay header (notifikasi, menu profil, dan drawer sidebar)
+diverifikasi berada di dalam viewport pada lebar 320/375/430 px.
+
+Tampilan diperiksa secara visual pada landing, login, registrasi, ketiga
+dashboard, halaman daftar/detail lowongan publik, daftar dan detail
+pendaftaran, tabel admin, serta modal pada layar 375 px.
+
+Regresi API dijalankan ulang setelah perubahan UI: **54/54 skenario PASS**.
+`npm run build` berhasil (hanya peringatan ukuran chunk yang sudah ada).
 
 ## 7. Catatan dan Batasan
 

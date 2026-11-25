@@ -160,7 +160,7 @@ function Sidebar({ menu, open, onClose, user }) {
               <span className="block text-sm font-bold tracking-wide text-white">
                 SIRAD
               </span>
-              <span className="block whitespace-nowrap text-[10px] font-medium text-slate-300 sm:text-2xs">
+              <span className="block text-2xs font-medium leading-tight text-slate-300">
                 Rekrutmen Asisten Dosen
               </span>
             </span>
