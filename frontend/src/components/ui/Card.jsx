@@ -19,7 +19,7 @@ export function CardHeader({
   return (
     <div
       className={cn(
-        'flex flex-col gap-3 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between',
+        'flex flex-col gap-3 border-b border-slate-100 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5',
         className,
       )}
     >
@@ -44,7 +44,7 @@ export function CardHeader({
 
 export function CardBody({ className, children, ...props }) {
   return (
-    <div className={cn('px-5 py-5', className)} {...props}>
+    <div className={cn('px-4 py-4 sm:px-5 sm:py-5', className)} {...props}>
       {children}
     </div>
   )
@@ -54,7 +54,7 @@ export function CardFooter({ className, children }) {
   return (
     <div
       className={cn(
-        'flex flex-col gap-3 border-t border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-end',
+        'flex flex-col gap-3 border-t border-slate-100 px-4 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-5',
         className,
       )}
     >

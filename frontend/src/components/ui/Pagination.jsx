@@ -25,12 +25,12 @@ export default function Pagination({ page = 1, pages = 1, total, perPage, onChan
         <span className="font-semibold text-slate-700">{pages}</span>
         {total ? ` • ${total} data` : ''}
       </p>
-      <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center justify-center gap-1">
         <button
           type="button"
           onClick={() => onChange(page - 1)}
           disabled={page <= 1}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 sm:h-8 sm:w-8"
           aria-label="Halaman sebelumnya"
         >
           <ChevronLeft className="h-4 w-4" />
@@ -46,7 +46,7 @@ export default function Pagination({ page = 1, pages = 1, total, perPage, onChan
               type="button"
               onClick={() => onChange(item)}
               className={cn(
-                'inline-flex h-8 min-w-8 items-center justify-center rounded-lg px-2 text-xs font-semibold transition',
+                'inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-xs font-semibold transition sm:h-8 sm:min-w-8',
                 item === page
                   ? 'bg-brand-600 text-white shadow-sm'
                   : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
@@ -61,7 +61,7 @@ export default function Pagination({ page = 1, pages = 1, total, perPage, onChan
           type="button"
           onClick={() => onChange(page + 1)}
           disabled={page >= pages}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 sm:h-8 sm:w-8"
           aria-label="Halaman berikutnya"
         >
           <ChevronRight className="h-4 w-4" />

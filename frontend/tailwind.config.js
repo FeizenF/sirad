@@ -24,6 +24,12 @@ export default {
           900: '#1e3a8a',
         },
       },
+      fontSize: {
+        '2xs': ['0.6875rem', { lineHeight: '1rem' }],
+      },
+      maxWidth: {
+        content: '80rem',
+      },
       fontFamily: {
         sans: [
           'Inter',

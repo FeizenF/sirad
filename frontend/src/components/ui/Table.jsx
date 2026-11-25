@@ -8,8 +8,12 @@ export function TableWrapper({ className, children }) {
   )
 }
 
-export function Table({ className, children }) {
-  return <table className={cn('table-base', className)}>{children}</table>
+export function Table({ className, minWidth = '48rem', children }) {
+  return (
+    <table className={cn('table-base', className)} style={{ minWidth }}>
+      {children}
+    </table>
+  )
 }
 
 export function THead({ children }) {

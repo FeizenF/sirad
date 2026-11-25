@@ -5,10 +5,26 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keep anchored sections clear of the sticky public/dashboard header */
+    scroll-padding-top: 5rem;
   }
 
   body {
     @apply bg-slate-50 text-slate-800 antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 
   ::selection {
@@ -21,6 +37,22 @@
 }
 
 @layer components {
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-widest text-brand-600;
+  }
+
+  .page-title {
+    @apply text-xl font-bold tracking-tight text-slate-900 sm:text-2xl;
+  }
+
+  .hero-title {
+    @apply text-2xl font-bold tracking-tight sm:text-3xl;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl;
+  }
+
   .field-label {
     @apply mb-1.5 block text-sm font-medium text-slate-700;
   }

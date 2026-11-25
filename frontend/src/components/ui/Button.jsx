@@ -16,6 +16,10 @@ const VARIANTS = {
   navy: 'bg-navy-800 text-white shadow-sm hover:bg-navy-700 focus-visible:ring-navy-700 disabled:bg-slate-400',
   outline:
     'border border-brand-200 bg-brand-50 text-brand-700 hover:bg-brand-100 focus-visible:ring-brand-400',
+  onNavy:
+    'bg-white text-navy-800 shadow-sm hover:bg-slate-100 focus-visible:ring-white disabled:bg-white/70 disabled:text-navy-800/60',
+  'onNavy-ghost':
+    'border border-white/25 bg-white/10 text-white hover:bg-white/20 focus-visible:ring-white disabled:bg-white/5',
 }
 
 const SIZES = {
