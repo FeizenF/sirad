@@ -82,7 +82,7 @@ export default function HasilPage() {
                   />
                 ) : (
                   <TableWrapper>
-                    <Table>
+                    <Table minWidth="48rem">
                       <THead>
                         <TR>
                           <TH>Mahasiswa</TH>

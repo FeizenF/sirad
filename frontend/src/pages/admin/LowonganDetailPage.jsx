@@ -337,7 +337,7 @@ export default function LowonganDetailPage() {
               />
             ) : (
               <TableWrapper>
-                <Table>
+                <Table minWidth="52rem">
                   <THead>
                     <TR>
                       <TH>Mahasiswa</TH>

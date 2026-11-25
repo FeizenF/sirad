@@ -107,7 +107,7 @@ export default function DosenDashboard() {
             />
           ) : (
             <TableWrapper>
-              <Table>
+              <Table minWidth="44rem">
                 <THead>
                   <TR>
                     <TH>Mahasiswa</TH>

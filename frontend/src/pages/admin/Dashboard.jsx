@@ -206,7 +206,7 @@ export default function AdminDashboard() {
             />
           ) : (
             <TableWrapper>
-              <Table>
+              <Table minWidth="44rem">
                 <THead>
                   <TR>
                     <TH>Mahasiswa</TH>

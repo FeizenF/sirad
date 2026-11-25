@@ -190,7 +190,7 @@ export default function SeleksiPage() {
         <>
           <Card className="overflow-hidden">
             <TableWrapper>
-              <Table>
+              <Table minWidth="60rem">
                 <THead>
                   <TR>
                     <TH>Mahasiswa</TH>
