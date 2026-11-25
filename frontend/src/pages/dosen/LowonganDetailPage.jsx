@@ -117,7 +117,7 @@ export default function DosenLowonganDetailPage() {
               </div>
               {lowongan.deskripsi && (
                 <div className="mt-5 rounded-xl bg-slate-50 px-4 py-3">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                     Deskripsi
                   </p>
                   <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-slate-600">
@@ -341,7 +341,7 @@ export default function DosenLowonganDetailPage() {
 function InfoItem({ label, value }) {
   return (
     <div>
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-400">{label}</p>
+      <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
       <p className="mt-1 text-sm font-semibold text-slate-800">{value || '-'}</p>
     </div>
   )

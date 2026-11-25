@@ -596,7 +596,7 @@ export default function DosenPendaftaranDetailPage() {
 function InfoItem({ label, value, className }) {
   return (
     <div className={className}>
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-400">{label}</p>
+      <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
       <p className="mt-1 text-sm font-semibold text-slate-800">{value || '-'}</p>
     </div>
   )
@@ -605,7 +605,7 @@ function InfoItem({ label, value, className }) {
 function ScoreItem({ label, value }) {
   return (
     <div className="rounded-lg bg-white px-3 py-2 text-center ring-1 ring-slate-100">
-      <p className="text-[11px] font-medium uppercase tracking-wide text-slate-400">
+      <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
         {label}
       </p>
       <p className="mt-0.5 text-base font-bold text-slate-800">{formatScore(value)}</p>

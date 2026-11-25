@@ -158,7 +158,7 @@ export default function NotificationBell() {
                     <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-slate-500">
                       {item.pesan}
                     </span>
-                    <span className="mt-1 block text-[11px] text-slate-400">
+                    <span className="mt-1 block text-xs text-slate-500">
                       {formatRelative(item.created_at)}
                     </span>
                   </span>

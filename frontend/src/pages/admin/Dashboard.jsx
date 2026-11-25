@@ -277,7 +277,7 @@ export default function AdminDashboard() {
                       {item.kode_lowongan} • {item.jumlah_pendaftar ?? 0} pendaftar • kuota{' '}
                       {item.kuota}
                     </p>
-                    <p className="mt-1 flex items-center gap-1 text-[11px] text-slate-400">
+                    <p className="mt-1 flex items-center gap-1 text-xs text-slate-500">
                       <CalendarDays className="h-3 w-3" />
                       {formatDate(item.periode_mulai, { short: true })} —{' '}
                       {formatDate(item.periode_selesai, { short: true })}

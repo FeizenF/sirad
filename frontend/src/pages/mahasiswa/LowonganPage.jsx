@@ -113,7 +113,7 @@ export default function MahasiswaLowonganPage() {
                     <div className="min-w-0">
                       {lowongan.sudah_mendaftar ? (
                         <>
-                          <p className="text-[10px] font-medium uppercase tracking-wide text-slate-400">
+                          <p className="text-[10px] font-medium uppercase tracking-wide text-slate-500">
                             Status Anda
                           </p>
                           <div className="mt-1">

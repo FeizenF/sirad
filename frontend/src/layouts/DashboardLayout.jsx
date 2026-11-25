@@ -178,7 +178,7 @@ function Sidebar({ menu, open, onClose, user }) {
         <nav className="scrollbar-thin flex-1 overflow-y-auto px-3 py-5">
           {menu.map((group) => (
             <div key={group.section} className="mb-6 last:mb-0">
-              <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-widest text-slate-500">
+              <p className="mb-2 px-3 text-2xs font-semibold uppercase tracking-widest text-slate-400">
                 {group.section}
               </p>
               <div className="space-y-1">

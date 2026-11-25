@@ -95,7 +95,7 @@ function HeroVisual({ lowongan, stats }) {
       <div className="relative rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:p-5">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
               Lowongan aktif
             </p>
             <p className="mt-1 text-lg font-bold text-slate-900">
@@ -143,7 +143,7 @@ function HeroVisual({ lowongan, stats }) {
 
         <div className="mt-4 grid grid-cols-2 gap-2">
           <div className="rounded-xl bg-navy-800 p-3 text-white">
-            <p className="text-[10px] font-medium uppercase tracking-wide text-slate-400">
+            <p className="text-[10px] font-medium uppercase tracking-wide text-slate-500">
               Pendaftar
             </p>
             <p className="mt-1 text-xl font-bold">
@@ -151,7 +151,7 @@ function HeroVisual({ lowongan, stats }) {
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3">
-            <p className="text-[10px] font-medium uppercase tracking-wide text-slate-400">
+            <p className="text-[10px] font-medium uppercase tracking-wide text-slate-500">
               Program studi
             </p>
             <p className="mt-1 text-xl font-bold text-slate-900">

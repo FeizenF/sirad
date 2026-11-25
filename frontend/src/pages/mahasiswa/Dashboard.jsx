@@ -211,7 +211,7 @@ export default function MahasiswaDashboard() {
                       <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-500">
                         {item.isi}
                       </p>
-                      <p className="mt-1.5 text-[11px] text-slate-400">
+                      <p className="mt-1.5 text-xs text-slate-500">
                         {formatRelative(item.published_at)}
                       </p>
                     </div>

@@ -473,7 +473,7 @@ export default function PendaftaranDetailPage() {
                           {item.keterangan}
                         </p>
                       )}
-                      <p className="mt-1 text-[11px] text-slate-400">
+                      <p className="mt-1 text-xs text-slate-500">
                         {formatDateTime(item.created_at)} • {item.changed_by || 'Sistem'}
                       </p>
                     </li>
@@ -824,7 +824,7 @@ export default function PendaftaranDetailPage() {
 function Info({ label, value }) {
   return (
     <div>
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-400">{label}</p>
+      <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
       <p className="mt-1 text-sm font-semibold text-slate-800">{value ?? '-'}</p>
     </div>
   )
@@ -842,7 +842,7 @@ function Row({ label, children }) {
 function Score({ label, value }) {
   return (
     <div className="rounded-lg bg-slate-50 px-3 py-2 text-center">
-      <p className="text-[11px] font-medium uppercase tracking-wide text-slate-400">{label}</p>
+      <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">{label}</p>
       <p className="mt-0.5 text-base font-bold text-slate-800">{formatScore(value)}</p>
     </div>
   )
