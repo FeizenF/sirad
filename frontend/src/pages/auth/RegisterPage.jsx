@@ -142,7 +142,7 @@ export default function RegisterPage() {
         </div>
 
         <form onSubmit={submit} className="mt-6 space-y-5" noValidate>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Input
               label="Nama lengkap"
               icon={UserRound}
@@ -165,7 +165,7 @@ export default function RegisterPage() {
             />
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <Input
                 label="Password"
@@ -201,7 +201,7 @@ export default function RegisterPage() {
 
           <div className="border-t border-slate-100 pt-5">
             <p className="mb-4 text-sm font-semibold text-slate-800">Data Akademik</p>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Input
                 label="NIM"
                 value={form.nim}
@@ -220,7 +220,7 @@ export default function RegisterPage() {
                 required
               />
             </div>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Input
                 label="Fakultas"
                 value={form.fakultas}
@@ -240,7 +240,7 @@ export default function RegisterPage() {
                 required
               />
             </div>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Input
                 label="IPK"
                 type="number"

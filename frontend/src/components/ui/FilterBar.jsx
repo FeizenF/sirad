@@ -21,7 +21,7 @@ export default function FilterBar({
     <form
       onSubmit={onSubmit}
       className={cn(
-        'surface mb-6 grid gap-3 p-4 sm:grid-cols-2 lg:items-end',
+        'surface mb-6 grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:items-end',
         COLUMNS[columns] || COLUMNS[3],
         className,
       )}

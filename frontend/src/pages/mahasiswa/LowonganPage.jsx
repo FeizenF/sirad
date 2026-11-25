@@ -88,7 +88,7 @@ export default function MahasiswaLowonganPage() {
       </FilterBar>
 
       {loading ? (
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, index) => (
             <div key={index} className="surface space-y-4 p-5">
               <Skeleton className="h-6 w-28" />
@@ -102,7 +102,7 @@ export default function MahasiswaLowonganPage() {
         <ErrorState message={error.message} onRetry={reload} />
       ) : data?.items?.length ? (
         <>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {data.items.map((lowongan) => (
               <LowonganCard
                 key={lowongan.id}

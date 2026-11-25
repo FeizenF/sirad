@@ -93,7 +93,7 @@ export default function NotifikasiPage() {
         title="Notifikasi"
         description="Pantau informasi terbaru terkait pendaftaran, seleksi, dan hasil rekrutmen."
         breadcrumb={[
-          { label: role === 'admin' ? 'Dashboard' : 'Dashboard', to: `/${role}` },
+          { label: 'Dashboard', to: `/${role}` },
           { label: 'Notifikasi' },
         ]}
         actions={
@@ -110,7 +110,7 @@ export default function NotifikasiPage() {
           type="button"
           onClick={() => setFilter('all')}
           className={cn(
-            'rounded-xl px-3.5 py-2 text-sm font-semibold transition',
+            'rounded-xl px-4 py-2.5 text-sm font-semibold transition',
             filter === 'all'
               ? 'bg-brand-600 text-white shadow-sm'
               : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
@@ -122,7 +122,7 @@ export default function NotifikasiPage() {
           type="button"
           onClick={() => setFilter('unread')}
           className={cn(
-            'rounded-xl px-3.5 py-2 text-sm font-semibold transition',
+            'rounded-xl px-4 py-2.5 text-sm font-semibold transition',
             filter === 'unread'
               ? 'bg-brand-600 text-white shadow-sm'
               : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
@@ -145,7 +145,7 @@ export default function NotifikasiPage() {
               <li
                 key={item.id}
                 className={cn(
-                  'flex gap-4 px-5 py-4 transition',
+                  'flex gap-4 px-4 py-4 transition sm:px-5',
                   item.is_read ? 'bg-white' : 'bg-brand-50/30',
                 )}
               >
@@ -165,7 +165,7 @@ export default function NotifikasiPage() {
                       </p>
                       {!item.is_read && <Badge tone="brand">Baru</Badge>}
                     </div>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-slate-500">
                       {formatRelative(item.created_at)}
                     </p>
                   </div>

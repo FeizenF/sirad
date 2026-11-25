@@ -341,7 +341,7 @@ function DosenFormModal({ open, onClose, dosen, onSaved }) {
       }
     >
       <form onSubmit={submit} className="space-y-4" noValidate>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input
             label="Nama lengkap"
             value={form.nama}
@@ -370,7 +370,7 @@ function DosenFormModal({ open, onClose, dosen, onSaved }) {
             autoComplete="new-password"
           />
         )}
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input
             label="NIDN"
             value={form.nidn}
@@ -386,7 +386,7 @@ function DosenFormModal({ open, onClose, dosen, onSaved }) {
             required
           />
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input
             label="Jabatan fungsional"
             value={form.jabatan_fungsional}

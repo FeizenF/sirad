@@ -179,7 +179,7 @@ export default function PublicLayout() {
 
       <footer className="border-t border-slate-200 bg-navy-800 text-slate-300">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="grid gap-10 md:grid-cols-4">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
             <div className="md:col-span-2">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white">

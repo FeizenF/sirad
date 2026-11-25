@@ -79,7 +79,7 @@ export default function MahasiswaLowonganDetailPage() {
         actions={<LowonganStatusBadge status={lowongan.status} />}
       />
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Card>
             <CardHeader title="Deskripsi Lowongan" icon={ClipboardList} />
@@ -87,7 +87,7 @@ export default function MahasiswaLowonganDetailPage() {
               <p className="whitespace-pre-line text-sm leading-relaxed text-slate-600">
                 {lowongan.deskripsi}
               </p>
-              <div className="mt-6 grid gap-4 border-t border-slate-100 pt-5 sm:grid-cols-3">
+              <div className="mt-6 grid grid-cols-1 gap-4 border-t border-slate-100 pt-5 sm:grid-cols-3">
                 <InfoBox icon={CalendarDays} label="Mulai pendaftaran" value={formatDate(lowongan.periode_mulai)} />
                 <InfoBox icon={CalendarDays} label="Akhir pendaftaran" value={formatDate(lowongan.periode_selesai)} />
                 <InfoBox icon={Users} label="Kuota" value={`${lowongan.kuota} orang`} />

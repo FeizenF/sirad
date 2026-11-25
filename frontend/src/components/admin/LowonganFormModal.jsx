@@ -126,7 +126,7 @@ export default function LowonganFormModal({ open, onClose, lowongan, onSaved }) 
       }
     >
       <form onSubmit={submit} className="space-y-4" noValidate>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input
             label="Kode Lowongan"
             value={form.kode_lowongan}
@@ -161,7 +161,7 @@ export default function LowonganFormModal({ open, onClose, lowongan, onSaved }) 
           placeholder="Jelaskan ruang lingkup pekerjaan, mata kuliah, dan tanggung jawab asisten dosen."
           required
         />
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Input
             label="Kuota"
             type="number"

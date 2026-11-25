@@ -359,7 +359,7 @@ function MahasiswaFormModal({ open, onClose, mahasiswa, onSaved }) {
       }
     >
       <form onSubmit={submit} className="space-y-4" noValidate>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input
             label="Nama lengkap"
             value={form.nama}
@@ -388,7 +388,7 @@ function MahasiswaFormModal({ open, onClose, mahasiswa, onSaved }) {
             autoComplete="new-password"
           />
         )}
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input
             label="NIM"
             value={form.nim}
@@ -404,7 +404,7 @@ function MahasiswaFormModal({ open, onClose, mahasiswa, onSaved }) {
             required
           />
         </div>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Input
             label="Fakultas"
             value={form.fakultas}

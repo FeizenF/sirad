@@ -67,7 +67,7 @@ export default function LowonganDetailPublikPage() {
         actions={<LowonganStatusBadge status={lowongan.status} />}
       />
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Card>
             <CardHeader title="Deskripsi Lowongan" icon={ClipboardList} />
@@ -75,7 +75,7 @@ export default function LowonganDetailPublikPage() {
               <p className="whitespace-pre-line text-sm leading-relaxed text-slate-600">
                 {lowongan.deskripsi}
               </p>
-              <div className="mt-6 grid gap-4 border-t border-slate-100 pt-5 sm:grid-cols-3">
+              <div className="mt-6 grid grid-cols-1 gap-4 border-t border-slate-100 pt-5 sm:grid-cols-3">
                 <div className="rounded-xl bg-slate-50 p-3">
                   <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
                     <CalendarDays className="h-3.5 w-3.5" />

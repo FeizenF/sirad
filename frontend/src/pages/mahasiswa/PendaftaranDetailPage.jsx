@@ -233,7 +233,7 @@ export default function PendaftaranDetailPage() {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Card>
             <CardHeader
@@ -242,7 +242,7 @@ export default function PendaftaranDetailPage() {
               icon={GraduationCap}
             />
             <CardBody>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <InfoItem label="Judul Lowongan" value={lowongan.judul} />
                 <InfoItem label="Kode Lowongan" value={lowongan.kode_lowongan} />
                 <InfoItem label="Program Studi" value={lowongan.program_studi} />

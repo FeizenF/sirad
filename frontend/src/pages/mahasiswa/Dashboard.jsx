@@ -59,7 +59,7 @@ export default function MahasiswaDashboard() {
         </Link>
       </DashboardHero>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           icon={Briefcase}
           label="Lowongan Aktif"
@@ -90,7 +90,7 @@ export default function MahasiswaDashboard() {
         />
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader
             title="Pendaftaran Terbaru"
@@ -223,7 +223,7 @@ export default function MahasiswaDashboard() {
         </div>
       </div>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {[
           {
             to: '/mahasiswa/profil',

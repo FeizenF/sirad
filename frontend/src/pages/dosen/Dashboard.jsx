@@ -53,7 +53,7 @@ export default function DosenDashboard() {
         </Link>
       </DashboardHero>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           icon={Briefcase}
           label="Lowongan Ditugaskan"
@@ -84,7 +84,7 @@ export default function DosenDashboard() {
         />
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card className="overflow-hidden lg:col-span-2">
           <CardHeader
             title="Calon yang Belum Dinilai"
@@ -209,7 +209,7 @@ export default function DosenDashboard() {
             description="Admin belum menugaskan Anda pada lowongan seleksi mana pun."
           />
         ) : (
-          <CardBody className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <CardBody className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {penugasan.map((item) => {
               const calon = item.jumlah_calon || 0
               return (

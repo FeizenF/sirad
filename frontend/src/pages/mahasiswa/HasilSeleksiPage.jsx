@@ -39,7 +39,7 @@ export default function HasilSeleksiPage() {
       />
 
       {items.length > 0 && (
-        <div className="mb-6 grid gap-4 sm:grid-cols-3">
+        <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="surface p-5">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
               Hasil Dipublikasikan
@@ -129,7 +129,7 @@ export default function HasilSeleksiPage() {
                 </div>
 
                 <CardBody>
-                  <div className="grid gap-6 lg:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
                     <div className="lg:col-span-2">
                       <div className="flex items-center gap-2">
                         <Megaphone className="h-4 w-4 text-brand-600" />

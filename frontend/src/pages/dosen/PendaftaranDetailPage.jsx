@@ -224,7 +224,7 @@ export default function DosenPendaftaranDetailPage() {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Card>
             <CardHeader
@@ -233,7 +233,7 @@ export default function DosenPendaftaranDetailPage() {
               icon={UserRound}
             />
             <CardBody>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <InfoItem label="Nama Lengkap" value={mahasiswa.nama} />
                 <InfoItem label="NIM" value={mahasiswa.nim} />
                 <InfoItem label="Program Studi" value={mahasiswa.program_studi} />

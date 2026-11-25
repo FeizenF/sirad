@@ -208,7 +208,7 @@ export default function LowonganDetailPage() {
         }
       />
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div className="surface p-5">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
             Total Pendaftar
@@ -242,7 +242,7 @@ export default function LowonganDetailPage() {
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Card>
             <CardHeader title="Informasi Lowongan" icon={Briefcase} />
@@ -250,7 +250,7 @@ export default function LowonganDetailPage() {
               <p className="whitespace-pre-line text-sm leading-relaxed text-slate-600">
                 {lowongan.deskripsi}
               </p>
-              <div className="mt-5 grid gap-4 border-t border-slate-100 pt-4 sm:grid-cols-3">
+              <div className="mt-5 grid grid-cols-1 gap-4 border-t border-slate-100 pt-4 sm:grid-cols-3">
                 <Info label="Periode Mulai" value={formatDate(lowongan.periode_mulai)} />
                 <Info label="Periode Selesai" value={formatDate(lowongan.periode_selesai)} />
                 <Info label="Dibuat" value={formatDate(lowongan.created_at, { short: true })} />
@@ -579,7 +579,7 @@ export default function LowonganDetailPage() {
             Belum ada akun dosen. Tambahkan dosen terlebih dahulu melalui menu Dosen.
           </p>
         ) : (
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {dosenOptions.map((item) => (
               <Checkbox
                 key={item.id}

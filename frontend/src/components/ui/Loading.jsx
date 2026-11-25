@@ -48,7 +48,7 @@ export function TableSkeleton({ rows = 5, cols = 4 }) {
       </div>
       <div className="space-y-2 p-4">
         {Array.from({ length: rows }).map((_, row) => (
-          <div key={row} className="grid gap-3" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+          <div key={row} className="grid grid-cols-1 gap-3" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
             {Array.from({ length: cols }).map((_, col) => (
               <Skeleton key={col} className="h-9 w-full" />
             ))}

@@ -120,7 +120,7 @@ export default function ProfilPage() {
         breadcrumb={[{ label: 'Dashboard', to: `/${role}` }, { label: 'Profil' }]}
       />
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-1">
           <Card>
             <CardBody className="flex flex-col items-center text-center">
@@ -197,7 +197,7 @@ export default function ProfilPage() {
 
                 {role === 'mahasiswa' && (
                   <>
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <Input
                         label="NIM"
                         value={form.nim}
@@ -213,7 +213,7 @@ export default function ProfilPage() {
                         required
                       />
                     </div>
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <Input
                         label="Fakultas"
                         value={form.fakultas}
@@ -231,7 +231,7 @@ export default function ProfilPage() {
                         required
                       />
                     </div>
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <Input
                         label="IPK"
                         type="number"
@@ -263,7 +263,7 @@ export default function ProfilPage() {
 
                 {role === 'dosen' && (
                   <>
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <Input
                         label="NIDN"
                         value={form.nidn}
@@ -279,7 +279,7 @@ export default function ProfilPage() {
                         required
                       />
                     </div>
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <Input
                         label="Jabatan Fungsional"
                         value={form.jabatan_fungsional}
@@ -328,7 +328,7 @@ export default function ProfilPage() {
                   required
                   autoComplete="current-password"
                 />
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Input
                     label="Password baru"
                     type="password"

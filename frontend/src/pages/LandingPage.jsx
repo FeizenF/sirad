@@ -191,7 +191,7 @@ export default function LandingPage() {
     <div className="overflow-hidden">
       <section className="relative border-b border-slate-200 bg-gradient-to-b from-white via-white to-slate-50">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-brand-100/40 via-transparent to-transparent" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
           <div className="animate-fade-in">
             <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-700">
               <Sparkles className="h-3.5 w-3.5" />
@@ -256,7 +256,7 @@ export default function LandingPage() {
       </section>
 
       <section id="tentang" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-brand-600">
               Tentang sistem
@@ -285,7 +285,7 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {[
               {
                 icon: ShieldCheck,
@@ -335,7 +335,7 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-5">
             {ALUR.map((step, index) => (
               <div key={step.title} className="relative">
                 <div className="h-full rounded-2xl border border-slate-200 bg-slate-50/60 p-5">
@@ -383,7 +383,7 @@ export default function LandingPage() {
           </Link>
         </div>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {lowongan.length > 0 ? (
             lowongan.map((item) => (
               <LowonganCard key={item.id} lowongan={item} to={`/lowongan/${item.id}`} />
@@ -412,7 +412,7 @@ export default function LandingPage() {
               Dirancang untuk kebutuhan nyata kampus
             </h2>
           </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {KEUNGGULAN.map((item) => (
               <div
                 key={item.title}
