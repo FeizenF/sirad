@@ -1,214 +1,207 @@
 import { Link } from 'react-router-dom'
-import {
-  ArrowRight,
-  CalendarClock,
-  GraduationCap,
-} from 'lucide-react'
+import { ArrowRight, CalendarClock } from 'lucide-react'
 import useApi from '../../hooks/useApi'
+import useAutoRefresh from '../../hooks/useAutoRefresh'
 import { dosenService } from '../../services/dosenService'
-import DashboardHero from '../../components/ui/DashboardHero'
-import { StatusBadge, RekomendasiBadge } from '../../components/ui/Badge'
+import DashboardHeader from '../../components/dashboard/DashboardHeader'
+import BlockCard, { EmptyLine } from '../../components/dashboard/BlockCard'
+import { BarChart, ProgressRing } from '../../components/charts'
+import { RekomendasiBadge, StatusBadge } from '../../components/ui/Badge'
 import ErrorState from '../../components/ui/ErrorState'
 import { PageLoader } from '../../components/ui/Loading'
 import { formatDate, formatNumber, formatRelative, formatScore } from '../../utils/format'
+import { daysUntil, deadlineLabel } from '../../utils/dashboardData'
 
 export default function DosenDashboard() {
   const { data, loading, error, reload } = useApi(() => dosenService.dashboard(), [])
-  const { data: penilaianData } = useApi(
+  const { data: penilaianData, reload: reloadPenilaian } = useApi(
     () => dosenService.penilaian({ per_page: 5 }),
     [],
   )
+  const { data: lowonganData, reload: reloadLowongan } = useApi(
+    () => dosenService.lowongan({ per_page: 50 }),
+    [],
+  )
+  const updatedAt = useAutoRefresh([reload, reloadPenilaian, reloadLowongan], {
+    interval: 60000,
+  })
 
   if (loading) return <PageLoader label="Memuat workspace dosen..." />
   if (error) return <ErrorState message={error.message} onRetry={reload} />
 
   const ringkasan = data?.ringkasan || {}
-  const penugasan = data?.penugasan || []
-  const pendaftar = data?.pendaftar_terbaru || []
-  const penilaian = penilaianData?.items || []
-  const calon = Number(ringkasan.calon_asisten || 0)
-  const selesai = Number(ringkasan.sudah_dinilai || 0)
-  const progress = calon > 0 ? Math.round((selesai / calon) * 100) : 0
+  const pendaftar = (data?.pendaftar_terbaru || []).slice(0, 5)
+  const penilaian = (penilaianData?.items || []).slice(0, 5)
+  const calon = Number(ringkasan.calon_asisten) || 0
+  const selesai = Number(ringkasan.sudah_dinilai) || 0
+  const belum = Number(ringkasan.belum_dinilai) || 0
+  const rataRata = ringkasan.rata_rata_nilai
+
+  const lowonganBars = (lowonganData?.items || [])
+    .filter((item) => Number(item.jumlah_calon) > 0)
+    .slice(0, 6)
+    .map((item) => ({
+      label: item.judul,
+      value: Number(item.sudah_dinilai) || 0,
+      hint: `${formatNumber(item.sudah_dinilai)} dari ${formatNumber(item.jumlah_calon)} calon · ${formatNumber(item.belum_dinilai)} menunggu`,
+    }))
+
+  const penugasanTerdekat = (data?.penugasan || [])
+    .filter((item) => {
+      const days = daysUntil(item.periode_selesai)
+      return days !== null && days >= 0
+    })
+    .sort((a, b) => new Date(a.periode_selesai) - new Date(b.periode_selesai))[0]
+  const jadwal = data?.jadwal_terdekat?.tanggal
+    ? data.jadwal_terdekat
+    : penugasanTerdekat && deadlineLabel(penugasanTerdekat.periode_selesai)
+      ? {
+          tahap: 'Batas penugasan',
+          tanggal: penugasanTerdekat.periode_selesai,
+          judul: penugasanTerdekat.judul,
+        }
+      : null
 
   return (
     <div>
-      <DashboardHero
+      <DashboardHeader
         eyebrow="Workspace Dosen Penilai"
         title="Fokus penilaian Anda"
-        description="Selesaikan calon yang menunggu nilai, lalu tinjau catatan penilaian Anda."
+        description="Selesaikan calon yang menunggu nilai, tinjau progres per lowongan, dan baca catatan penilaian terbaru."
+        updatedAt={updatedAt}
       />
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <div className="min-w-0 space-y-6">
-          <section className="surface p-5 sm:p-6">
-            <h2 className="text-base font-semibold text-slate-900">
-              Antrean dan progres penilaian
-            </h2>
+      <div className="dash-grid">
+        {calon > 0 ? (
+          <ProgressRing
+            className="dash-span-4"
+            title="Progres penilaian"
+            summary={`Sudah dinilai ${formatNumber(selesai)} dari ${formatNumber(calon)} calon.`}
+            value={selesai}
+            total={calon}
+            ariaLabel={`Progres penilaian ${selesai} dari ${calon} calon. ${rataRata == null ? 'Rata-rata nilai belum tersedia.' : `Rata-rata nilai ${formatScore(rataRata)}.`}`}
+          >
+            <p className="dash-title">
+              {rataRata == null ? 'Rata-rata belum tersedia' : `Rata-rata ${formatScore(rataRata)}`}
+            </p>
+            <p className="dash-muted mt-1">
+              {belum > 0 ? `${formatNumber(belum)} calon masih menunggu.` : 'Semua calon sudah dinilai.'}
+            </p>
+          </ProgressRing>
+        ) : (
+          <BlockCard
+            className="dash-span-4"
+            title="Progres penilaian"
+            summary="Penilaian belum dapat dihitung."
+          >
+            <EmptyLine>Belum ada calon yang ditugaskan untuk dinilai.</EmptyLine>
+          </BlockCard>
+        )}
 
-            {pendaftar.length === 0 ? (
-              <p className="mt-3 text-sm text-slate-500">
-                {calon > 0
-                  ? 'Semua calon sudah dinilai.'
-                  : 'Belum ada calon yang perlu dinilai.'}
-              </p>
-            ) : (
-              <div className="mt-3 divide-y divide-slate-200">
-                {pendaftar.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex flex-col gap-3 py-4 transition-colors hover:bg-slate-50 sm:flex-row sm:items-center sm:justify-between"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium text-slate-900">
-                        {item.mahasiswa?.nama || '-'}
-                        <span className="ml-2 font-mono text-2xs text-slate-500">
-                          {item.mahasiswa?.nim}
-                        </span>
-                      </p>
-                      <p className="mt-1 truncate text-xs text-slate-600">
-                        {item.lowongan?.judul || '-'}
-                      </p>
-                      <div className="mt-2 flex flex-wrap items-center gap-2">
-                        <StatusBadge status={item.status} />
-                        <span className="text-xs text-slate-500">
-                          {item.mahasiswa?.program_studi || '-'}
-                        </span>
-                      </div>
-                    </div>
-                    <Link
-                      to={`/dosen/pendaftaran/${item.id}`}
-                      className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-brand-600 hover:underline"
-                    >
-                      Nilai calon
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {calon > 0 && (
-              <div className="mt-4 border-t border-slate-200 pt-4">
-                {selesai > 0 ? (
-                  <>
-                    <div className="flex items-end justify-between gap-3">
-                      <p className="text-sm text-slate-600">
-                        Sudah dinilai {formatNumber(selesai)} dari {formatNumber(calon)} calon
-                      </p>
-                      <span className="text-xs font-medium text-brand-700">{progress}%</span>
-                    </div>
-                    <div
-                      className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-200"
-                      role="progressbar"
-                      aria-valuenow={progress}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                      aria-label="Progres penilaian"
-                    >
-                      <div className="h-full bg-brand-600" style={{ width: `${progress}%` }} />
-                    </div>
-                  </>
-                ) : (
-                  <p className="text-sm text-slate-500">
-                    Belum ada penilaian selesai dari {formatNumber(calon)} calon.
-                  </p>
-                )}
-                {ringkasan.rata_rata_nilai != null && (
-                  <p className="mt-3 text-xs text-slate-500">
-                    Rata-rata nilai: {formatScore(ringkasan.rata_rata_nilai)}
-                  </p>
-                )}
-              </div>
-            )}
-          </section>
-
-          <section className="border-y border-slate-200 py-4">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h2 className="text-base font-semibold text-slate-900">
-                  Jadwal seleksi terdekat
-                </h2>
-                <p className="mt-1 text-sm text-slate-600">
-                  {data?.jadwal_terdekat
-                    ? `${data.jadwal_terdekat.tahap || 'Penilaian'} · ${formatDate(data.jadwal_terdekat.tanggal, { short: true })}`
-                    : 'Belum ada jadwal penilaian yang diumumkan.'}
-                </p>
-              </div>
-              <CalendarClock className="h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+        <BlockCard
+          className="dash-span-8"
+          title="Antrean penilaian"
+          summary={
+            pendaftar.length
+              ? `Maksimal lima calon yang belum dinilai.`
+              : 'Semua calon sudah dinilai.'
+          }
+          action={<span className="dash-badge">{formatNumber(belum)} menunggu</span>}
+        >
+          {pendaftar.length ? (
+            <div className="dash-list dash-data-surface px-4">
+              {pendaftar.map((item) => (
+                <Link
+                  key={item.id}
+                  to={`/dosen/pendaftaran/${item.id}`}
+                  className="dash-row"
+                >
+                  <span className="min-w-0">
+                    <span className="dash-row-title">
+                      {item.mahasiswa?.nama || '-'}
+                      {item.mahasiswa?.nim ? ` · ${item.mahasiswa.nim}` : ''}
+                    </span>
+                    <span className="dash-row-meta">{item.lowongan?.judul || '-'}</span>
+                  </span>
+                  <span className="flex shrink-0 items-center gap-2">
+                    <StatusBadge status={item.status} />
+                    <ArrowRight className="h-4 w-4 text-[var(--dash-accent)]" aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
             </div>
-          </section>
-        </div>
+          ) : (
+            <EmptyLine>
+              {calon > 0 ? 'Semua calon sudah dinilai.' : 'Belum ada calon yang perlu dinilai.'}
+            </EmptyLine>
+          )}
+        </BlockCard>
 
-        <div className="space-y-6">
-          <section>
-            <h2 className="border-b border-slate-200 pb-3 text-base font-semibold text-slate-900">
-              Aktivitas terbaru
-            </h2>
-            {penilaian.length === 0 ? (
-              <p className="py-5 text-sm text-slate-500">
-                Belum ada penilaian yang disimpan.
-              </p>
-            ) : (
-              <div className="divide-y divide-slate-200 border-b border-slate-200">
-                {penilaian.map((item) => (
-                  <Link
-                    key={item.id}
-                    to={`/dosen/pendaftaran/${item.pendaftaran_id}`}
-                    className="block py-3.5 transition-colors hover:bg-slate-50"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <p className="min-w-0 truncate text-sm font-medium text-slate-900">
-                        {item.mahasiswa?.nama || '-'}
-                      </p>
-                      <span className="shrink-0 text-sm font-semibold text-brand-700">
+        <BarChart
+          className="dash-span-6"
+          title="Progres penilaian per lowongan"
+          summary="Calon yang sudah dinilai dibanding total calon yang layak pada tiap lowongan."
+          items={lowonganBars}
+          emptyText="Belum cukup lowongan dengan calon yang layak untuk menampilkan perbandingan."
+        />
+
+        <BlockCard
+          className="dash-span-6"
+          title="Penilaian terbaru"
+          summary="Nilai, rekomendasi, dan catatan tertulis yang sudah Anda simpan."
+        >
+          {penilaian.length ? (
+            <div className="dash-list dash-data-surface px-4">
+              {penilaian.map((item) => (
+                <Link
+                  key={item.id}
+                  to={`/dosen/pendaftaran/${item.pendaftaran_id}`}
+                  className="dash-row items-start"
+                >
+                  <span className="min-w-0">
+                    <span className="flex flex-wrap items-center gap-2">
+                      <span className="dash-row-title">{item.mahasiswa?.nama || '-'}</span>
+                      <span className="dash-title text-[var(--dash-accent)]">
                         {formatScore(item.rata_rata)}
                       </span>
-                    </div>
-                    <p className="mt-1 truncate text-xs text-slate-600">
-                      {item.lowongan?.judul || '-'}
-                    </p>
-                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                    </span>
+                    <span className="dash-row-meta">{item.lowongan?.judul || '-'}</span>
+                    <span className="dash-muted mt-1 line-clamp-2">
+                      {item.catatan ? `Catatan: ${item.catatan}` : 'Tidak ada catatan tertulis.'}
+                    </span>
+                    <span className="mt-2 flex flex-wrap items-center gap-2">
                       <RekomendasiBadge value={item.rekomendasi} />
-                      <span className="text-xs text-slate-500">
-                        {formatRelative(item.updated_at)}
-                      </span>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </section>
+                      <span className="dash-muted">{formatRelative(item.updated_at)}</span>
+                    </span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <EmptyLine>Belum ada penilaian yang disimpan.</EmptyLine>
+          )}
+        </BlockCard>
 
-          <section>
-            <h2 className="border-b border-slate-200 pb-3 text-base font-semibold text-slate-900">
-              Penugasan
-            </h2>
-            {penugasan.length === 0 ? (
-              <p className="border-b border-slate-200 py-5 text-sm text-slate-500">
-                Admin belum menugaskan Anda pada lowongan seleksi mana pun.
-              </p>
-            ) : (
-              <div className="divide-y divide-slate-200 border-b border-slate-200">
-                {penugasan.map((item) => (
-                  <Link
-                    key={item.id}
-                    to={`/dosen/lowongan/${item.id}`}
-                    className="flex min-h-11 flex-col gap-2 py-4 transition-colors hover:bg-slate-50"
-                  >
-                    <p className="flex items-center gap-2 text-sm font-medium text-slate-900">
-                      <GraduationCap className="h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
-                      {item.judul}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-500">
-                      {item.kode_lowongan} · {item.program_studi} · tutup{' '}
-                      {formatDate(item.periode_selesai, { short: true })}
-                    </p>
-                  </Link>
-                ))}
+        {jadwal ? (
+          <BlockCard
+            className="dash-span-4"
+            title="Jadwal terdekat"
+            summary="Tanggal yang paling dekat dari penugasan Anda."
+          >
+            <div className="dash-data-surface mt-4 flex items-start gap-3 p-4">
+              <CalendarClock
+                className="h-5 w-5 shrink-0 text-[var(--dash-accent)]"
+                aria-hidden="true"
+              />
+              <div className="min-w-0">
+                <p className="dash-title">{jadwal.judul || jadwal.tahap || 'Penilaian'}</p>
+                <p className="dash-text mt-1">
+                  {formatDate(jadwal.tanggal, { short: true })} · {deadlineLabel(jadwal.tanggal)}
+                </p>
               </div>
-            )}
-          </section>
-        </div>
+            </div>
+          </BlockCard>
+        ) : null}
       </div>
     </div>
   )
