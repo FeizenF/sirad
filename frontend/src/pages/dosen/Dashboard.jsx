@@ -84,9 +84,6 @@ export default function DosenDashboard() {
             <p className="dash-title">
               {rataRata == null ? 'Rata-rata belum tersedia' : `Rata-rata ${formatScore(rataRata)}`}
             </p>
-            <p className="dash-muted mt-1">
-              {belum > 0 ? `${formatNumber(belum)} calon masih menunggu.` : 'Semua calon sudah dinilai.'}
-            </p>
           </ProgressRing>
         ) : (
           <BlockCard
@@ -103,8 +100,8 @@ export default function DosenDashboard() {
           title="Antrean penilaian"
           summary={
             pendaftar.length
-              ? `Maksimal lima calon yang belum dinilai.`
-              : 'Semua calon sudah dinilai.'
+              ? 'Maksimal lima calon yang belum dinilai.'
+              : 'Tidak ada antrean yang perlu ditampilkan.'
           }
           action={<span className="dash-badge">{formatNumber(belum)} menunggu</span>}
         >

@@ -338,6 +338,76 @@ Verifikasi: **88/88 pemeriksaan hero lolos** pada lebar 375, 768, 1024, dan
 publik. Pemeriksaan mencakup overflow, font, komposisi, enam tahap, CTA,
 animasi, reduced motion, fokus keyboard, dan alur gulir. Build produksi lolos.
 
+### 6.5 Penanda Nav Publik
+
+Navbar publik memakai satu `activeKey`. Garis aksen tipis berada di satu elemen
+bersama dan bergeser 280 ms. Warna teks menu aktif tidak diubah. Route
+`/lowongan` memakai `aria-current="page"`, sedangkan bagian landing memakai
+`aria-current="location"`. Observasi landing memakai `IntersectionObserver`
+dengan `rootMargin: "-40% 0px -55% 0px"`. Klik menu mengunci `activeKey`
+langsung sampai gulir mencapai target atau batas 2400 ms. Logo dan `Beranda`
+menggulir ke atas tanpa hash. Drawer ponsel memakai garis kiri 4 px dan teks
+tebal. Reduced motion mematikan transisi dan langsung menggulir.
+
+Verifikasi: **47/47 pemeriksaan navbar lolos** pada 375 dan 1440 px. Cakupan:
+posisi garis, satu item aktif, atribut `aria-current`, gulir atas ke bawah,
+klik setiap menu, route `/lowongan`, halaman `/login` dan `/register` tanpa item
+aktif, drawer ponsel, reduced motion, dan tanpa error konsol.
+
+### 6.6 Redesign Dashboard Peran
+
+Tiga dashboard memakai tema terang sebagai bawaan, pilihan gelap di topbar,
+dan preferensi sistem pada kunjungan pertama. Pilihan disimpan di
+`localStorage` dengan kunci `sirad-theme`. Permukaan memakai `rgba` dan
+`backdrop-filter: blur(12px)` dengan batas 8 px di ponsel, fallback
+`@supports not`, dan fallback `prefers-reduced-transparency`. Latar memakai
+satu grid tipis. Kartu, sidebar, dan topbar memakai sudut 12 sampai 14 px tanpa
+glow. Tabel, daftar, dan penilaian memakai latar 0,96. Sidebar dikelompokkan,
+bisa ciut, dan tiap tautan tetap punya `title` serta `aria-label` saat ciut.
+Topbar satu baris memuat judul, pencarian menu, tombol tema, notifikasi, dan
+akun.
+
+Grafik dibuat dengan SVG dan CSS tanpa library baru: `AreaChart`,
+`DonutChart`, `BarChart`, dan `ProgressRing`. Token `--chart-1` sampai
+`--chart-4` dipakai bersama label dan legenda. Tiap grafik memiliki satu
+kalimat ringkasan, `role="img"`, `aria-label`, serta tabel tersembunyi.
+`AreaChart` dapat dioperasikan dengan Tab dan tombol panah. Animasi masuk
+berlangsung 700 ms sekali dan dimatikan oleh reduced motion.
+
+Susunan tiap peran maksimal lima blok pada grid 12 kolom desktop dan satu
+kolom ponsel. Admin: tren 28 hari dengan total di header, perlu tindakan,
+komposisi status, pelamar dibanding kuota, dan jadwal terdekat maksimal tiga.
+Mahasiswa: stepper enam tahap dan langkah berikutnya, jadwal bila ada tanggal,
+kelengkapan dokumen bila status verifikasi tersedia, lowongan maksimal tiga,
+dan pengumuman bila ada. Dosen: progres penilaian dan rata-rata nilai, antrean
+maksimal lima, progres per lowongan, penilaian terbaru dengan rekomendasi
+tertulis, serta jadwal bila ada tanggal masa depan.
+
+Data dihitung di klien tanpa endpoint baru:
+
+- Tren 28 hari berasal dari halaman `/admin/pendaftaran` dengan `per_page: 100`
+  dan dikelompokkan menurut `tanggal_daftar`. Grafik hanya tampil bila ada
+  minimal lima hari dengan pendaftaran.
+- Jadwal mahasiswa berasal dari `periode_selesai` lowongan publik. Jadwal dosen
+  berasal dari `periode_selesai` penugasan bila tanggalnya masih akan datang.
+- Bar kuota memakai `kuota` dan `jumlah_pendaftar`. Field `sisa_kuota` tidak
+  dipakai karena API menghitungnya dari pendaftar lulus, bukan pendaftar masuk.
+
+Data yang tidak tersedia di API disembunyikan: endpoint tren harian,
+`jadwal_terdekat` pada respons dashboard dosen dan mahasiswa, jumlah pendaftar
+pada lowongan publik, dan penyebut nilai global admin. Tidak ada data tiruan
+yang ditambahkan.
+
+Verifikasi produksi: **89/89 pemeriksaan dashboard lolos** pada 375, 768,
+1024, dan 1440 px untuk tiga peran dalam tema terang dan gelap. Cakupan:
+maksimal lima blok, tanpa overflow, satu kalimat ringkasan per grafik, label
+grafik minimal 12 px, teks isi minimal 14 px, tanpa en dash, em dash, atau
+`--`, kontras AA pada permukaan transparan, keyboard pada `AreaChart`, dan
+permukaan padat saat transparansi dikurangi. Audit tambahan **48/48 kontras
+AA lolos**, **85/85 pemeriksaan shell tema lolos**, dan uji polling dengan
+jam tiris memastikan toast perubahan dan indikator `Diperbarui ... lalu`
+muncul. `npm run build` lolos dengan peringatan ukuran chunk yang sudah ada.
+
 ## 7. Catatan dan Batasan
 
 - Pengujian memakai server pengembangan Flask dan Vite, bukan konfigurasi
