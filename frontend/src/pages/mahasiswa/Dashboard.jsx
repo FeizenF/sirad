@@ -3,8 +3,8 @@ import {
   ArrowRight,
   Bell,
   Briefcase,
+  CalendarClock,
   CalendarDays,
-  Check,
   FileText,
   Megaphone,
   UserRound,
@@ -19,6 +19,7 @@ import { StatusBadge } from '../../components/ui/Badge'
 import EmptyState from '../../components/ui/EmptyState'
 import ErrorState from '../../components/ui/ErrorState'
 import { PageLoader } from '../../components/ui/Loading'
+import Stepper from '../../components/ui/Stepper'
 import { formatDate, formatNumber, formatRelative } from '../../utils/format'
 
 const SELEKSI_STATUS = ['lolos_administrasi', 'dalam_proses_seleksi']
@@ -43,55 +44,24 @@ function ApplicationTimeline({ item }) {
   const verified = Boolean(item.verified_at)
   const inSelection = SELEKSI_STATUS.includes(item.status)
   const published = HASIL_STATUS.includes(item.status)
-  const steps = [
-    {
-      label: 'Pendaftaran dikirim',
-      detail: formatDate(item.tanggal_daftar, { short: true }),
-      done: true,
-    },
-    {
-      label: 'Berkas diverifikasi',
-      detail: verified ? formatDate(item.verified_at, { short: true }) : 'Menunggu verifikasi admin',
-      done: verified,
-    },
-    {
-      label: 'Seleksi dan penilaian',
-      detail: inSelection || published ? 'Administrasi lolos, seleksi berjalan' : 'Belum dimulai',
-      done: inSelection || published,
-    },
-    {
-      label: 'Pengumuman hasil',
-      detail: published ? 'Hasil telah dipublikasikan' : 'Belum dipublikasikan',
-      done: published,
-    },
-  ]
+  const current = published ? 5 : inSelection ? 4 : verified ? 2 : 1
+  const detail = published
+    ? 'Hasil telah dipublikasikan.'
+    : inSelection
+      ? 'Seleksi berjalan. Menunggu penilaian dosen dan pengumuman.'
+      : verified
+        ? 'Berkas lolos verifikasi. Menunggu tahap seleksi berikutnya.'
+        : 'Pendaftaran dikirim. Menunggu verifikasi admin.'
 
   return (
-    <ol className="mt-5 border-t border-slate-200 pt-4">
-      {steps.map((step, index) => (
-        <li key={step.label} className="relative flex gap-4 pb-5 last:pb-0">
-          {index < steps.length - 1 && (
-            <span className="absolute left-[9px] top-5 h-[calc(100%-1.25rem)] w-px bg-slate-200" aria-hidden="true" />
-          )}
-          <span
-            className={`relative z-10 mt-0.5 flex h-[19px] w-[19px] shrink-0 items-center justify-center rounded-full border ${
-              step.done
-                ? 'border-brand-600 bg-brand-600 text-white'
-                : 'border-slate-300 bg-white text-slate-400'
-            }`}
-            aria-hidden="true"
-          >
-            {step.done ? <Check className="h-3 w-3" /> : <span className="h-1.5 w-1.5 rounded-full bg-slate-300" />}
-          </span>
-          <div className="min-w-0">
-            <p className={`text-sm font-medium ${step.done ? 'text-slate-900' : 'text-slate-500'}`}>
-              {step.label}
-            </p>
-            <p className="mt-0.5 text-xs text-slate-500">{step.detail}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
+    <div className="mt-5 border-t border-slate-200 pt-4">
+      <Stepper current={current} />
+      <p className="mt-4 border-l-2 border-brand-500 pl-3 text-sm text-slate-600">{detail}</p>
+      <p className="mt-2 font-mono text-2xs uppercase tracking-wide text-slate-500">
+        Dikirim {formatDate(item.tanggal_daftar, { short: true })}
+        {verified && ` · Diverifikasi ${formatDate(item.verified_at, { short: true })}`}
+      </p>
+    </div>
   )
 }
 
@@ -113,6 +83,7 @@ export default function MahasiswaDashboard() {
   const pendaftaran = data?.pendaftaran_terbaru || []
   const pengumuman = data?.pengumuman_terbaru || []
   const lowongan = lowonganData?.items || []
+  const jadwal = data?.jadwal_terdekat || null
   const latest = pendaftaran[0]
 
   return (
@@ -229,6 +200,20 @@ export default function MahasiswaDashboard() {
           </p>
         </section>
       </div>
+
+      <section className="mt-8 border-y border-slate-200 py-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="eyebrow">Jadwal seleksi terdekat</p>
+            <p className="mt-1 text-sm text-slate-600">
+              {jadwal
+                ? `${jadwal.tahap || 'Seleksi'} · ${formatDate(jadwal.tanggal, { short: true })}`
+                : 'Belum ada jadwal yang diumumkan untuk lamaran Anda.'}
+            </p>
+          </div>
+          <CalendarClock className="h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+        </div>
+      </section>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <section>

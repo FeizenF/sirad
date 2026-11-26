@@ -335,6 +335,13 @@
   }
 }
 
+@layer utilities {
+  a.min-h-8,
+  button.min-h-8 {
+    min-height: var(--touch-min);
+  }
+}
+
 @media print {
   .no-print {
     display: none !important;

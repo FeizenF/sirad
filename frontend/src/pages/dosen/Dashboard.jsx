@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
+  CalendarClock,
   ClipboardCheck,
   FileSearch,
   GraduationCap,
@@ -64,6 +65,20 @@ export default function DosenDashboard() {
           <p className="metric-value">{formatNumber(ringkasan.belum_dinilai)}</p>
         </div>
       </div>
+
+      <section className="mt-8 border-y border-slate-200 py-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="eyebrow">Jadwal seleksi terdekat</p>
+            <p className="mt-1 text-sm text-slate-600">
+              {data?.jadwal_terdekat
+                ? `${data.jadwal_terdekat.tahap || 'Penilaian'} · ${formatDate(data.jadwal_terdekat.tanggal, { short: true })}`
+                : 'Belum ada jadwal penilaian yang diumumkan.'}
+            </p>
+          </div>
+          <CalendarClock className="h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+        </div>
+      </section>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <section>

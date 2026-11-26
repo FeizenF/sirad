@@ -124,7 +124,7 @@ export default function AdminDashboard() {
       <section className="mt-8">
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 pb-3">
           <div>
-            <p className="eyebrow">Recruitment pipeline</p>
+            <p className="eyebrow">Alur rekrutmen</p>
             <h2 className="mt-1 text-base font-semibold text-slate-900">Posisi pendaftar dalam alur</h2>
           </div>
           <span className="text-xs text-slate-500">
@@ -148,7 +148,7 @@ export default function AdminDashboard() {
           <section>
             <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 pb-3">
               <div>
-                <p className="eyebrow">Pending verification</p>
+                <p className="eyebrow">Verifikasi berkas</p>
                 <h2 className="mt-1 text-base font-semibold text-slate-900">Antrean pemeriksaan berkas</h2>
               </div>
               <Link
@@ -209,7 +209,29 @@ export default function AdminDashboard() {
                 Belum ada pendaftaran masuk.
               </p>
             ) : (
-              <TableWrapper>
+              <>
+              <div className="mobile-card-list">
+                {recent.map((item) => (
+                  <Link
+                    key={item.id}
+                    to={`/admin/pendaftaran/${item.id}`}
+                    className="mobile-card-list-item"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="font-medium text-slate-900">{item.mahasiswa?.nama || '-'}</p>
+                        <p className="text-xs text-slate-500">{item.mahasiswa?.nim || '-'}</p>
+                      </div>
+                      <StatusBadge status={item.status} />
+                    </div>
+                    <p className="truncate text-xs text-slate-600">{item.lowongan?.judul || '-'}</p>
+                    <p className="font-mono text-2xs text-slate-500">
+                      {formatDate(item.tanggal_daftar, { short: true })}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+              <TableWrapper className="hidden sm:block">
                 <Table minWidth="42rem">
                   <THead>
                     <TR>
@@ -241,6 +263,7 @@ export default function AdminDashboard() {
                   </TBody>
                 </Table>
               </TableWrapper>
+              </>
             )}
           </section>
         </div>
@@ -311,19 +334,19 @@ export default function AdminDashboard() {
           <section className="border border-slate-200 bg-slate-50 p-4">
             <p className="eyebrow">Aksi cepat</p>
             <div className="mt-3 grid gap-1 text-sm">
-              <Link to="/admin/seleksi" className="flex items-center gap-2 py-1.5 hover:text-brand-700">
+              <Link to="/admin/seleksi" className="flex min-h-11 items-center gap-2 py-1.5 hover:text-brand-700">
                 <CalendarClock className="h-4 w-4 text-brand-600" aria-hidden="true" />
                 Atur jadwal dan penugasan dosen
               </Link>
-              <Link to="/admin/pengumuman" className="flex items-center gap-2 py-1.5 hover:text-brand-700">
+              <Link to="/admin/pengumuman" className="flex min-h-11 items-center gap-2 py-1.5 hover:text-brand-700">
                 <Award className="h-4 w-4 text-brand-600" aria-hidden="true" />
                 Publikasikan hasil seleksi
               </Link>
-              <Link to="/admin/laporan" className="flex items-center gap-2 py-1.5 hover:text-brand-700">
+              <Link to="/admin/laporan" className="flex min-h-11 items-center gap-2 py-1.5 hover:text-brand-700">
                 <FileText className="h-4 w-4 text-brand-600" aria-hidden="true" />
                 Tinjau laporan rekrutmen
               </Link>
-              <Link to="/admin/users" className="flex items-center gap-2 py-1.5 hover:text-brand-700">
+              <Link to="/admin/users" className="flex min-h-11 items-center gap-2 py-1.5 hover:text-brand-700">
                 <Users className="h-4 w-4 text-brand-600" aria-hidden="true" />
                 Kelola akun pengguna
               </Link>
