@@ -155,7 +155,6 @@ function SectionIntro({ eyebrow, title, text, id }) {
     <div data-reveal>
       {id && <span id={id} className="block scroll-mt-24" aria-hidden="true" />}
       <div className="flex items-center gap-3">
-        <span className="rule-accent" aria-hidden="true" />
         <span className="eyebrow-mono text-brand-600">{eyebrow}</span>
       </div>
       <h2 className="section-title mt-4">{title}</h2>
@@ -277,7 +276,6 @@ export default function LandingPage() {
         <div className="relative mx-auto grid max-w-content grid-cols-1 gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14 lg:px-8 lg:py-20">
           <div>
             <div className="flex items-center gap-3">
-              <span className="rule-accent" aria-hidden="true" />
               <span className="eyebrow-mono text-brand-600">Sistem rekrutmen asisten dosen</span>
             </div>
             <h1 className="mt-6 max-w-2xl text-[2rem] font-semibold leading-[1.1] tracking-[-0.04em] text-slate-900 sm:text-[2.75rem] lg:text-[3.25rem]">
@@ -542,7 +540,6 @@ export default function LandingPage() {
         <div className="mx-auto grid max-w-content gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end lg:px-8">
           <div data-reveal>
             <div className="flex items-center gap-3">
-              <span className="rule-accent bg-brand-400" aria-hidden="true" />
               <span className="eyebrow-mono text-brand-300">Mulai dari sini</span>
             </div>
             <h2 className="mt-4 max-w-2xl text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
