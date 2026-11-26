@@ -400,7 +400,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="page-section bg-white">
+      <section id="lowongan" className="page-section scroll-mt-16 bg-white">
         <div data-reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <SectionIntro
             eyebrow="Lowongan terbaru"

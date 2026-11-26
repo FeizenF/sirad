@@ -1,11 +1,34 @@
 import { useEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
 
 gsap.registerPlugin(ScrollTrigger)
 
+let activeLenis = null
+const NAV_OFFSET = 64
+
 function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+export function scrollToLandingTarget(target, { offset = NAV_OFFSET } = {}) {
+  const immediate = prefersReducedMotion()
+  if (target === 'top' || target === 0) {
+    if (activeLenis) activeLenis.scrollTo(0, { immediate })
+    else window.scrollTo({ top: 0, behavior: immediate ? 'auto' : 'smooth' })
+    return
+  }
+
+  const element =
+    typeof target === 'string'
+      ? document.getElementById(target.replace(/^#/, ''))
+      : target
+  if (!element) return
+
+  const top = element.getBoundingClientRect().top + window.scrollY - offset
+  if (activeLenis) activeLenis.scrollTo(top, { immediate })
+  else window.scrollTo({ top, behavior: immediate ? 'auto' : 'smooth' })
 }
 
 export default function useLandingMotion() {
@@ -77,15 +100,15 @@ export default function useLandingMotion() {
       return () => trigger.kill()
     })
 
-    import('lenis').then(({ default: Lenis }) => {
-      if (cancelled) return
+    if (!cancelled) {
       lenis = new Lenis({ duration: 1.05, smoothWheel: true, touchMultiplier: 1.1 })
+      activeLenis = lenis
       lenis.on('scroll', ScrollTrigger.update)
       ticker = (time) => lenis.raf(time * 1000)
       gsap.ticker.add(ticker)
       gsap.ticker.lagSmoothing(0)
       ScrollTrigger.refresh()
-    })
+    }
 
     const magnets = gsap.utils.toArray('[data-magnetic]')
     const magneticHandlers = magnets.map((element) => {
@@ -116,6 +139,7 @@ export default function useLandingMotion() {
       if (lenis) {
         lenis.off('scroll', ScrollTrigger.update)
         lenis.destroy()
+        if (activeLenis === lenis) activeLenis = null
       }
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill())
     }

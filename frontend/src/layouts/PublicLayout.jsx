@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   ArrowRight,
   GraduationCap,
@@ -10,75 +10,38 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { buttonClasses } from '../components/ui/Button'
+import { scrollToLandingTarget } from '../hooks/useLandingMotion'
 import { cn } from '../utils/format'
 
 const NAV_LINKS = [
-  { label: 'Beranda', to: '/' },
-  { label: 'Lowongan', to: '/lowongan' },
-  { label: 'Alur Seleksi', to: '/#alur' },
-  { label: 'Peran', to: '/#peran' },
-  { label: 'Keunggulan', to: '/#keunggulan' },
+  { label: 'Beranda', target: 'top' },
+  { label: 'Lowongan', target: 'lowongan' },
+  { label: 'Alur Seleksi', target: 'alur' },
+  { label: 'Peran', target: 'peran' },
 ]
 
-const SECTION_IDS = ['alur', 'peran', 'keunggulan']
-
-function NavbarLink({ item, onClick, mobile = false, activeHash }) {
+function NavbarLink({ item, onClick, mobile = false }) {
   const location = useLocation()
-  if (item.to.startsWith('/#')) {
-    const hash = item.to.slice(1)
-    const active = location.pathname === '/' && activeHash === hash
-    const handleClick = (event) => {
-      if (location.pathname === '/') {
-        event.preventDefault()
-        document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' })
-        window.history.replaceState(null, '', hash)
-      }
-      onClick?.()
-    }
-    return (
-      <a
-        href={item.to}
-        onClick={handleClick}
-        aria-current={active ? 'location' : undefined}
-        className={cn(
-          mobile
-            ? 'flex min-h-11 items-center border-b border-slate-200 text-sm font-medium'
-            : 'flex min-h-11 items-center border-b-2 px-1 text-sm font-medium transition-colors',
-          active
-            ? mobile
-              ? 'text-brand-700'
-              : 'border-brand-600 text-brand-700'
-            : mobile
-              ? 'text-slate-700'
-              : 'border-transparent text-slate-600 hover:text-slate-900',
-        )}
-      >
-        {item.label}
-      </a>
-    )
+  const navigate = useNavigate()
+
+  const handleClick = (event) => {
+    event.preventDefault()
+    if (location.pathname === '/') scrollToLandingTarget(item.target)
+    else navigate('/', { state: { scrollTo: item.target } })
+    onClick?.()
   }
+
   return (
-    <NavLink
-      to={item.to}
-      end={item.to === '/'}
-      onClick={onClick}
-      className={({ isActive }) =>
-        cn(
-          mobile
-            ? 'flex min-h-11 items-center border-b border-slate-200 text-sm font-medium transition'
-            : 'flex min-h-11 items-center border-b-2 px-1 text-sm font-medium transition',
-          isActive
-            ? mobile
-              ? 'text-brand-700'
-              : 'border-brand-600 text-brand-700'
-            : mobile
-              ? 'text-slate-700'
-              : 'border-transparent text-slate-600 hover:text-slate-900',
-        )
-      }
+    <Link
+      to="/"
+      onClick={handleClick}
+      className={cn(
+        'flex min-h-11 items-center text-sm font-medium text-slate-600 transition-colors hover:text-slate-900',
+        mobile ? 'border-b border-slate-200' : 'rounded-sm px-1',
+      )}
     >
       {item.label}
-    </NavLink>
+    </Link>
   )
 }
 
@@ -114,10 +77,10 @@ export default function PublicLayout() {
   const { user } = useAuth()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [activeHash, setActiveHash] = useState('')
   const drawerRef = useRef(null)
   const menuButtonRef = useRef(null)
   const location = useLocation()
+  const navigate = useNavigate()
 
   useEffect(() => {
     setMobileOpen(false)
@@ -131,22 +94,11 @@ export default function PublicLayout() {
   }, [])
 
   useEffect(() => {
-    if (location.pathname !== '/') return undefined
-    if (location.hash) setActiveHash(location.hash)
-    const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean)
-    if (!sections.length) return undefined
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-        if (visible[0]) setActiveHash(`#${visible[0].target.id}`)
-      },
-      { rootMargin: '-25% 0px -65% 0px', threshold: 0 }
-    )
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
-  }, [location.pathname, location.hash])
+    const requested = location.state?.scrollTo
+    if (!requested || location.pathname !== '/') return undefined
+    const timer = setTimeout(() => scrollToLandingTarget(requested), 80)
+    return () => clearTimeout(timer)
+  }, [location.pathname, location.state])
 
   useEffect(() => {
     if (!mobileOpen) return undefined
@@ -184,15 +136,11 @@ export default function PublicLayout() {
     }
   }, [mobileOpen])
 
-  useEffect(() => {
-    if (location.hash) {
-      const timer = setTimeout(() => {
-        document.querySelector(location.hash)?.scrollIntoView({ behavior: 'smooth' })
-      }, 120)
-      return () => clearTimeout(timer)
-    }
-    return undefined
-  }, [location.hash])
+  const handleHomeClick = (event) => {
+    event.preventDefault()
+    if (location.pathname === '/') scrollToLandingTarget('top')
+    else navigate('/', { state: { scrollTo: 'top' } })
+  }
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -203,13 +151,18 @@ export default function PublicLayout() {
         )}
       >
         <div className="mx-auto flex h-16 max-w-content items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="inline-flex min-h-11 items-center rounded-sm" aria-label="SIRAD, ke beranda">
+          <Link
+            to="/"
+            onClick={handleHomeClick}
+            className="inline-flex min-h-11 items-center rounded-sm"
+            aria-label="SIRAD, ke beranda"
+          >
             <Wordmark />
           </Link>
 
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Navigasi utama">
             {NAV_LINKS.map((item) => (
-              <NavbarLink key={item.label} item={item} activeHash={activeHash} />
+              <NavbarLink key={item.label} item={item} />
             ))}
           </nav>
 
@@ -258,7 +211,6 @@ export default function PublicLayout() {
                   key={item.label}
                   item={item}
                   mobile
-                  activeHash={activeHash}
                   onClick={() => setMobileOpen(false)}
                 />
               ))}
@@ -314,7 +266,7 @@ export default function PublicLayout() {
             <div>
               <p className="eyebrow-mono text-white">Navigasi</p>
               <ul className="mt-3 text-sm">
-                <li><Link to="/" className="inline-flex min-h-11 min-w-12 items-center transition hover:text-white">Beranda</Link></li>
+                <li><Link to="/" onClick={handleHomeClick} className="inline-flex min-h-11 min-w-12 items-center transition hover:text-white">Beranda</Link></li>
                 <li><Link to="/lowongan" className="inline-flex min-h-11 min-w-12 items-center transition hover:text-white">Lowongan</Link></li>
                 <li><Link to="/login" className="inline-flex min-h-11 min-w-12 items-center transition hover:text-white">Masuk</Link></li>
                 <li><Link to="/register" className="inline-flex min-h-11 min-w-12 items-center transition hover:text-white">Registrasi</Link></li>
