@@ -77,7 +77,7 @@ export default function NotificationBell() {
       <button
         type="button"
         onClick={handleOpen}
-        className="relative inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700"
+        className="relative inline-flex h-11 w-11 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700"
         aria-label="Notifikasi"
         aria-expanded={open}
       >
@@ -100,7 +100,7 @@ export default function NotificationBell() {
               <button
                 type="button"
                 onClick={markAll}
-                className="inline-flex min-h-8 items-center gap-1 rounded-md px-2 text-xs font-semibold text-brand-600 transition hover:bg-brand-50"
+                className="inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-xs font-semibold text-brand-600 transition hover:bg-brand-50"
               >
                 <CheckCheck className="h-3.5 w-3.5" />
                 Tandai semua

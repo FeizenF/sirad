@@ -7,6 +7,8 @@ import {
   Building2,
   CalendarClock,
   ChevronDown,
+  ChevronsLeft,
+  ChevronsRight,
   ClipboardCheck,
   FileSearch,
   FileText,
@@ -103,16 +105,19 @@ function currentTitle(pathname, menu) {
   return sorted.find((item) => pathname.startsWith(`${item.to}/`))?.label || 'Dashboard'
 }
 
-function SidebarLink({ item, onNavigate }) {
+function SidebarLink({ item, onNavigate, collapsed }) {
   const Icon = ICONS[item.icon] || LayoutDashboard
   return (
     <NavLink
       to={item.to}
       end={item.end}
       onClick={onNavigate}
+      title={collapsed ? item.label : undefined}
+      aria-label={collapsed ? item.label : undefined}
       className={({ isActive }) =>
         cn(
-          'group flex items-center gap-3 border-l-2 px-3 py-2.5 text-sm font-medium transition',
+          'group flex min-h-11 items-center gap-3 border-l-2 px-3 py-2 text-sm font-medium transition',
+          collapsed && 'lg:justify-center lg:px-2',
           isActive
             ? 'border-brand-400 bg-white/10 text-white'
             : 'border-transparent text-slate-300 hover:bg-white/5 hover:text-white',
@@ -127,27 +132,29 @@ function SidebarLink({ item, onNavigate }) {
               isActive ? 'text-white' : 'text-slate-400 group-hover:text-white',
             )}
           />
-          <span className="truncate">{item.label}</span>
+          <span className={cn('truncate', collapsed && 'lg:hidden')}>{item.label}</span>
         </>
       )}
     </NavLink>
   )
 }
 
-function Sidebar({ menu, open, onClose, user }) {
+function Sidebar({ menu, open, onClose, user, collapsed, onToggleCollapse, drawerRef }) {
   return (
     <>
       {open && (
         <button
           type="button"
-          className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-slate-900/50 lg:hidden"
           onClick={onClose}
           aria-label="Tutup sidebar"
         />
       )}
       <aside
+        ref={drawerRef}
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex w-[min(18rem,85vw)] flex-col bg-navy-800 transition-transform duration-200 lg:w-72 lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-50 flex w-[min(18rem,85vw)] flex-col bg-navy-800 transition-[transform,width] duration-200 lg:translate-x-0',
+          collapsed ? 'lg:w-20' : 'lg:w-72',
           open ? 'translate-x-0' : '-translate-x-full',
         )}
       >
@@ -156,7 +163,7 @@ function Sidebar({ menu, open, onClose, user }) {
             <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/25 text-white">
               <GraduationCap className="h-4.5 w-4.5" />
             </span>
-            <span className="min-w-0 leading-tight">
+            <span className={cn('min-w-0 leading-tight', collapsed && 'lg:hidden')}>
               <span className="block text-sm font-semibold tracking-wide text-white">
                 SIRAD
               </span>
@@ -167,23 +174,42 @@ function Sidebar({ menu, open, onClose, user }) {
           </Link>
           <button
             type="button"
-            className="rounded-md p-1.5 text-slate-400 hover:bg-white/10 hover:text-white lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center text-slate-400 hover:bg-white/10 hover:text-white lg:hidden"
             onClick={onClose}
             aria-label="Tutup sidebar"
           >
             <X className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            className="hidden h-11 w-11 items-center justify-center text-slate-400 hover:bg-white/10 hover:text-white lg:inline-flex"
+            onClick={onToggleCollapse}
+            aria-label={collapsed ? 'Perluas sidebar' : 'Perkecil sidebar'}
+            aria-expanded={!collapsed}
+          >
+            {collapsed ? <ChevronsRight className="h-5 w-5" /> : <ChevronsLeft className="h-5 w-5" />}
           </button>
         </div>
 
         <nav className="scrollbar-thin flex-1 overflow-y-auto px-3 py-5">
           {menu.map((group) => (
             <div key={group.section} className="mb-6 last:mb-0">
-              <p className="mb-2 px-3 text-2xs font-semibold uppercase tracking-widest text-slate-400">
+              <p
+                className={cn(
+                  'eyebrow-mono mb-2 px-3 text-slate-400',
+                  collapsed && 'lg:hidden',
+                )}
+              >
                 {group.section}
               </p>
               <div className="space-y-1">
                 {group.items.map((item) => (
-                  <SidebarLink key={item.to} item={item} onNavigate={onClose} />
+                  <SidebarLink
+                    key={item.to}
+                    item={item}
+                    onNavigate={onClose}
+                    collapsed={collapsed}
+                  />
                 ))}
               </div>
             </div>
@@ -193,11 +219,9 @@ function Sidebar({ menu, open, onClose, user }) {
         <div className="border-t border-white/10 p-4">
           <div className="flex items-center gap-3 border-t border-white/10 pt-3">
             <Avatar name={user?.nama} size="sm" tone="navy" />
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-white">
-                {user?.nama}
-              </p>
-              <p className="truncate text-xs text-slate-500">
+            <div className={cn('min-w-0', collapsed && 'lg:hidden')}>
+              <p className="truncate text-sm font-semibold text-white">{user?.nama}</p>
+              <p className="truncate text-xs text-slate-400">
                 {ROLE_LABELS[user?.role] || 'Pengguna'}
               </p>
             </div>
@@ -234,7 +258,7 @@ function ProfileMenu() {
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="flex items-center gap-2 rounded-md border border-slate-200 bg-white py-1.5 pl-1.5 pr-2.5 transition hover:bg-slate-50"
+        className="flex min-h-11 items-center gap-2 rounded-md border border-slate-200 bg-white py-1.5 pl-1.5 pr-2.5 transition hover:bg-slate-50"
         aria-expanded={open}
       >
         <Avatar name={user?.nama} size="sm" />
@@ -264,7 +288,7 @@ function ProfileMenu() {
             <Link
               to={`/${user?.role}/profil`}
               onClick={() => setOpen(false)}
-              className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-slate-900"
+              className="flex min-h-11 items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-slate-900"
             >
               <UserRound className="h-4 w-4 text-slate-400" />
               Profil Saya
@@ -272,7 +296,7 @@ function ProfileMenu() {
             <button
               type="button"
               onClick={handleLogout}
-              className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-red-600 transition hover:bg-red-50"
+              className="flex min-h-11 w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-red-600 transition hover:bg-red-50"
             >
               <LogOut className="h-4 w-4" />
               Keluar
@@ -288,6 +312,14 @@ export default function DashboardLayout() {
   const { user } = useAuth()
   const location = useLocation()
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return window.localStorage.getItem('sirad-sidebar-collapsed') === 'true'
+    } catch {
+      return false
+    }
+  })
+  const sidebarRef = useRef(null)
   const menu = MENUS[user?.role] || MENUS.mahasiswa
   const title = currentTitle(location.pathname, menu)
   const searchPath =
@@ -297,6 +329,47 @@ export default function DashboardLayout() {
     setSidebarOpen(false)
   }, [location.pathname])
 
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('sirad-sidebar-collapsed', String(collapsed))
+    } catch {
+      // Storage may be unavailable in private browsing.
+    }
+  }, [collapsed])
+
+  useEffect(() => {
+    if (!sidebarOpen) return undefined
+    const previousFocus = document.activeElement
+    const drawer = sidebarRef.current
+    const focusable = () =>
+      drawer
+        ? Array.from(
+            drawer.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+          )
+        : []
+    focusable()[0]?.focus()
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setSidebarOpen(false)
+      }
+      if (event.key !== 'Tab') return
+      const items = focusable()
+      if (!items.length) return
+      if (event.shiftKey && document.activeElement === items[0]) {
+        event.preventDefault()
+        items[items.length - 1].focus()
+      } else if (!event.shiftKey && document.activeElement === items[items.length - 1]) {
+        event.preventDefault()
+        items[0].focus()
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      if (previousFocus instanceof HTMLElement) previousFocus.focus()
+    }
+  }, [sidebarOpen])
+
   return (
     <div className="min-h-screen bg-slate-50">
       <Sidebar
@@ -304,15 +377,18 @@ export default function DashboardLayout() {
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
         user={user}
+        collapsed={collapsed}
+        onToggleCollapse={() => setCollapsed((value) => !value)}
+        drawerRef={sidebarRef}
       />
 
-      <div className="lg:pl-72">
-        <header className="topbar sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur no-print">
+      <div className={collapsed ? 'lg:pl-20' : 'lg:pl-72'}>
+        <header className="topbar sticky top-0 z-30 border-b border-slate-200 bg-white no-print">
           <div className="flex h-16 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-3">
               <button
                 type="button"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 lg:hidden"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 lg:hidden"
                 onClick={() => setSidebarOpen(true)}
                 aria-label="Buka sidebar"
               >
@@ -323,12 +399,15 @@ export default function DashboardLayout() {
                 <p className="hidden text-xs text-slate-500 sm:block">
                   {ROLE_LABELS[user?.role]} • Sistem Rekrutmen Asisten Dosen
                 </p>
+                <span className="mt-1 hidden w-fit border border-brand-200 bg-brand-50 px-2 py-0.5 text-2xs font-medium text-brand-700 md:inline-block">
+                  Peran: {ROLE_LABELS[user?.role]}
+                </span>
               </div>
             </div>
             <div className="relative flex items-center gap-2">
               <Link
                 to={searchPath}
-                className="hidden h-10 w-10 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700 sm:inline-flex"
+                className="hidden h-11 w-11 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700 sm:inline-flex"
                 aria-label={user?.role === 'dosen' ? 'Buka tugas seleksi' : 'Cari lowongan'}
               >
                 <Search className="h-5 w-5" />
@@ -339,11 +418,11 @@ export default function DashboardLayout() {
           </div>
         </header>
 
-        <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <main className="mx-auto max-w-content px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           <Outlet />
         </main>
 
-        <footer className="mx-auto max-w-7xl px-4 pb-8 text-xs text-slate-500 sm:px-6 lg:px-8 no-print">
+        <footer className="mx-auto max-w-content px-4 pb-8 text-xs text-slate-500 sm:px-6 lg:px-8 no-print">
           © {new Date().getFullYear()} SIRAD — Sistem Informasi Rekrutmen Asisten Dosen
         </footer>
       </div>
