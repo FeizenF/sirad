@@ -77,30 +77,30 @@ export default function NotificationBell() {
       <button
         type="button"
         onClick={handleOpen}
-        className="relative inline-flex h-11 w-11 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700"
+        className="dash-theme-button relative"
         aria-label="Notifikasi"
         aria-expanded={open}
       >
         <Bell className="h-5 w-5" />
         {unread > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-2xs font-semibold text-white ring-2 ring-white">
+          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-2xs font-semibold text-white ring-2 ring-[var(--dash-solid)]">
             {unread > 9 ? '9+' : unread}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-lg border border-slate-200 bg-white  animate-scale-in">
-          <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
+        <div className="dash-topbar absolute right-0 z-50 mt-2 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-[12px] animate-scale-in">
+          <div className="dash-divider flex items-center justify-between border-b px-4 py-3">
             <div>
-              <p className="text-sm font-semibold text-slate-900">Notifikasi</p>
-              <p className="text-xs text-slate-500">{unread} belum dibaca</p>
+              <p className="dash-title">Notifikasi</p>
+              <p className="dash-muted">{unread} belum dibaca</p>
             </div>
             {unread > 0 && (
               <button
                 type="button"
                 onClick={markAll}
-                className="inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-xs font-semibold text-brand-600 transition hover:bg-brand-50"
+                className="inline-flex min-h-11 items-center gap-1 rounded-[8px] px-2 text-xs font-semibold text-[var(--dash-accent)] transition hover:bg-[var(--dash-accent-soft)]"
               >
                 <CheckCheck className="h-3.5 w-3.5" />
                 Tandai semua
@@ -111,19 +111,15 @@ export default function NotificationBell() {
           <div className="max-h-80 overflow-y-auto">
             {loading ? (
               <div className="flex items-center justify-center py-8">
-                <Loader2 className="h-5 w-5 animate-spin text-brand-600" />
+                <Loader2 className="h-5 w-5 animate-spin text-[var(--dash-accent)]" />
               </div>
             ) : items.length === 0 ? (
               <div className="flex flex-col items-center px-6 py-10 text-center">
-                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-slate-100 text-slate-400">
+                <span className="flex h-11 w-11 items-center justify-center rounded-[10px] bg-[var(--dash-accent-soft)] text-[var(--dash-ink-muted)]">
                   <Bell className="h-5 w-5" />
                 </span>
-                <p className="mt-3 text-sm font-medium text-slate-700">
-                  Belum ada notifikasi
-                </p>
-                <p className="mt-1 text-xs text-slate-500">
-                  Informasi terbaru akan muncul di sini.
-                </p>
+                <p className="dash-title mt-3">Belum ada notifikasi</p>
+                <p className="dash-muted mt-1">Informasi terbaru akan muncul di sini.</p>
               </div>
             ) : (
               items.map((item) => (
@@ -131,36 +127,22 @@ export default function NotificationBell() {
                   key={item.id}
                   type="button"
                   onClick={() => handleItem(item)}
-                  className="flex w-full items-start gap-3 border-b border-slate-50 px-4 py-3 text-left transition hover:bg-slate-50"
+                  className="dash-divider flex w-full items-start gap-3 border-b px-4 py-3 text-left transition hover:bg-[var(--dash-accent-soft)]"
                 >
-                  <span
-                    className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
-                      item.tipe === 'success'
-                        ? 'bg-emerald-50 text-emerald-600'
-                        : item.tipe === 'warning'
-                          ? 'bg-amber-50 text-amber-600'
-                          : item.tipe === 'danger'
-                            ? 'bg-red-50 text-red-600'
-                            : 'bg-brand-50 text-brand-600'
-                    }`}
-                  >
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[var(--dash-accent-soft)] text-[var(--dash-accent)]">
                     <Megaphone className="h-4 w-4" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-start justify-between gap-2">
-                      <span className="text-sm font-semibold text-slate-800">
-                        {item.judul}
-                      </span>
+                      <span className="dash-title">{item.judul}</span>
                       {!item.is_read && (
-                        <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-500" />
+                        <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[var(--dash-accent)]" />
                       )}
                     </span>
-                    <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-slate-500">
+                    <span className="dash-muted mt-0.5 line-clamp-2 block leading-relaxed">
                       {item.pesan}
                     </span>
-                    <span className="mt-1 block text-xs text-slate-500">
-                      {formatRelative(item.created_at)}
-                    </span>
+                    <span className="dash-muted mt-1 block">{formatRelative(item.created_at)}</span>
                   </span>
                 </button>
               ))
@@ -170,7 +152,7 @@ export default function NotificationBell() {
           <Link
             to={`/${role}/notifikasi`}
             onClick={() => setOpen(false)}
-            className="block border-t border-slate-200 px-4 py-3 text-center text-xs font-semibold text-brand-600 transition hover:bg-brand-50"
+            className="dash-divider block border-t px-4 py-3 text-center text-xs font-semibold text-[var(--dash-accent)] transition hover:bg-[var(--dash-accent-soft)]"
           >
             Lihat semua notifikasi
           </Link>
