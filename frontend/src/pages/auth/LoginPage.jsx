@@ -1,21 +1,11 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import {
-  ArrowRight,
-  CheckCircle2,
-  Eye,
-  EyeOff,
-  Lock,
-  Mail,
-  ShieldCheck,
-  Sparkles,
-  Users,
-} from 'lucide-react'
+import { ArrowRight, Lock, Mail, ShieldCheck } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import AuthLayout from '../../layouts/AuthLayout'
 import Button from '../../components/ui/Button'
-import { Input } from '../../components/ui/Input'
+import { Input, PasswordInput } from '../../components/ui/Input'
 
 const DEMO_ACCOUNTS = import.meta.env.DEV
   ? [
@@ -31,7 +21,6 @@ export default function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const [form, setForm] = useState({ email: '', password: '' })
-  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
@@ -70,48 +59,35 @@ export default function LoginPage() {
 
   return (
     <AuthLayout
-      badge="Sistem Manajemen Akademik"
-      badgeIcon={Sparkles}
-      title="Satu platform untuk seluruh proses rekrutmen asisten dosen."
-      description="Kelola publikasi lowongan, pendaftaran mahasiswa, verifikasi dokumen, penjadwalan seleksi, penilaian dosen, hingga pengumuman hasil secara terintegrasi dan aman."
+      title="Satu ruang untuk seluruh rekrutmen asisten dosen."
+      description="Kelola lowongan, pendaftaran, seleksi, dan pengumuman dalam satu sistem."
       items={[
-        {
-          icon: Users,
-          title: 'Tiga peran terintegrasi',
-          text: 'Mahasiswa, admin, dan dosen memiliki halaman ringkasan serta hak akses masing-masing.',
-        },
-        {
-          icon: ShieldCheck,
-          title: 'Data aman & terkontrol',
-          text: 'Autentikasi JWT, password ter-hash, dan dokumen tersimpan privat.',
-        },
-        {
-          icon: CheckCircle2,
-          title: 'Alur seleksi transparan',
-          text: 'Setiap perubahan status tercatat dan dapat dilihat oleh mahasiswa.',
-        },
+        'Publikasi lowongan dan pendaftaran mahasiswa.',
+        'Verifikasi dokumen dan penjadwalan seleksi.',
+        'Penilaian dosen serta pengumuman hasil.',
       ]}
+      note="Akses aman dengan JWT. Dokumen tersimpan privat."
     >
-      <div className="border-b border-slate-200 pb-5">
+      <div className="border-b border-slate-200 pb-4">
         <div className="flex items-center gap-2">
           <span className="h-3 w-0.5 bg-brand-600" aria-hidden="true" />
           <span className="eyebrow">Akses sistem</span>
         </div>
-        <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900">
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
           Masuk ke akun Anda
         </h2>
-        <p className="mt-1.5 text-sm text-slate-600">
-          Gunakan email dan password yang telah terdaftar untuk melanjutkan.
+        <p className="mt-1 text-sm text-slate-600">
+          Gunakan email dan password yang telah terdaftar.
         </p>
       </div>
 
       {error && (
-        <div role="alert" className="mt-5 border-l-2 border-red-500 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div role="alert" className="mt-4 border-l-2 border-red-500 bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
 
-      <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
+      <form onSubmit={submit} className="mt-6 space-y-5" noValidate>
         <Input
           label="Email"
           type="email"
@@ -124,35 +100,17 @@ export default function LoginPage() {
           autoComplete="email"
           required
         />
-        <div>
-          <Input
-            label="Password"
-            type={showPassword ? 'text' : 'password'}
-            icon={Lock}
-            placeholder="Masukkan password"
-            value={form.password}
-            onChange={(event) =>
-              setForm((current) => ({ ...current, password: event.target.value }))
-            }
-            autoComplete="current-password"
-            required
-          />
-          <button
-            type="button"
-            onClick={() => setShowPassword((value) => !value)}
-            className="mt-1 inline-flex min-h-11 items-center gap-2 text-xs font-medium text-slate-600 transition hover:text-slate-900"
-          >
-            {showPassword ? (
-              <>
-                <EyeOff className="h-3.5 w-3.5" /> Sembunyikan password
-              </>
-            ) : (
-              <>
-                <Eye className="h-3.5 w-3.5" /> Tampilkan password
-              </>
-            )}
-          </button>
-        </div>
+        <PasswordInput
+          label="Password"
+          icon={Lock}
+          placeholder="Masukkan password"
+          value={form.password}
+          onChange={(event) =>
+            setForm((current) => ({ ...current, password: event.target.value }))
+          }
+          autoComplete="current-password"
+          required
+        />
 
         <Button
           type="submit"

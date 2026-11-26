@@ -1,5 +1,5 @@
-import { useId } from 'react'
-import { AlertCircle } from 'lucide-react'
+import { useId, useRef, useState } from 'react'
+import { AlertCircle, Eye, EyeOff } from 'lucide-react'
 import { cn } from '../../utils/format'
 
 export function Field({
@@ -8,6 +8,7 @@ export function Field({
   error,
   hint,
   required,
+  optional,
   className,
   children,
 }) {
@@ -16,7 +17,7 @@ export function Field({
       {label && (
         <label htmlFor={htmlFor} className="field-label">
           {label}
-          {required && <span className="ml-0.5 text-red-500">*</span>}
+          {optional && <span className="ml-1 font-normal text-slate-400">(opsional)</span>}
         </label>
       )}
       {children}
@@ -37,10 +38,13 @@ export function Input({
   error,
   hint,
   required,
+  optional,
   icon: Icon,
+  rightAdornment,
   className,
   wrapperClassName,
   id,
+  inputRef,
   ...props
 }) {
   const generatedId = useId()
@@ -52,6 +56,7 @@ export function Input({
       error={error}
       hint={hint}
       required={required}
+      optional={optional}
       className={wrapperClassName}
     >
       <div className="relative">
@@ -59,18 +64,89 @@ export function Input({
           <Icon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
         )}
         <input
+          ref={inputRef}
           id={inputId}
           className={cn(
             'field-input',
             Icon && 'pl-10',
+            rightAdornment && 'pr-12',
             error && 'border-red-300 focus:border-red-500 focus:ring-red-100',
             className,
           )}
           aria-invalid={Boolean(error)}
           {...props}
         />
+        {rightAdornment && (
+          <div className="absolute inset-y-0 right-0 flex items-center pr-1">
+            {rightAdornment}
+          </div>
+        )}
       </div>
     </Field>
+  )
+}
+
+export function PasswordInput({
+  label = 'Password',
+  error,
+  hint,
+  required,
+  icon: Icon,
+  className,
+  wrapperClassName,
+  id,
+  ...props
+}) {
+  const generatedId = useId()
+  const inputId = id || generatedId
+  const inputRef = useRef(null)
+  const [visible, setVisible] = useState(false)
+
+  const toggleVisibility = () => {
+    const input = inputRef.current
+    const start = input?.selectionStart
+    const end = input?.selectionEnd
+    const wasFocused = document.activeElement === input
+    setVisible((current) => !current)
+    requestAnimationFrame(() => {
+      if (!input || !wasFocused) return
+      input.focus({ preventScroll: true })
+      if (start != null && end != null) input.setSelectionRange(start, end)
+    })
+  }
+
+  return (
+    <Input
+      inputRef={inputRef}
+      id={inputId}
+      label={label}
+      error={error}
+      hint={hint}
+      required={required}
+      icon={Icon}
+      type={visible ? 'text' : 'password'}
+      aria-controls={inputId}
+      className={className}
+      wrapperClassName={wrapperClassName}
+      rightAdornment={
+        <button
+          type="button"
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={toggleVisibility}
+          aria-label={visible ? 'Sembunyikan password' : 'Tampilkan password'}
+          aria-pressed={visible}
+          aria-controls={inputId}
+          className="flex h-11 w-11 items-center justify-center rounded-md text-slate-500 transition-colors hover:text-slate-800"
+        >
+          {visible ? (
+            <EyeOff className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <Eye className="h-4 w-4" aria-hidden="true" />
+          )}
+        </button>
+      }
+      {...props}
+    />
   )
 }
 
@@ -129,6 +205,7 @@ export function Textarea({
   error,
   hint,
   required,
+  optional,
   className,
   wrapperClassName,
   id,
@@ -144,6 +221,7 @@ export function Textarea({
       error={error}
       hint={hint}
       required={required}
+      optional={optional}
       className={wrapperClassName}
     >
       <textarea

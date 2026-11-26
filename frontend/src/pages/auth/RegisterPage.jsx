@@ -1,20 +1,11 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import {
-  ArrowRight,
-  CheckCircle2,
-  Eye,
-  EyeOff,
-  Lock,
-  Mail,
-  ShieldCheck,
-  UserRound,
-} from 'lucide-react'
+import { ArrowRight, CheckCircle2, Lock, Mail, ShieldCheck, UserRound } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import AuthLayout from '../../layouts/AuthLayout'
 import Button from '../../components/ui/Button'
-import { Input, Select, Textarea } from '../../components/ui/Input'
+import { Input, PasswordInput, Select, Textarea } from '../../components/ui/Input'
 import { extractFieldErrors } from '../../utils/format'
 
 const PROGRAM_STUDI = [
@@ -61,12 +52,18 @@ export default function RegisterPage() {
   const { user, loading, register } = useAuth()
   const toast = useToast()
   const navigate = useNavigate()
+  const formRef = useRef(null)
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
-  const [showPassword, setShowPassword] = useState(false)
   const [submitting, setSubmitting] = useState(false)
 
   if (!loading && user) return <Navigate to={`/${user.role}`} replace />
+
+  const focusFirstError = () => {
+    requestAnimationFrame(() => {
+      formRef.current?.querySelector('[aria-invalid="true"]')?.focus()
+    })
+  }
 
   const setField = (field) => (event) => {
     const value = event.target.value
@@ -107,6 +104,7 @@ export default function RegisterPage() {
     const next = validate()
     if (Object.keys(next).length) {
       setErrors(next)
+      focusFirstError()
       return
     }
     setSubmitting(true)
@@ -120,6 +118,7 @@ export default function RegisterPage() {
     } catch (error) {
       const parsed = extractFieldErrors(error)
       setErrors(parsed.errors)
+      focusFirstError()
       toast.error(parsed.message)
     } finally {
       setSubmitting(false)
@@ -128,47 +127,33 @@ export default function RegisterPage() {
 
   return (
     <AuthLayout
-      badge="Registrasi Mahasiswa"
-      badgeIcon={ShieldCheck}
-      title="Mulai perjalanan Anda menjadi asisten dosen."
-      description="Lengkapi data diri dan data akademik dengan benar. Data ini akan digunakan pada proses verifikasi dan penilaian seleksi."
+      title="Buat akun untuk mulai mendaftar."
+      description="Isi data diri dan akademik sekali. Data ini dipakai untuk verifikasi dan seleksi."
       items={[
-        { title: 'Isi data akademik', text: 'NIM, program studi, semester, dan IPK.' },
-        { title: 'Pilih lowongan', text: 'Temukan lowongan asisten dosen yang sesuai.' },
-        { title: 'Unggah dokumen', text: 'CV, KHS, transkrip, dan berkas pendukung.' },
-        { title: 'Pantau hasil', text: 'Status seleksi dan pengumuman transparan.' },
+        'Buat akun mahasiswa.',
+        'Pilih lowongan yang sesuai.',
+        'Pantau seleksi hingga pengumuman.',
       ]}
-      note={
-        <span className="flex items-start gap-2">
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
-          <span>
-            Dokumen yang Anda unggah disimpan secara privat dan hanya dapat diakses
-            oleh admin serta dosen yang ditugaskan.
-          </span>
-        </span>
-      }
+      note="Dokumen tersimpan privat dan hanya diakses panitia terkait."
     >
-      <div>
-        <div className="border-b border-slate-200 pb-5">
-          <div className="flex items-center gap-2">
-            <span className="h-3 w-0.5 bg-brand-600" aria-hidden="true" />
-            <span className="eyebrow">Pendaftaran akun mahasiswa</span>
-          </div>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900">
-            Buat akun mahasiswa
-          </h2>
-          <p className="mt-1 text-sm text-slate-500">
-            Semua kolom bertanda <span className="text-red-500">*</span> wajib diisi.
-          </p>
+      <div className="border-b border-slate-200 pb-4">
+        <div className="flex items-center gap-2">
+          <span className="h-3 w-0.5 bg-brand-600" aria-hidden="true" />
+          <span className="eyebrow">Pendaftaran akun mahasiswa</span>
         </div>
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
+          Buat akun mahasiswa
+        </h2>
+        <p className="mt-1 text-sm text-slate-500">Lengkapi data berikut dengan benar.</p>
+      </div>
 
-        <form onSubmit={submit} className="mt-6 space-y-5" noValidate>
-          <fieldset>
-            <legend className="flex items-center gap-3 border-b border-slate-200 pb-3">
-              <span className="font-mono text-2xs text-brand-600">01</span>
-              <span className="text-sm font-semibold text-slate-800">Akun</span>
-            </legend>
-            <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
+      <form ref={formRef} onSubmit={submit} className="mt-5 space-y-5" noValidate>
+        <fieldset>
+          <legend className="flex w-full items-center gap-3 border-b border-slate-200 pb-2">
+            <span className="font-mono text-2xs text-brand-600">01</span>
+            <span className="text-sm font-semibold text-slate-800">Akun</span>
+          </legend>
+          <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
             <Input
               label="Nama lengkap"
               icon={UserRound}
@@ -189,33 +174,18 @@ export default function RegisterPage() {
               autoComplete="email"
               required
             />
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <Input
-                label="Password"
-                type={showPassword ? 'text' : 'password'}
-                icon={Lock}
-                value={form.password}
-                onChange={setField('password')}
-                error={errors.password}
-                hint="Minimal 8 karakter, mengandung huruf dan angka."
-                autoComplete="new-password"
-                required
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((value) => !value)}
-                className="mt-1 inline-flex min-h-11 items-center gap-2 text-xs font-medium text-slate-600 hover:text-slate-900"
-              >
-                {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                {showPassword ? 'Sembunyikan' : 'Tampilkan'} password
-              </button>
-            </div>
-            <Input
+            <PasswordInput
+              label="Password"
+              icon={Lock}
+              value={form.password}
+              onChange={setField('password')}
+              error={errors.password}
+              hint="Minimal 8 karakter, kombinasi huruf dan angka."
+              autoComplete="new-password"
+              required
+            />
+            <PasswordInput
               label="Konfirmasi password"
-              type={showPassword ? 'text' : 'password'}
               icon={Lock}
               value={form.konfirmasi}
               onChange={setField('konfirmasi')}
@@ -223,102 +193,97 @@ export default function RegisterPage() {
               autoComplete="new-password"
               required
             />
-            </div>
-          </fieldset>
+          </div>
+        </fieldset>
 
-          <fieldset>
-            <legend className="flex items-center gap-3 border-b border-slate-200 pb-3">
-              <span className="font-mono text-2xs text-brand-600">02</span>
-              <span className="text-sm font-semibold text-slate-800">Data Akademik</span>
-            </legend>
-            <div className="pt-4">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Input
-                label="NIM"
-                value={form.nim}
-                onChange={setField('nim')}
-                error={errors.nim}
-                placeholder="20210001"
-                required
-              />
-              <Select
-                label="Program studi"
-                value={form.program_studi}
-                onChange={setField('program_studi')}
-                error={errors.program_studi}
-                placeholder="Pilih program studi"
-                options={PROGRAM_STUDI.map((prodi) => ({ value: prodi, label: prodi }))}
-                required
-              />
-            </div>
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Input
-                label="Fakultas"
-                value={form.fakultas}
-                onChange={setField('fakultas')}
-                error={errors.fakultas}
-                placeholder="Fakultas Teknik"
-                hint="Diisi otomatis dari program studi; boleh diubah jika perlu."
-              />
-              <Input
-                label="Semester"
-                type="number"
-                min="1"
-                max="14"
-                value={form.semester}
-                onChange={setField('semester')}
-                error={errors.semester}
-                placeholder="6"
-                required
-              />
-            </div>
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Input
-                label="IPK"
-                type="number"
-                step="0.01"
-                min="0"
-                max="4"
-                value={form.ipk}
-                onChange={setField('ipk')}
-                error={errors.ipk}
-                placeholder="3.50"
-                required
-              />
-              <Input
-                label="Nomor HP"
-                value={form.no_hp}
-                onChange={setField('no_hp')}
-                error={errors.no_hp}
-                placeholder="08xxxxxxxxxx"
-              />
-            </div>
+        <fieldset>
+          <legend className="flex w-full items-center gap-3 border-b border-slate-200 pb-2">
+            <span className="font-mono text-2xs text-brand-600">02</span>
+            <span className="text-sm font-semibold text-slate-800">Data akademik</span>
+          </legend>
+          <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
+            <Input
+              label="NIM"
+              value={form.nim}
+              onChange={setField('nim')}
+              error={errors.nim}
+              placeholder="20210001"
+              required
+            />
+            <Select
+              label="Program studi"
+              value={form.program_studi}
+              onChange={setField('program_studi')}
+              error={errors.program_studi}
+              placeholder="Pilih program studi"
+              options={PROGRAM_STUDI.map((prodi) => ({ value: prodi, label: prodi }))}
+              required
+            />
+            <Input
+              label="Fakultas"
+              optional
+              value={form.fakultas}
+              onChange={setField('fakultas')}
+              error={errors.fakultas}
+              placeholder="Fakultas Teknik"
+              hint="Diisi otomatis dari program studi dan dapat diubah."
+            />
+            <Input
+              label="Semester"
+              type="number"
+              min="1"
+              max="14"
+              value={form.semester}
+              onChange={setField('semester')}
+              error={errors.semester}
+              placeholder="6"
+              required
+            />
+            <Input
+              label="IPK"
+              type="number"
+              step="0.01"
+              min="0"
+              max="4"
+              value={form.ipk}
+              onChange={setField('ipk')}
+              error={errors.ipk}
+              placeholder="3.50"
+              required
+            />
+            <Input
+              label="Nomor HP"
+              optional
+              value={form.no_hp}
+              onChange={setField('no_hp')}
+              error={errors.no_hp}
+              placeholder="08xxxxxxxxxx"
+            />
             <Textarea
               label="Alamat"
+              optional
               value={form.alamat}
               onChange={setField('alamat')}
               error={errors.alamat}
-              rows={3}
+              rows={2}
               placeholder="Alamat tempat tinggal saat ini"
-              className="mt-4"
-              wrapperClassName="mt-4"
+              wrapperClassName="sm:col-span-2"
             />
-            </div>
-          </fieldset>
-
-          <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-slate-500">
-              Sudah punya akun?{' '}
-              <Link to="/login" className="inline-flex min-h-11 items-center font-semibold text-brand-600 hover:underline">
-                Masuk di sini
-              </Link>
-            </p>
-            <Button type="submit" size="lg" loading={submitting} iconRight={ArrowRight}>
-              Buat Akun
-            </Button>
           </div>
-        </form>
-      </div>
+        </fieldset>
+
+        <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-slate-500">
+            Sudah punya akun?{' '}
+            <Link to="/login" className="inline-flex min-h-11 min-w-11 items-center justify-center font-semibold text-brand-600 hover:underline">
+              Masuk
+            </Link>
+          </p>
+          <Button type="submit" size="lg" loading={submitting} iconRight={ArrowRight}>
+            Buat Akun
+          </Button>
+        </div>
+      </form>
     </AuthLayout>
   )
 }
