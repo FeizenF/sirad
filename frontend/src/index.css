@@ -15,6 +15,7 @@
     --font-editorial: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --radius-card: 8px;
+    --nav-accent: #9a7024;
     --space-section: clamp(4rem, 8vw, 7rem);
     --touch-min: 44px;
   }
@@ -191,6 +192,26 @@
 
   .rule-accent {
     @apply h-px w-10 bg-brand-600;
+  }
+
+  /* Public navigation -------------------------------------------------- */
+  .nav-indicator {
+    position: absolute;
+    bottom: -7px;
+    left: 0;
+    height: 2px;
+    background: var(--nav-accent);
+    pointer-events: none;
+    transition:
+      transform 280ms ease,
+      width 280ms ease,
+      opacity 180ms ease;
+  }
+
+  .nav-link-mobile-active {
+    border-left-color: var(--nav-accent);
+    font-weight: 700;
+    color: #0f172a;
   }
 
   /* Landing hero ------------------------------------------------------- */

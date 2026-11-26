@@ -208,7 +208,7 @@ export default function LandingPage() {
 
   return (
     <div>
-      <section className="hero-shell relative overflow-hidden bg-[#11130f] text-[#f4f2ea]">
+      <section data-nav-section="beranda" className="hero-shell relative overflow-hidden bg-[#11130f] text-[#f4f2ea]">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="hero-glow-yellow absolute -right-24 -top-32 h-[34rem] w-[34rem]" />
           <div className="hero-glow-sage absolute -bottom-40 -left-24 h-[30rem] w-[30rem]" />
@@ -346,7 +346,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="alur" className="scroll-mt-24 border-y border-slate-200 bg-[#f7f6f2] py-16 lg:py-24">
+      <section id="alur" data-nav-section="alur" className="scroll-mt-24 border-y border-slate-200 bg-[#f7f6f2] py-16 lg:py-24">
         <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
           <SectionIntro
             eyebrow="Alur rekrutmen"
@@ -374,7 +374,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="lowongan" className="page-section scroll-mt-16 bg-white">
+      <section id="lowongan" data-nav-section="lowongan" className="page-section scroll-mt-16 bg-white">
         <div data-reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <SectionIntro
             eyebrow="Lowongan terbaru"
@@ -424,7 +424,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="peran" className="scroll-mt-24 border-y border-slate-200 bg-[#f7f6f2] py-16 lg:py-24">
+      <section id="peran" data-nav-section="peran" className="scroll-mt-24 border-y border-slate-200 bg-[#f7f6f2] py-16 lg:py-24">
         <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
           <SectionIntro
             eyebrow="Tiga peran"

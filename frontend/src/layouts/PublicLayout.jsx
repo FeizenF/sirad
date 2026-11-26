@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   ArrowRight,
@@ -14,30 +14,54 @@ import { scrollToLandingTarget } from '../hooks/useLandingMotion'
 import { cn } from '../utils/format'
 
 const NAV_LINKS = [
-  { label: 'Beranda', target: 'top' },
+  { label: 'Beranda', target: 'beranda', scrollTarget: 'top' },
   { label: 'Lowongan', target: 'lowongan' },
   { label: 'Alur Seleksi', target: 'alur' },
   { label: 'Peran', target: 'peran' },
 ]
 
-function NavbarLink({ item, onClick, mobile = false }) {
+const SECTION_KEYS = NAV_LINKS.map((item) => item.target)
+const NAV_OFFSET = 64
+
+function routeActiveKey(pathname) {
+  if (pathname === '/lowongan' || pathname.startsWith('/lowongan/')) return 'lowongan'
+  return null
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false
+}
+
+function NavbarLink({ item, onClick, mobile = false, activeKey, onSelect }) {
   const location = useLocation()
   const navigate = useNavigate()
+  const routeKey = routeActiveKey(location.pathname)
+  const isActive = Boolean(activeKey) && activeKey === item.target
+  const current = routeKey === item.target ? 'page' : isActive ? 'location' : undefined
+  const scrollTarget = item.scrollTarget || item.target
 
   const handleClick = (event) => {
     event.preventDefault()
-    if (location.pathname === '/') scrollToLandingTarget(item.target)
-    else navigate('/', { state: { scrollTo: item.target } })
+    onSelect?.(item.target, scrollTarget)
+    if (location.pathname === '/') scrollToLandingTarget(scrollTarget)
+    else navigate('/', { state: { scrollTo: scrollTarget } })
     onClick?.()
   }
 
   return (
     <Link
       to="/"
+      data-nav-key={item.target}
       onClick={handleClick}
+      aria-current={current}
       className={cn(
-        'flex min-h-11 items-center text-sm font-medium text-slate-600 transition-colors hover:text-slate-900',
-        mobile ? 'border-b border-slate-200' : 'rounded-sm px-1',
+        'flex min-h-11 items-center text-sm text-slate-600 transition-colors hover:text-slate-900',
+        mobile
+          ? cn(
+              'border-b border-l-4 border-slate-200 py-2 pl-3',
+              isActive ? 'nav-link-mobile-active font-bold' : 'font-medium',
+            )
+          : cn('rounded-sm px-1 font-medium'),
       )}
     >
       {item.label}
@@ -81,10 +105,122 @@ export default function PublicLayout() {
   const menuButtonRef = useRef(null)
   const location = useLocation()
   const navigate = useNavigate()
+  const navRef = useRef(null)
+  const lockRef = useRef(null)
+  const [activeKey, setActiveKey] = useState(() => routeActiveKey(location.pathname) || null)
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, visible: false })
 
   useEffect(() => {
     setMobileOpen(false)
   }, [location.pathname])
+
+  useEffect(() => {
+    const routeKey = routeActiveKey(location.pathname)
+    if (routeKey) {
+      setActiveKey(routeKey)
+      return undefined
+    }
+    if (location.pathname !== '/') {
+      setActiveKey(null)
+      return undefined
+    }
+
+    setActiveKey('beranda')
+    const sections = SECTION_KEYS.map((key) =>
+      document.querySelector(`[data-nav-section="${key}"]`),
+    ).filter(Boolean)
+    if (!sections.length) return undefined
+
+    const visible = new Map()
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const key = entry.target.dataset.navSection
+          if (entry.isIntersecting) visible.set(key, entry.intersectionRatio)
+          else visible.delete(key)
+        })
+        if (lockRef.current) return
+        const ranked = sections
+          .filter((section) => visible.has(section.dataset.navSection))
+          .sort((a, b) => visible.get(b.dataset.navSection) - visible.get(a.dataset.navSection))
+        if (ranked.length) setActiveKey(ranked[0].dataset.navSection)
+        else if (window.scrollY < 80) setActiveKey('beranda')
+      },
+      { rootMargin: '-40% 0px -55% 0px', threshold: [0, 0.01, 0.5, 1] },
+    )
+    sections.forEach((section) => observer.observe(section))
+
+    const onScroll = () => {
+      if (!lockRef.current && window.scrollY < 48) setActiveKey('beranda')
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [location.pathname])
+
+  useEffect(
+    () => () => {
+      const lock = lockRef.current
+      if (lock) {
+        if (lock.raf) cancelAnimationFrame(lock.raf)
+        if (lock.timer) clearTimeout(lock.timer)
+      }
+    },
+    [],
+  )
+
+  useLayoutEffect(() => {
+    const update = () => {
+      const container = navRef.current
+      const link = container?.querySelector(`[data-nav-key="${activeKey}"]`)
+      if (!container || !link || !activeKey) {
+        setIndicator({ left: 0, width: 0, visible: false })
+        return
+      }
+      const outer = container.getBoundingClientRect()
+      const inner = link.getBoundingClientRect()
+      setIndicator({ left: inner.left - outer.left, width: inner.width, visible: true })
+    }
+    update()
+    window.addEventListener('resize', update)
+    document.fonts?.ready.then(update).catch(() => {})
+    return () => window.removeEventListener('resize', update)
+  }, [activeKey, location.pathname])
+
+  const lockActiveKey = (key, scrollTarget) => {
+    const previous = lockRef.current
+    if (previous) {
+      if (previous.raf) cancelAnimationFrame(previous.raf)
+      if (previous.timer) clearTimeout(previous.timer)
+    }
+    setActiveKey(key)
+    const lock = { key, target: scrollTarget, raf: 0, timer: 0 }
+    const release = () => {
+      if (lockRef.current !== lock) return
+      if (lock.raf) cancelAnimationFrame(lock.raf)
+      clearTimeout(lock.timer)
+      lockRef.current = null
+    }
+    const check = () => {
+      if (lockRef.current !== lock) return
+      const element = lock.target === 'top' ? null : document.getElementById(lock.target)
+      const reached =
+        lock.target === 'top'
+          ? window.scrollY <= 2
+          : element && Math.abs(element.getBoundingClientRect().top - NAV_OFFSET) < 6
+      if (reached) {
+        release()
+        return
+      }
+      lock.raf = requestAnimationFrame(check)
+    }
+    lock.timer = setTimeout(release, prefersReducedMotion() ? 200 : 2400)
+    lockRef.current = lock
+    lock.raf = requestAnimationFrame(check)
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -138,6 +274,7 @@ export default function PublicLayout() {
 
   const handleHomeClick = (event) => {
     event.preventDefault()
+    lockActiveKey('beranda', 'top')
     if (location.pathname === '/') scrollToLandingTarget('top')
     else navigate('/', { state: { scrollTo: 'top' } })
   }
@@ -160,10 +297,28 @@ export default function PublicLayout() {
             <Wordmark />
           </Link>
 
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Navigasi utama">
+          <nav
+            ref={navRef}
+            className="relative hidden items-center gap-6 lg:flex"
+            aria-label="Navigasi utama"
+          >
             {NAV_LINKS.map((item) => (
-              <NavbarLink key={item.label} item={item} />
+              <NavbarLink
+                key={item.label}
+                item={item}
+                activeKey={activeKey}
+                onSelect={lockActiveKey}
+              />
             ))}
+            <span
+              className="nav-indicator"
+              aria-hidden="true"
+              style={{
+                transform: `translateX(${indicator.left}px)`,
+                width: `${indicator.width}px`,
+                opacity: indicator.visible ? 1 : 0,
+              }}
+            />
           </nav>
 
           <div className="hidden items-center gap-2 lg:flex">
@@ -211,6 +366,8 @@ export default function PublicLayout() {
                   key={item.label}
                   item={item}
                   mobile
+                  activeKey={activeKey}
+                  onSelect={lockActiveKey}
                   onClick={() => setMobileOpen(false)}
                 />
               ))}
