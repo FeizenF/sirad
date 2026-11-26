@@ -284,6 +284,36 @@ hasil lolos. `npm run build` berhasil dengan peringatan ukuran chunk yang sudah
 ada. Seluruh string antarmuka bebas dari en dash, em dash, dan ` -- `; rentang
 tanggal memakai kata `sampai`.
 
+### 6.3 Perapian Dashboard Peran
+
+Topbar dashboard kini satu baris: judul halaman, notifikasi, dan menu akun.
+Subjudul `Sistem Rekrutmen Asisten Dosen`, chip peran, dan tombol pencarian
+singkat dihapus. Peran tetap tampil di sidebar profil dan menu akun.
+
+Dashboard mahasiswa memuat empat blok: status lamaran dengan enam tahap dan
+langkah berikutnya, jadwal bila ada, maksimal tiga lowongan, dan pengumuman
+bila ada. Kotak statistik 2x2, riwayat pendaftaran, baris notifikasi, dan teks
+kaki halaman dihapus. Bagian `Yang perlu Anda lakukan` kini hanya muncul di
+dalam kartu status saat belum ada lamaran atau profil belum lengkap.
+
+Dashboard admin memuat satu blok `Perlu tindakan` yang menggabungkan ringkasan
+angka, antrean verifikasi, dan jadwal terdekat. Kotak statistik dan posisi
+pendaftar dalam alur digabung. Kolom samping berisi lowongan aktif. `Aksi
+cepat`, tabel pendaftaran masuk, dan catatan sumber data dihapus. Sidebar
+memakai satu menu `Pengguna`; halaman mahasiswa, dosen, dan akun memakai tab
+yang menuju route yang sudah ada.
+
+Dashboard dosen menggabungkan antrean dan progres penilaian dalam satu blok.
+Kotak `Belum dinilai` dihapus. Antrean kosong ditampilkan sebagai satu baris
+singkat. Jadwal, aktivitas terbaru, dan penugasan tetap dipertahankan. Angka
+nol tidak dipakai sebagai statistik pada ketiga dashboard.
+
+Verifikasi produksi: **166/166 pemeriksaan dashboard lolos** pada lebar 375,
+768, 1024, dan 1440 px. Pemeriksaan mencakup overflow horizontal, tinggi
+topbar, hierarki eyebrow, judul unik, penghapusan elemen duplikat, absennya
+tanda pisah, angka nol, dan alur klik utama. Build, 30/30 target sentuh,
+smoke browser, dan pemeriksaan aksesibilitas juga lolos.
+
 ## 7. Catatan dan Batasan
 
 - Pengujian memakai server pengembangan Flask dan Vite, bukan konfigurasi

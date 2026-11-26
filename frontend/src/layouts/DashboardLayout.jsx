@@ -18,7 +18,6 @@ import {
   Mail,
   Menu,
   Megaphone,
-  Search,
   Settings,
   UserRound,
   Users,
@@ -69,9 +68,9 @@ const MENUS = {
       { label: 'Pengumuman', to: '/admin/pengumuman', icon: 'pengumuman' },
     ] },
     { section: 'Manajemen', items: [
-      { label: 'Mahasiswa', to: '/admin/mahasiswa', icon: 'mahasiswa' },
-      { label: 'Dosen', to: '/admin/dosen', icon: 'dosen' },
-      { label: 'Akun Pengguna', to: '/admin/users', icon: 'akun' },
+      { label: 'Pengguna', to: '/admin/users', icon: 'mahasiswa' },
+      { label: 'Data mahasiswa', to: '/admin/mahasiswa', icon: 'mahasiswa', hidden: true },
+      { label: 'Data dosen', to: '/admin/dosen', icon: 'dosen', hidden: true },
       { label: 'Laporan', to: '/admin/laporan', icon: 'laporan' },
     ] },
     { section: 'Akun', items: [
@@ -203,14 +202,16 @@ function Sidebar({ menu, open, onClose, user, collapsed, onToggleCollapse, drawe
                 {group.section}
               </p>
               <div className="space-y-1">
-                {group.items.map((item) => (
-                  <SidebarLink
-                    key={item.to}
-                    item={item}
-                    onNavigate={onClose}
-                    collapsed={collapsed}
-                  />
-                ))}
+                {group.items
+                  .filter((item) => !item.hidden)
+                  .map((item) => (
+                    <SidebarLink
+                      key={item.to}
+                      item={item}
+                      onNavigate={onClose}
+                      collapsed={collapsed}
+                    />
+                  ))}
               </div>
             </div>
           ))}
@@ -322,9 +323,6 @@ export default function DashboardLayout() {
   const sidebarRef = useRef(null)
   const menu = MENUS[user?.role] || MENUS.mahasiswa
   const title = currentTitle(location.pathname, menu)
-  const searchPath =
-    user?.role === 'dosen' ? '/dosen/tugas' : `/${user?.role || 'mahasiswa'}/lowongan`
-
   useEffect(() => {
     setSidebarOpen(false)
   }, [location.pathname])
@@ -394,24 +392,9 @@ export default function DashboardLayout() {
               >
                 <Menu className="h-5 w-5" />
               </button>
-              <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-slate-900">{title}</p>
-                <p className="hidden text-xs text-slate-500 sm:block">
-                  {ROLE_LABELS[user?.role]} • Sistem Rekrutmen Asisten Dosen
-                </p>
-                <span className="mt-1 hidden w-fit border border-brand-200 bg-brand-50 px-2 py-0.5 text-2xs font-medium text-brand-700 md:inline-block">
-                  Peran: {ROLE_LABELS[user?.role]}
-                </span>
-              </div>
+              <p className="truncate text-sm font-semibold text-slate-900">{title}</p>
             </div>
             <div className="relative flex items-center gap-2">
-              <Link
-                to={searchPath}
-                className="hidden h-11 w-11 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700 sm:inline-flex"
-                aria-label={user?.role === 'dosen' ? 'Buka tugas seleksi' : 'Cari lowongan'}
-              >
-                <Search className="h-5 w-5" />
-              </Link>
               <NotificationBell />
               <ProfileMenu />
             </div>

@@ -4,6 +4,7 @@ import useApi from '../../hooks/useApi'
 import { useToast } from '../../context/ToastContext'
 import { adminService } from '../../services/adminService'
 import PageHeader from '../../components/ui/PageHeader'
+import UserTabs from '../../components/ui/UserTabs'
 import FilterBar from '../../components/ui/FilterBar'
 import { Card } from '../../components/ui/Card'
 import { Table, TBody, TD, TH, THead, TR, TableWrapper } from '../../components/ui/Table'
@@ -102,6 +103,7 @@ export default function MahasiswaPage() {
           </Button>
         }
       />
+      <UserTabs />
 
       <FilterBar columns={3} onSubmit={applyFilter}>
         <Input

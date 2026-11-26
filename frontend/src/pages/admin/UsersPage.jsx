@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import { adminService } from '../../services/adminService'
 import PageHeader from '../../components/ui/PageHeader'
+import UserTabs from '../../components/ui/UserTabs'
 import FilterBar from '../../components/ui/FilterBar'
 import { Card } from '../../components/ui/Card'
 import { Table, TBody, TD, TH, THead, TR, TableWrapper } from '../../components/ui/Table'
@@ -121,6 +122,7 @@ export default function UsersPage() {
         description="Kelola status aktif seluruh akun dan reset password pengguna."
         breadcrumb={[{ label: 'Beranda', to: '/admin' }, { label: 'Akun Pengguna' }]}
       />
+      <UserTabs />
 
       <FilterBar columns={3} onSubmit={applyFilter}>
         <Input
