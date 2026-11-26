@@ -23,7 +23,7 @@ export default function AuthLayout({
         <span className="pointer-events-none absolute right-6 top-6 h-4 w-4 border-r border-t border-white/30" aria-hidden="true" />
         <span className="pointer-events-none absolute bottom-6 left-6 h-4 w-4 border-b border-l border-white/30" aria-hidden="true" />
         <span className="pointer-events-none absolute bottom-6 right-6 h-4 w-4 border-b border-r border-white/30" aria-hidden="true" />
-        <Link to="/" className="inline-flex items-center gap-2.5" aria-label="SIRAD, ke beranda">
+        <Link to="/" className="inline-flex min-h-11 items-center gap-2.5" aria-label="SIRAD, ke beranda">
           <span className="flex h-8 w-8 items-center justify-center border border-white/25">
             <GraduationCap className="h-4.5 w-4.5" aria-hidden="true" />
           </span>
@@ -89,7 +89,7 @@ export default function AuthLayout({
       <div className="flex w-full flex-col px-4 py-10 sm:px-8 lg:w-[58%] lg:px-14 xl:px-20">
         <div className="mx-auto my-auto w-full max-w-lg">
           <div className="mb-10 flex items-center justify-between lg:hidden">
-            <Link to="/" className="inline-flex items-center gap-2.5">
+            <Link to="/" className="inline-flex min-h-11 items-center gap-2.5">
               <span className="flex h-8 w-8 items-center justify-center border border-navy-800 bg-navy-800 text-white">
                 <GraduationCap className="h-4.5 w-4.5" aria-hidden="true" />
               </span>

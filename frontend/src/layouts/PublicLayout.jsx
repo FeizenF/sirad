@@ -203,7 +203,7 @@ export default function PublicLayout() {
         )}
       >
         <div className="mx-auto flex h-16 max-w-content items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="rounded-sm" aria-label="SIRAD, ke beranda">
+          <Link to="/" className="inline-flex min-h-11 items-center rounded-sm" aria-label="SIRAD, ke beranda">
             <Wordmark />
           </Link>
 
@@ -314,10 +314,10 @@ export default function PublicLayout() {
             <div>
               <p className="eyebrow-mono text-white">Navigasi</p>
               <ul className="mt-3 text-sm">
-                <li><Link to="/" className="inline-flex min-h-11 items-center transition hover:text-white">Beranda</Link></li>
-                <li><Link to="/lowongan" className="inline-flex min-h-11 items-center transition hover:text-white">Lowongan</Link></li>
-                <li><Link to="/login" className="inline-flex min-h-11 items-center transition hover:text-white">Masuk</Link></li>
-                <li><Link to="/register" className="inline-flex min-h-11 items-center transition hover:text-white">Registrasi</Link></li>
+                <li><Link to="/" className="inline-flex min-h-11 min-w-12 items-center transition hover:text-white">Beranda</Link></li>
+                <li><Link to="/lowongan" className="inline-flex min-h-11 min-w-12 items-center transition hover:text-white">Lowongan</Link></li>
+                <li><Link to="/login" className="inline-flex min-h-11 min-w-12 items-center transition hover:text-white">Masuk</Link></li>
+                <li><Link to="/register" className="inline-flex min-h-11 min-w-12 items-center transition hover:text-white">Registrasi</Link></li>
               </ul>
             </div>
             <div>

@@ -159,7 +159,7 @@ function Sidebar({ menu, open, onClose, user, collapsed, onToggleCollapse, drawe
         )}
       >
         <div className="flex h-16 items-center justify-between gap-3 border-b border-white/10 px-5">
-          <Link to={`/${user?.role || 'mahasiswa'}`} className="flex min-w-0 items-center gap-3">
+          <Link to={`/${user?.role || 'mahasiswa'}`} className="flex min-h-11 min-w-0 items-center gap-3">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/25 text-white">
               <GraduationCap className="h-4.5 w-4.5" />
             </span>
@@ -174,7 +174,7 @@ function Sidebar({ menu, open, onClose, user, collapsed, onToggleCollapse, drawe
           </Link>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center text-slate-400 hover:bg-white/10 hover:text-white lg:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-slate-400 hover:bg-white/10 hover:text-white lg:hidden"
             onClick={onClose}
             aria-label="Tutup sidebar"
           >
