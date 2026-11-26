@@ -5,6 +5,8 @@ import App from './App'
 import { AuthProvider } from './context/AuthContext'
 import { ToastProvider } from './context/ToastContext'
 import '@fontsource-variable/inter/index.css'
+import '@fontsource-variable/urbanist/index.css'
+import '@fontsource-variable/playfair-display/wght-italic.css'
 import './index.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(

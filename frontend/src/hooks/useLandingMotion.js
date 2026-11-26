@@ -41,16 +41,35 @@ export default function useLandingMotion() {
 
     let lenis
     let ticker
-    let stageCleanup = () => {}
     let cancelled = false
     const ctx = gsap.context(() => {
-      gsap.from('[data-hero-word]', {
-        yPercent: 110,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.055,
-        ease: 'power3.out',
-      })
+      const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
+      intro
+        .from('[data-hero-eyebrow]', {
+          y: 10,
+          opacity: 0,
+          duration: 0.45,
+        })
+        .from(
+          '[data-hero-word]',
+          {
+            yPercent: 110,
+            opacity: 0,
+            duration: 0.7,
+            stagger: 0.045,
+          },
+          '-=0.2',
+        )
+        .from(
+          '[data-hero-fade]',
+          {
+            y: 14,
+            opacity: 0,
+            duration: 0.55,
+            stagger: 0.07,
+          },
+          '-=0.35',
+        )
 
       gsap.utils.toArray('[data-reveal]').forEach((element) => {
         gsap.from(element, {
@@ -61,29 +80,6 @@ export default function useLandingMotion() {
           scrollTrigger: { trigger: element, start: 'top 88%', once: true },
         })
       })
-
-      const nodes = gsap.utils.toArray('[data-stage-node]')
-      if (nodes.length) {
-        const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.4 })
-        nodes.forEach((node, index) => {
-          tl.call(() => {
-            nodes.forEach((n) => n.classList.remove('trace-node-active'))
-            node.classList.add('trace-node-active')
-          })
-          tl.to({}, { duration: 0.8 })
-          if (index === nodes.length - 1) tl.to({}, { duration: 0.6 })
-        })
-        const stop = () => tl.pause()
-        const start = () => tl.play()
-        const stage = nodes[0].closest('[data-stage-group]') ?? nodes[0]
-        stage.addEventListener('mouseenter', stop)
-        stage.addEventListener('mouseleave', start)
-        stageCleanup = () => {
-          stage.removeEventListener('mouseenter', stop)
-          stage.removeEventListener('mouseleave', start)
-          tl.kill()
-        }
-      }
     })
 
     const mm = gsap.matchMedia()
@@ -129,7 +125,6 @@ export default function useLandingMotion() {
     return () => {
       cancelled = true
       mm.revert()
-      stageCleanup()
       ctx.revert()
       magneticHandlers.forEach(({ element, move, leave }) => {
         element.removeEventListener('pointermove', move)

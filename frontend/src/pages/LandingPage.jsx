@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
+  ArrowDown,
   ArrowRight,
   Award,
   BellRing,
@@ -20,12 +21,12 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import useApi from '../hooks/useApi'
-import useLandingMotion from '../hooks/useLandingMotion'
+import useLandingMotion, { scrollToLandingTarget } from '../hooks/useLandingMotion'
 import { publicService } from '../services/publicService'
-import HeroDotField from '../components/HeroDotField'
+import HeroProcessMap from '../components/HeroProcessMap'
 import { buttonClasses } from '../components/ui/Button'
 import { LowonganStatusBadge } from '../components/ui/Badge'
-import { formatDate, formatNumber } from '../utils/format'
+import { formatDate } from '../utils/format'
 
 const TAHAPAN = [
   {
@@ -163,56 +164,6 @@ function SectionIntro({ eyebrow, title, text, id }) {
   )
 }
 
-function TracePanel({ lowongan }) {
-  return (
-    <div className="trace-panel" data-stage-group>
-      <span className="trace-corner trace-corner-tl" aria-hidden="true" />
-      <span className="trace-corner trace-corner-tr" aria-hidden="true" />
-      <span className="trace-corner trace-corner-bl" aria-hidden="true" />
-      <span className="trace-corner trace-corner-br" aria-hidden="true" />
-
-      <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
-        <div>
-          <p className="eyebrow-mono text-brand-300">Contoh alur</p>
-          <h2 className="hero-title mt-2">Jejak Rekrutmen</h2>
-        </div>
-        <span className="border border-white/20 px-2 py-1 text-2xs text-slate-300">
-          Enam tahap
-        </span>
-      </div>
-
-      <ol className="relative mt-5 space-y-0">
-        {TAHAPAN.map((step, index) => (
-          <li key={step.title}>
-            <div
-              data-stage-node
-              className={`trace-node ${index === 0 ? 'trace-node-active' : ''}`}
-            >
-              <span className="trace-index">{String(index + 1).padStart(2, '0')}</span>
-              <step.icon className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-              <span className="min-w-0 flex-1 truncate text-sm text-slate-100">{step.title}</span>
-              <span className="shrink-0 border border-white/15 px-2 py-0.5 text-2xs text-slate-300">
-                {step.role}
-              </span>
-            </div>
-            {index < TAHAPAN.length - 1 && <div className="trace-connector" aria-hidden="true" />}
-          </li>
-        ))}
-      </ol>
-
-      {lowongan.length > 0 && (
-        <div className="relative mt-5 border-t border-white/15 pt-4">
-          <p className="eyebrow-mono text-slate-400">Lowongan terbaru</p>
-          <p className="mt-2 truncate text-sm font-medium text-white">{lowongan[0].judul}</p>
-          <p className="mt-0.5 text-xs text-slate-300">
-            {lowongan[0].program_studi} · {formatDate(lowongan[0].periode_selesai, { short: true })}
-          </p>
-        </div>
-      )}
-    </div>
-  )
-}
-
 function FaqItem({ item, open, onToggle, index }) {
   const panelId = `faq-panel-${index}`
   return (
@@ -247,102 +198,127 @@ function FaqItem({ item, open, onToggle, index }) {
 export default function LandingPage() {
   useLandingMotion()
   const [openFaq, setOpenFaq] = useState(0)
-  const { user, loading } = useAuth()
-  const { data: stats } = useApi(() => publicService.statistik(), [])
+  const { user } = useAuth()
   const { data: lowonganData } = useApi(() => publicService.lowongan({ per_page: 3 }), [])
   const lowongan = lowonganData?.items || []
-  const visibleStats = [
-    { label: 'Lowongan aktif', value: stats?.lowongan_aktif },
-    { label: 'Total pendaftar', value: stats?.total_pendaftar },
-    { label: 'Mahasiswa', value: stats?.total_mahasiswa },
-  ].filter((item) => Number(item.value) > 0)
 
-  const headline = 'Satu lowongan, enam tahap, satu riwayat yang jelas.'
-  const words = headline.split(' ')
+  const headlineLead = 'Temukan ruang untuk berkembang, mulai dari proses rekrutmen yang'
+  const headlineAccent = 'lebih terarah.'
+  const words = headlineLead.split(' ')
 
   return (
     <div>
-      <section className="relative overflow-hidden border-b border-slate-200 bg-[#f7f6f2]">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-60 sm:opacity-100"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(148,163,184,.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,.14) 1px, transparent 1px)',
-            backgroundSize: '64px 64px',
-          }}
-          aria-hidden="true"
-        />
-        <HeroDotField />
-        <div className="relative mx-auto grid max-w-content grid-cols-1 gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14 lg:px-8 lg:py-20">
-          <div>
-            <div className="flex items-center gap-3">
-              <span className="eyebrow-mono text-brand-600">Sistem rekrutmen asisten dosen</span>
+      <section className="hero-shell relative overflow-hidden bg-[#11130f] text-[#f4f2ea]">
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <div className="hero-glow-yellow absolute -right-24 -top-32 h-[34rem] w-[34rem]" />
+          <div className="hero-glow-sage absolute -bottom-40 -left-24 h-[30rem] w-[30rem]" />
+          <div className="hero-grid absolute inset-0" />
+          <svg
+            className="absolute inset-0 h-full w-full"
+            viewBox="0 0 1440 900"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M-120 700 C 240 620 470 780 820 560 S 1220 300 1560 380"
+              fill="none"
+              stroke="rgba(228,196,122,0.10)"
+              strokeWidth="1"
+            />
+            <path
+              d="M-80 250 C 300 170 560 350 900 220 S 1280 80 1560 160"
+              fill="none"
+              stroke="rgba(255,255,255,0.05)"
+              strokeWidth="1"
+            />
+          </svg>
+        </div>
+
+        <div className="relative mx-auto grid max-w-content grid-cols-1 gap-12 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-16 lg:px-8 lg:py-20">
+          <div className="min-w-0">
+            <div data-hero-eyebrow className="flex items-center gap-2.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#e4c47a]" aria-hidden="true" />
+              <span className="eyebrow-mono text-white/50">
+                SIRAD / Sistem Rekrutmen Asisten Dosen
+              </span>
             </div>
-            <h1 className="mt-6 max-w-2xl text-[2rem] font-semibold leading-[1.1] tracking-[-0.04em] text-slate-900 sm:text-[2.75rem] lg:text-[3.25rem]">
+
+            <h1 className="mt-6 max-w-[22ch] text-[2.35rem] font-medium leading-[1.04] tracking-[-0.045em] text-[#f7f5ed] sm:text-[3rem] lg:text-[3.5rem]">
               {words.map((word, index) => (
-                <span key={`${word}-${index}`} className="inline-block overflow-hidden align-bottom">
-                  <span
-                    data-hero-word
-                    className={`word-reveal mr-[0.24em] ${index >= 4 ? 'text-brand-600' : ''}`}
-                  >
-                    {word}
-                  </span>
-                </span>
+                <Fragment key={`${word}-${index}`}>
+                  <span className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
+                    <span data-hero-word className="word-reveal">
+                      {word}
+                    </span>
+                  </span>{' '}
+                </Fragment>
               ))}
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600">
-              SIRAD menyatukan lowongan, berkas, jadwal, penilaian, dan pengumuman dalam satu alur
-              yang mudah diikuti oleh mahasiswa, dosen, dan admin.
-            </p>
-            <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              {!loading && user ? (
-                <Link
-                  to={`/${user.role}`}
-                  data-magnetic
-                  className={buttonClasses({ size: 'lg' })}
+              <span className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
+                <span
+                  data-hero-word
+                  className="word-reveal hero-editorial text-[#e6c77e]"
                 >
-                  <LayoutDashboard className="h-4 w-4" />
-                  Buka Ringkasan
-                </Link>
-              ) : (
-                <>
-                  <Link
-                    to="/lowongan"
-                    data-magnetic
-                    className={buttonClasses({ size: 'lg' })}
-                  >
-                    Lihat Lowongan
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  <Link
-                    to="/register"
-                    className={buttonClasses({ variant: 'secondary', size: 'lg' })}
-                  >
-                    Daftar sebagai Mahasiswa
-                  </Link>
-                </>
-              )}
+                  {headlineAccent}
+                </span>
+              </span>
+            </h1>
+
+            <p
+              data-hero-fade
+              className="mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-[1.0625rem]"
+            >
+              Lowongan, berkas, jadwal, penilaian, dan pengumuman bergerak dalam satu alur yang
+              bisa diikuti siapa saja.
+            </p>
+
+            <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <Link
+                to="/lowongan"
+                data-hero-fade
+                data-magnetic
+                className="hero-cta-primary group inline-flex min-h-12 items-center justify-center gap-2 px-6 text-sm font-semibold"
+              >
+                Lihat Lowongan
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+              <button
+                type="button"
+                data-hero-fade
+                onClick={() => scrollToLandingTarget('alur')}
+                className="hero-cta-secondary group inline-flex min-h-12 items-center justify-center gap-2 px-5 text-sm font-medium"
+              >
+                Pelajari Alur
+                <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+              </button>
             </div>
-            {visibleStats.length > 0 ? (
-              <div className="mt-9 grid max-w-lg grid-cols-1 border-t border-slate-300 pt-5 sm:grid-cols-3">
-                {visibleStats.map((item) => (
-                  <div key={item.label} className="sm:px-3 sm:first:pl-0">
-                    <p className="text-xl font-semibold leading-none text-slate-900">
-                      {formatNumber(item.value)}
-                    </p>
-                    <p className="mt-1.5 text-xs text-slate-600">{item.label}</p>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="mt-9 border-t border-slate-300 pt-5 text-sm text-slate-600">
-                Data rekrutmen akan tampil di sini saat tersedia.
-              </p>
-            )}
+
+            <div
+              data-hero-fade
+              className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/55"
+            >
+              <span>Enam tahap</span>
+              <span className="h-3 w-px bg-white/15" aria-hidden="true" />
+              <span>Tiga peran</span>
+              <span className="h-3 w-px bg-white/15" aria-hidden="true" />
+              <span>Satu riwayat</span>
+            </div>
           </div>
 
-          <div data-reveal>
-            <TracePanel lowongan={lowongan} />
+          <div data-reveal className="relative mx-auto w-full max-w-[34rem] lg:max-w-none">
+            <HeroProcessMap />
+          </div>
+        </div>
+
+        <div className="relative border-t border-white/10">
+          <div className="mx-auto flex max-w-content flex-col gap-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+            <p className="eyebrow-mono text-white/50">Alur rekrutmen / 01 sampai 06</p>
+            <button
+              type="button"
+              onClick={() => scrollToLandingTarget('alur')}
+              className="group inline-flex min-h-11 items-center gap-2 text-xs font-medium text-white/65 transition-colors hover:text-white"
+            >
+              Lihat enam tahap
+              <ChevronDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+            </button>
           </div>
         </div>
       </section>

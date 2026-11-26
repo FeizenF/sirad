@@ -314,6 +314,30 @@ topbar, hierarki eyebrow, judul unik, penghapusan elemen duplikat, absennya
 tanda pisah, angka nol, dan alur klik utama. Build, 30/30 target sentuh,
 smoke browser, dan pemeriksaan aksesibilitas juga lolos.
 
+### 6.4 Hero Landing Premium
+
+Hero landing memakai latar charcoal berlapis dengan grid tipis, kurva SVG,
+cahaya kuning redup, dan aksen sage. Tipografi utama memakai Urbanist, sedangkan
+frase `lebih terarah.` memakai Playfair Display Italic. Komposisi desktop
+memakai kolom teks sekitar 55 persen dan visual proses sekitar 45 persen.
+
+Visual kanan adalah peta proses SVG dengan empat kurva, enam simpul tahap
+(Publikasi sampai Pengumuman), garis penghubung, panel informasi mengambang,
+dan animasi garis yang halus. Tombol utama `Lihat Lowongan` memakai sudut
+terpotong; tombol kedua `Pelajari Alur` menggulir ke bagian alur. Transisi ke
+bagian berikutnya memakai garis tipis, label bagian, dan tombol gulir.
+
+Komponen `HeroDotField` dan panel jejak rekrutmen lama dihapus. Baris statistik
+hero diganti ringkasan `Enam tahap / Tiga peran / Satu riwayat` agar fokus tetap
+pada judul dan dua tombol. Di layar kecil, label tahap dipindahkan ke daftar dua
+kolom di bawah visual, animasi latar dan denyut simpul dimatikan, dan gerak
+garis diperlambat.
+
+Verifikasi: **88/88 pemeriksaan hero lolos** pada lebar 375, 768, 1024, dan
+1440 px, ditambah 46/46 pemeriksaan aksesibilitas dan 66/66 pemeriksaan halaman
+publik. Pemeriksaan mencakup overflow, font, komposisi, enam tahap, CTA,
+animasi, reduced motion, fokus keyboard, dan alur gulir. Build produksi lolos.
+
 ## 7. Catatan dan Batasan
 
 - Pengujian memakai server pengembangan Flask dan Vite, bukan konfigurasi
