@@ -117,7 +117,7 @@ export default function ProfilPage() {
       <PageHeader
         title="Profil Saya"
         description="Kelola informasi pribadi, data akademik, dan keamanan akun Anda."
-        breadcrumb={[{ label: 'Dashboard', to: `/${role}` }, { label: 'Profil' }]}
+        breadcrumb={[{ label: 'Beranda', to: `/${role}` }, { label: 'Profil' }]}
       />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -192,7 +192,7 @@ export default function ProfilPage() {
                   label="Email"
                   value={user?.email || ''}
                   disabled
-                  hint="Email digunakan untuk login dan tidak dapat diubah dari halaman ini."
+                  hint="Email digunakan untuk masuk dan tidak dapat diubah dari halaman ini."
                 />
 
                 {role === 'mahasiswa' && (

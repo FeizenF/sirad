@@ -158,7 +158,7 @@ export default function DosenPendaftaranDetailPage() {
         <PageHeader
           title="Detail Pendaftar"
           breadcrumb={[
-            { label: 'Dashboard', to: '/dosen' },
+            { label: 'Beranda', to: '/dosen' },
             { label: 'Tugas Seleksi', to: '/dosen/tugas' },
             { label: 'Detail' },
           ]}
@@ -190,7 +190,7 @@ export default function DosenPendaftaranDetailPage() {
         title="Detail Pendaftar"
         description={`${mahasiswa.nama || 'Mahasiswa'} • ${lowongan.judul || 'Lowongan'}`}
         breadcrumb={[
-          { label: 'Dashboard', to: '/dosen' },
+          { label: 'Beranda', to: '/dosen' },
           { label: 'Tugas Seleksi', to: '/dosen/tugas' },
           { label: 'Detail Pendaftar' },
         ]}

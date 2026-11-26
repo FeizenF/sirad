@@ -79,7 +79,7 @@ export default function LaporanPage() {
       <PageHeader
         title="Laporan Rekrutmen"
         description="Rekap pelaksanaan rekrutmen asisten dosen per lowongan."
-        breadcrumb={[{ label: 'Dashboard', to: '/admin' }, { label: 'Laporan' }]}
+        breadcrumb={[{ label: 'Beranda', to: '/admin' }, { label: 'Laporan' }]}
         actions={
           <>
             <Button variant="secondary" icon={Printer} onClick={() => window.print()}>
@@ -98,7 +98,7 @@ export default function LaporanPage() {
       <div className="print-area">
         <div className="mb-5 flex flex-col gap-2 border-y border-slate-200 py-3 sm:flex-row sm:items-center sm:justify-between no-print">
           <label htmlFor="filter-laporan" className="text-sm font-medium text-slate-700">
-            Filter lowongan
+            Saring lowongan
           </label>
           <select
             id="filter-laporan"

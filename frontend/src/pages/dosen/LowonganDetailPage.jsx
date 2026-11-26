@@ -50,7 +50,7 @@ export default function DosenLowonganDetailPage() {
         <PageHeader
           title="Detail Lowongan"
           breadcrumb={[
-            { label: 'Dashboard', to: '/dosen' },
+            { label: 'Beranda', to: '/dosen' },
             { label: 'Tugas Seleksi', to: '/dosen/tugas' },
             { label: 'Detail' },
           ]}
@@ -73,7 +73,7 @@ export default function DosenLowonganDetailPage() {
         title={lowongan.judul || 'Detail Lowongan'}
         description={`${lowongan.kode_lowongan || '-'} • ${lowongan.program_studi || '-'}`}
         breadcrumb={[
-          { label: 'Dashboard', to: '/dosen' },
+          { label: 'Beranda', to: '/dosen' },
           { label: 'Tugas Seleksi', to: '/dosen/tugas' },
           { label: 'Detail' },
         ]}

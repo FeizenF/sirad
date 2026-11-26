@@ -89,7 +89,7 @@ export default function MahasiswaPage() {
       <PageHeader
         title="Manajemen Mahasiswa"
         description="Kelola akun mahasiswa, data akademik, dan status aktifnya."
-        breadcrumb={[{ label: 'Dashboard', to: '/admin' }, { label: 'Mahasiswa' }]}
+        breadcrumb={[{ label: 'Beranda', to: '/admin' }, { label: 'Mahasiswa' }]}
         actions={
           <Button
             icon={Plus}
@@ -222,7 +222,7 @@ export default function MahasiswaPage() {
             title="Mahasiswa tidak ditemukan"
             description={
               filters.search || filters.program_studi
-                ? 'Tidak ada data yang cocok dengan filter. Coba ubah kata kunci pencarian.'
+                ? 'Tidak ada data yang cocok dengan penyaringan. Coba ubah kata kunci pencarian.'
                 : 'Belum ada akun mahasiswa. Tambahkan akun pertama untuk memulai.'
             }
             action={<Button icon={Plus} onClick={() => { setEditing(null); setModalOpen(true) }}>Tambah Mahasiswa</Button>}
@@ -344,7 +344,7 @@ function MahasiswaFormModal({ open, onClose, mahasiswa, onSaved }) {
       description={
         mahasiswa
           ? `Perbarui data akademik dan status akun ${mahasiswa.nama}.`
-          : 'Akun baru akan langsung dapat digunakan untuk login.'
+          : 'Akun baru akan langsung dapat digunakan untuk masuk.'
       }
       size="lg"
       footer={
@@ -442,7 +442,7 @@ function MahasiswaFormModal({ open, onClose, mahasiswa, onSaved }) {
         {mahasiswa && (
           <Checkbox
             label="Akun aktif"
-            description="Akun nonaktif tidak dapat login ke sistem."
+            description="Akun nonaktif tidak dapat masuk ke sistem."
             checked={Boolean(form.is_active)}
             onChange={setField('is_active')}
           />

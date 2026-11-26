@@ -79,7 +79,7 @@ export default function LowonganDetailPage() {
         <PageHeader
           title="Detail Lowongan"
           breadcrumb={[
-            { label: 'Dashboard', to: '/admin' },
+            { label: 'Beranda', to: '/admin' },
             { label: 'Lowongan', to: '/admin/lowongan' },
             { label: 'Detail' },
           ]}
@@ -190,7 +190,7 @@ export default function LowonganDetailPage() {
         title={lowongan.judul || 'Detail Lowongan'}
         description={`${lowongan.kode_lowongan || '-'} • ${lowongan.program_studi || '-'}`}
         breadcrumb={[
-          { label: 'Dashboard', to: '/admin' },
+          { label: 'Beranda', to: '/admin' },
           { label: 'Lowongan', to: '/admin/lowongan' },
           { label: 'Detail' },
         ]}

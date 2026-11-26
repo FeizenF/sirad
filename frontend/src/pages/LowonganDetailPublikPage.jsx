@@ -171,7 +171,7 @@ export default function LowonganDetailPublikPage() {
                 user ? (
                   <Link to={applyHref} className={`${buttonClasses({ size: 'md' })} mt-4 w-full`}>
                     <ArrowRight className="h-4 w-4" />
-                    {user.role === 'mahasiswa' ? 'Lanjut ke Pendaftaran' : 'Buka Dashboard'}
+                    {user.role === 'mahasiswa' ? 'Lanjut ke Pendaftaran' : 'Buka Ringkasan'}
                   </Link>
                 ) : (
                   <Link

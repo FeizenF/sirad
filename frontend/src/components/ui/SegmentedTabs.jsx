@@ -5,7 +5,7 @@ export default function SegmentedTabs({
   items,
   value,
   onChange,
-  label = 'Filter',
+  label = 'Penyaringan',
   className,
 }) {
   return (

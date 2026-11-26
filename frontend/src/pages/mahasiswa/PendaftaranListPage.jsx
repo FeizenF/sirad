@@ -43,7 +43,7 @@ export default function PendaftaranListPage() {
       <PageHeader
         title="Pendaftaran Saya"
         description="Pantau seluruh pendaftaran lowongan beserta status seleksinya."
-        breadcrumb={[{ label: 'Dashboard', to: '/mahasiswa' }, { label: 'Pendaftaran Saya' }]}
+        breadcrumb={[{ label: 'Beranda', to: '/mahasiswa' }, { label: 'Pendaftaran Saya' }]}
         actions={
           <Link to="/mahasiswa/lowongan" className={buttonClasses({ size: 'sm' })}>
             <FileText className="h-4 w-4" />
@@ -54,7 +54,7 @@ export default function PendaftaranListPage() {
 
       <SegmentedTabs
         className="mb-6"
-        label="Filter status pendaftaran"
+        label="Saring status pendaftaran"
         items={FILTERS}
         value={status}
         onChange={(value) => {
@@ -143,7 +143,7 @@ export default function PendaftaranListPage() {
             title={status ? 'Tidak ada pendaftaran dengan status ini' : 'Belum ada pendaftaran'}
             description={
               status
-                ? 'Coba pilih filter status lain untuk melihat pendaftaran Anda.'
+                ? 'Coba pilih status lain untuk melihat pendaftaran Anda.'
                 : 'Anda belum mendaftar pada lowongan mana pun. Mulai dengan melihat lowongan yang tersedia.'
             }
             action={

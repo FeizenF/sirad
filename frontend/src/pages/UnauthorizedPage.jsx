@@ -21,7 +21,7 @@ export default function UnauthorizedPage() {
           className={`${buttonClasses({ size: 'md' })} mt-6`}
         >
           <ArrowLeft className="h-4 w-4" />
-          {user ? 'Kembali ke Dashboard' : 'Masuk'}
+          {user ? 'Kembali ke Ringkasan' : 'Masuk'}
         </Link>
       </div>
     </div>

@@ -48,7 +48,7 @@ export default function TugasPage() {
       <PageHeader
         title="Tugas Seleksi"
         description="Seluruh lowongan yang ditugaskan kepada Anda beserta progres penilaian calon asisten dosen."
-        breadcrumb={[{ label: 'Dashboard', to: '/dosen' }, { label: 'Tugas Seleksi' }]}
+        breadcrumb={[{ label: 'Beranda', to: '/dosen' }, { label: 'Tugas Seleksi' }]}
       />
 
       <form onSubmit={submitSearch} className="mb-4 flex flex-wrap items-center gap-2">

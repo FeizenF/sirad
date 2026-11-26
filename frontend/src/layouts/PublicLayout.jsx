@@ -216,7 +216,7 @@ export default function PublicLayout() {
           <div className="hidden items-center gap-2 lg:flex">
             {user ? (
               <Link to={`/${user.role}`} className={buttonClasses({ size: 'sm' })}>
-                Dashboard
+                Ringkasan
                 <ArrowRight className="h-4 w-4" />
               </Link>
             ) : (
@@ -269,7 +269,7 @@ export default function PublicLayout() {
                     className={buttonClasses({ size: 'sm' })}
                     onClick={() => setMobileOpen(false)}
                   >
-                    Buka Dashboard
+                    Buka Ringkasan
                   </Link>
                 ) : (
                   <>

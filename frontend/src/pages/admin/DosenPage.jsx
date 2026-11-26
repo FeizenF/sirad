@@ -86,7 +86,7 @@ export default function DosenPage() {
       <PageHeader
         title="Manajemen Dosen"
         description="Kelola akun dosen yang bertugas menilai calon asisten dosen."
-        breadcrumb={[{ label: 'Dashboard', to: '/admin' }, { label: 'Dosen' }]}
+        breadcrumb={[{ label: 'Beranda', to: '/admin' }, { label: 'Dosen' }]}
         actions={
           <Button
             icon={Plus}
@@ -216,7 +216,7 @@ export default function DosenPage() {
             title="Dosen tidak ditemukan"
             description={
               filters.search || filters.program_studi
-                ? 'Tidak ada data yang cocok dengan filter yang dipilih.'
+                ? 'Tidak ada data yang cocok dengan penyaringan yang dipilih.'
                 : 'Belum ada akun dosen. Tambahkan dosen untuk dapat ditugaskan menilai.'
             }
             action={
@@ -398,7 +398,7 @@ function DosenFormModal({ open, onClose, dosen, onSaved }) {
         {dosen && (
           <Checkbox
             label="Akun aktif"
-            description="Akun nonaktif tidak dapat login dan tidak menerima penugasan baru."
+            description="Akun nonaktif tidak dapat masuk dan tidak menerima penugasan baru."
             checked={Boolean(form.is_active)}
             onChange={setField('is_active')}
           />

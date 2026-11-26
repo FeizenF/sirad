@@ -150,7 +150,7 @@ export default function SeleksiPage() {
       <PageHeader
         title="Manajemen Seleksi"
         description="Atur jadwal wawancara dan tahapan seleksi bagi pendaftar yang lolos administrasi."
-        breadcrumb={[{ label: 'Dashboard', to: '/admin' }, { label: 'Seleksi' }]}
+        breadcrumb={[{ label: 'Beranda', to: '/admin' }, { label: 'Seleksi' }]}
         actions={
           <Button icon={Plus} onClick={openCreate}>
             Buat Jadwal Seleksi
@@ -160,7 +160,7 @@ export default function SeleksiPage() {
 
       <SegmentedTabs
         className="mb-6"
-        label="Filter status seleksi"
+        label="Saring status seleksi"
         items={[
           { value: '', label: 'Semua' },
           { value: 'dijadwalkan', label: 'Dijadwalkan' },

@@ -25,7 +25,7 @@ export default function HasilPage() {
       <PageHeader
         title="Hasil Seleksi"
         description="Hasil resmi seleksi asisten dosen yang telah dipublikasikan oleh admin."
-        breadcrumb={[{ label: 'Dashboard', to: '/dosen' }, { label: 'Hasil Seleksi' }]}
+        breadcrumb={[{ label: 'Beranda', to: '/dosen' }, { label: 'Hasil Seleksi' }]}
       />
 
       {daftar.length === 0 ? (

@@ -86,7 +86,7 @@ export default function PendaftaranDetailPage() {
         <PageHeader
           title="Detail Pendaftaran"
           breadcrumb={[
-            { label: 'Dashboard', to: '/admin' },
+            { label: 'Beranda', to: '/admin' },
             { label: 'Pendaftaran', to: '/admin/pendaftaran' },
             { label: 'Detail' },
           ]}
@@ -237,7 +237,7 @@ export default function PendaftaranDetailPage() {
         title="Detail Pendaftaran"
         description={`${mahasiswa.nama || '-'} • ${pendaftaran.lowongan?.judul || '-'}`}
         breadcrumb={[
-          { label: 'Dashboard', to: '/admin' },
+          { label: 'Beranda', to: '/admin' },
           { label: 'Pendaftaran', to: '/admin/pendaftaran' },
           { label: 'Detail' },
         ]}

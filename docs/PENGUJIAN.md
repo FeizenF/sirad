@@ -192,16 +192,22 @@ dan 1440 piksel — total 204 pemeriksaan.
   penilaian, hasil, notifikasi, profil).
 
 Pemeriksaan otomatis mencatat lebar dokumen terhadap lebar viewport dan error
-konsol JavaScript. Hasil: **204/204 pemeriksaan tanpa overflow horizontal dan
-tanpa error konsol**. Alur interaktif juga diuji di browser: login admin,
-pencarian dan reset filter, buka/tutup modal, navigasi ke detail pendaftaran,
-tabel dapat digeser horizontal pada layar 375 px, serta logout kembali ke
-halaman login. Overlay header (notifikasi, menu profil, dan drawer sidebar)
-diverifikasi berada di dalam viewport pada lebar 320/375/430 px.
+konsol JavaScript. Audit dijalankan terhadap hasil build produksi yang
+disajikan Vite preview, dengan ID pendaftaran uji yang benar-benar ada di
+database. Hasil: **204/204 pemeriksaan tanpa overflow horizontal dan tanpa
+error konsol**. Alur interaktif juga diuji di browser: login admin, pencarian
+dan reset filter, buka/tutup modal, navigasi ke detail pendaftaran, tabel
+dapat digeser horizontal pada layar 375 px, serta logout kembali ke halaman
+login. Overlay header (notifikasi, menu profil, dan drawer sidebar) diverifikasi
+berada di dalam viewport pada lebar 320/375/430 px.
 
-Pemeriksaan target sentuh juga dijalankan pada 34 rute di lebar 375 px.
-Seluruh tombol, tautan, dan kontrol input memiliki tinggi minimal 32 px atau
-lebar minimal 200 px: **34/34 rute lolos**. Tidak ada teks di bawah 11 px.
+Pemeriksaan target sentuh dan tipografi dijalankan pada 10 rute representatif
+di lebar 320, 375, dan 430 px — total 30 pemeriksaan. Seluruh tombol, tautan,
+dan kontrol memiliki tinggi serta lebar minimal 44 px, dan tidak ada teks di
+bawah 12 px: **30/30 lolos**. Pemeriksaan DOM lanjutan pada 7 rute detail dan
+dashboard di lebar 320/375 px juga lolos tanpa teks kecil atau target sentuh
+kecil. Mode `prefers-reduced-motion: reduce` diverifikasi terpisah: delapan kata
+hero tetap terlihat, kanvas tidak melukis titik, dan tidak ada pin ScrollTrigger.
 
 Verifikasi antarmuka bersifat berbasis DOM, metrik layout, dan interaksi
 browser. Screenshot dihasilkan sebagai artefak pendamping, tetapi tidak
@@ -216,8 +222,16 @@ Redesain memakai tipografi Inter variable dengan `font-feature-settings:
 "ss01", "cv11"`, skala teks yang rapat, permukaan bersuda tajam, garis tipis,
 serta warna SI RAD (navy, biru, netral terang, dan status hijau/amber/merah).
 Komponen bersama disederhanakan: metrik tampil sebagai satu panel terbagi,
-filter memakai tab garis bawah, tabel tetap dapat digeser horizontal, dan
-notifikasi memakai penanda garis tepi bukan kotak ikon berwarna.
+filter memakai tab garis bawah, tabel berubah menjadi daftar kartu pada layar
+kecil, dan notifikasi memakai penanda garis tepi bukan kotak ikon berwarna.
+Status tidak hanya memakai warna: setiap badge menyertakan teks status.
+
+Halaman landing memakai hero editorial dengan judul per kata, panel jejak
+rekrutmen enam tahap, latar titik halus, dan satu frasa aksen biru. Animasi
+GSAP/ScrollTrigger dipakai untuk reveal dan alur, Lenis hanya di halaman
+landing. Untuk `prefers-reduced-motion`, kanvas dan pin dimatikan serta
+konten tetap tampil tanpa animasi. Seluruh animasi dibersihkan saat komponen
+unmount; konten juga tetap terbaca bila JavaScript tidak berjalan.
 
 Dashboard dibedakan menurut peran:
 
@@ -229,7 +243,13 @@ Dashboard dibedakan menurut peran:
   terbaru dari `dosenService.penilaian`, dan penugasan lowongan.
 
 Seluruh angka dan daftar berasal dari API. Tidak ada data tiruan atau nilai
-hardcoded pada antarmuka.
+hardcoded pada antarmuka. Statistik bernilai nol disembunyikan dan diganti
+pesan keadaan kosong yang ramah. Endpoint jadwal terdekat belum tersedia untuk
+dashboard mahasiswa dan dosen; panel jadwal menampilkan placeholder dari data
+API bila ada, atau pesan "Belum ada jadwal ... yang diumumkan" bila tidak ada.
+Rute detail pendaftaran pada audit memakai ID uji yang valid; ID yang tidak
+ada menghasilkan 404 API yang ditampilkan sebagai keadaan error, bukan cacat
+layout.
 
 ## 7. Catatan dan Batasan
 

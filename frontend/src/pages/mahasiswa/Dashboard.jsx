@@ -76,7 +76,7 @@ export default function MahasiswaDashboard() {
     [],
   )
 
-  if (loading) return <PageLoader label="Memuat dashboard mahasiswa..." />
+  if (loading) return <PageLoader label="Memuat ringkasan mahasiswa..." />
   if (error) return <ErrorState message={error.message} onRetry={reload} />
 
   const ringkasan = data?.ringkasan || {}
@@ -89,7 +89,7 @@ export default function MahasiswaDashboard() {
   return (
     <div>
       <DashboardHero
-        eyebrow="Dashboard Mahasiswa"
+        eyebrow="Ringkasan Mahasiswa"
         title={`Selamat datang, ${user?.nama?.split(' ')[0] || 'Mahasiswa'}`}
         description="Lihat status lamaran terbaru Anda, cek tahap seleksi berikutnya, dan temukan lowongan yang masih dibuka."
       >

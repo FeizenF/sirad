@@ -94,7 +94,7 @@ export default function NotifikasiPage() {
         title="Notifikasi"
         description="Pantau informasi terbaru terkait pendaftaran, seleksi, dan hasil rekrutmen."
         breadcrumb={[
-          { label: 'Dashboard', to: `/${role}` },
+          { label: 'Beranda', to: `/${role}` },
           { label: 'Notifikasi' },
         ]}
         actions={
@@ -108,7 +108,7 @@ export default function NotifikasiPage() {
 
       <SegmentedTabs
         className="mb-6"
-        label="Filter notifikasi"
+        label="Saring notifikasi"
         items={[
           { value: 'all', label: `Semua (${items.length})` },
           { value: 'unread', label: `Belum dibaca (${unread})` },

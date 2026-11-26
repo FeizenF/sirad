@@ -73,7 +73,7 @@ export default function LowonganPublikPage() {
           }
         />
         <Select
-          aria-label="Filter program studi"
+          aria-label="Saring program studi"
           value={filters.program_studi}
           onChange={(event) =>
             setFilters((current) => ({ ...current, program_studi: event.target.value }))
@@ -81,7 +81,7 @@ export default function LowonganPublikPage() {
           options={prodiOptions}
         />
         <Select
-          aria-label="Filter status lowongan"
+          aria-label="Saring status lowongan"
           value={filters.status}
           onChange={(event) =>
             setFilters((current) => ({ ...current, status: event.target.value }))
@@ -93,7 +93,7 @@ export default function LowonganPublikPage() {
             Filter
           </Button>
           {(applied.search || applied.program_studi || applied.status) && (
-            <Button type="button" variant="secondary" size="icon" onClick={reset} aria-label="Reset filter">
+            <Button type="button" variant="secondary" size="icon" onClick={reset} aria-label="Hapus penyaringan">
               <X className="h-4 w-4" />
             </Button>
           )}
@@ -137,13 +137,13 @@ export default function LowonganPublikPage() {
             title="Lowongan tidak ditemukan"
             description={
               applied.search || applied.program_studi || applied.status
-                ? 'Coba ubah kata kunci atau filter pencarian Anda.'
+                ? 'Coba ubah kata kunci atau penyaringan pencarian Anda.'
                 : 'Belum ada lowongan yang dipublikasikan saat ini.'
             }
             action={
               (applied.search || applied.program_studi || applied.status) && (
                 <Button variant="secondary" onClick={reset}>
-                  Reset filter
+                  Hapus penyaringan
                 </Button>
               )
             }

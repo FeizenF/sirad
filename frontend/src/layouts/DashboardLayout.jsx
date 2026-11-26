@@ -50,7 +50,7 @@ const ICONS = {
 const MENUS = {
   mahasiswa: [
     { section: 'Menu Utama', items: [
-      { label: 'Dashboard', to: '/mahasiswa', end: true, icon: 'dashboard' },
+      { label: 'Beranda', to: '/mahasiswa', end: true, icon: 'dashboard' },
       { label: 'Lowongan', to: '/mahasiswa/lowongan', icon: 'lowongan' },
       { label: 'Pendaftaran Saya', to: '/mahasiswa/pendaftaran', icon: 'pendaftaran' },
       { label: 'Hasil Seleksi', to: '/mahasiswa/hasil', icon: 'hasil' },
@@ -62,7 +62,7 @@ const MENUS = {
   ],
   admin: [
     { section: 'Menu Utama', items: [
-      { label: 'Dashboard', to: '/admin', end: true, icon: 'dashboard' },
+      { label: 'Beranda', to: '/admin', end: true, icon: 'dashboard' },
       { label: 'Lowongan', to: '/admin/lowongan', icon: 'lowongan' },
       { label: 'Pendaftaran', to: '/admin/pendaftaran', icon: 'pendaftaran' },
       { label: 'Seleksi', to: '/admin/seleksi', icon: 'seleksi' },
@@ -81,7 +81,7 @@ const MENUS = {
   ],
   dosen: [
     { section: 'Menu Utama', items: [
-      { label: 'Dashboard', to: '/dosen', end: true, icon: 'dashboard' },
+      { label: 'Beranda', to: '/dosen', end: true, icon: 'dashboard' },
       { label: 'Tugas Seleksi', to: '/dosen/tugas', icon: 'tugas' },
       { label: 'Riwayat Penilaian', to: '/dosen/penilaian', icon: 'penilaian' },
       { label: 'Hasil Seleksi', to: '/dosen/hasil', icon: 'hasil' },
@@ -102,7 +102,7 @@ function currentTitle(pathname, menu) {
   const exact = items.find((item) => item.to === pathname)
   if (exact) return exact.label
   const sorted = [...items].sort((a, b) => b.to.length - a.to.length)
-  return sorted.find((item) => pathname.startsWith(`${item.to}/`))?.label || 'Dashboard'
+  return sorted.find((item) => pathname.startsWith(`${item.to}/`))?.label || 'Beranda'
 }
 
 function SidebarLink({ item, onNavigate, collapsed }) {

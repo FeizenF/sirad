@@ -119,12 +119,12 @@ const PERAN = [
 ]
 
 const FITUR = [
-  { title: 'Dashboard sesuai peran', text: 'Ringkasan kerja disusun berdasarkan tugas masing-masing peran.', icon: LayoutDashboard },
+  { title: 'Ringkasan sesuai peran', text: 'Ringkasan kerja disusun berdasarkan tugas masing-masing peran.', icon: LayoutDashboard },
   { title: 'Akses berjenjang', text: 'JWT dan pembatasan peran menjaga data tetap pada tempatnya.', icon: LockKeyhole },
   { title: 'Berkas privat', text: 'Dokumen pendukung disimpan di lokasi yang tidak dapat diakses publik.', icon: ShieldCheck },
   { title: 'Notifikasi status', text: 'Pendaftar menerima kabar saat berkas diverifikasi atau hasil diumumkan.', icon: BellRing },
   { title: 'Penilaian terstruktur', text: 'Nilai akademik, teknis, komunikasi, dan sikap dirangkum dalam rekomendasi.', icon: ClipboardCheck },
-  { title: 'Pencarian dan laporan', text: 'Filter, halaman, dan ekspor membantu admin meninjau pendaftar.', icon: Search },
+  { title: 'Pencarian dan laporan', text: 'Penyaringan, halaman, dan ekspor membantu admin meninjau pendaftar.', icon: Search },
 ]
 
 const FAQ = [
@@ -134,7 +134,7 @@ const FAQ = [
   },
   {
     question: 'Dokumen apa saja yang perlu disiapkan?',
-    answer: 'Siapkan berkas yang diminta pada detail lowongan, lalu unggah melalui dashboard mahasiswa.',
+    answer: 'Siapkan berkas yang diminta pada detail lowongan, lalu unggah melalui halaman mahasiswa.',
   },
   {
     question: 'Kapan hasil seleksi dapat dilihat?',
@@ -142,7 +142,7 @@ const FAQ = [
   },
   {
     question: 'Bagaimana jika jadwal seleksi berubah?',
-    answer: 'Jadwal terbaru akan diperbarui admin dan dapat dilihat pada dashboard mahasiswa serta notifikasi.',
+    answer: 'Jadwal terbaru akan diperbarui admin dan dapat dilihat pada halaman mahasiswa serta notifikasi.',
   },
   {
     question: 'Bisakah pendaftaran dibatalkan?',
@@ -304,7 +304,7 @@ export default function LandingPage() {
                   className={buttonClasses({ size: 'lg' })}
                 >
                   <LayoutDashboard className="h-4 w-4" />
-                  Buka Dashboard
+                  Buka Ringkasan
                 </Link>
               ) : (
                 <>
@@ -377,7 +377,7 @@ export default function LandingPage() {
           <SectionIntro
             eyebrow="Alur rekrutmen"
             title="Enam tahap, satu riwayat yang terus diperbarui."
-            text="Setiap tahap memiliki status jelas dan dapat dipantau melalui dashboard masing-masing pengguna."
+            text="Setiap tahap memiliki status jelas dan dapat dipantau melalui halaman masing-masing pengguna."
           />
           <div
             data-pin-flow
@@ -550,7 +550,7 @@ export default function LandingPage() {
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-200">
               Lengkapi profil akademik, pilih lowongan yang sesuai, dan unggah dokumen persyaratan.
-              Perkembangan seleksi dapat dipantau dari satu dashboard.
+              Perkembangan seleksi dapat dipantau dari satu halaman ringkasan.
             </p>
           </div>
           <div data-reveal className="flex flex-col gap-3 sm:flex-row lg:justify-end">
@@ -558,7 +558,7 @@ export default function LandingPage() {
               to={user ? `/${user.role}` : '/register'}
               className={buttonClasses({ variant: 'onNavy', size: 'lg' })}
             >
-              {user ? 'Buka Dashboard' : 'Daftar Sekarang'}
+              {user ? 'Buka Ringkasan' : 'Daftar Sekarang'}
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link to="/lowongan" className={buttonClasses({ variant: 'onNavy-ghost', size: 'lg' })}>

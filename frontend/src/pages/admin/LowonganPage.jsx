@@ -90,7 +90,7 @@ export default function LowonganPage() {
       <PageHeader
         title="Manajemen Lowongan"
         description="Publikasikan lowongan asisten dosen, kelola persyaratan, dan tugaskan dosen penilai."
-        breadcrumb={[{ label: 'Dashboard', to: '/admin' }, { label: 'Lowongan' }]}
+        breadcrumb={[{ label: 'Beranda', to: '/admin' }, { label: 'Lowongan' }]}
         actions={
           <Button
             icon={Plus}
@@ -243,7 +243,7 @@ export default function LowonganPage() {
             title="Lowongan tidak ditemukan"
             description={
               filters.search || filters.status
-                ? 'Tidak ada lowongan yang cocok dengan filter. Ubah filter untuk melihat data lain.'
+                ? 'Tidak ada lowongan yang cocok dengan penyaringan. Ubah penyaringan untuk melihat data lain.'
                 : 'Belum ada lowongan. Buat lowongan pertama untuk membuka pendaftaran.'
             }
             action={

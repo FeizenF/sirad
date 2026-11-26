@@ -73,7 +73,7 @@ export default function PendaftaranPage() {
       <PageHeader
         title="Pendaftaran Mahasiswa"
         description="Verifikasi berkas, pantau status, dan kelola hasil seleksi setiap pendaftar."
-        breadcrumb={[{ label: 'Dashboard', to: '/admin' }, { label: 'Pendaftaran' }]}
+        breadcrumb={[{ label: 'Beranda', to: '/admin' }, { label: 'Pendaftaran' }]}
         actions={
           <Link to="/admin/seleksi" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
             <ClipboardCheck className="h-4 w-4" />
@@ -217,7 +217,7 @@ export default function PendaftaranPage() {
             title="Pendaftaran tidak ditemukan"
             description={
               filters.search || filters.status || filters.lowongan_id
-                ? 'Tidak ada pendaftaran yang cocok dengan filter. Coba ubah kriteria pencarian.'
+                ? 'Tidak ada pendaftaran yang cocok dengan penyaringan. Coba ubah kriteria pencarian.'
                 : 'Belum ada mahasiswa yang mendaftar pada lowongan mana pun.'
             }
           />

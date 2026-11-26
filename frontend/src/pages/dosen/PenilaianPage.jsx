@@ -38,7 +38,7 @@ export default function PenilaianPage() {
       <PageHeader
         title="Riwayat Penilaian"
         description="Seluruh penilaian yang pernah Anda berikan beserta rekomendasinya."
-        breadcrumb={[{ label: 'Dashboard', to: '/dosen' }, { label: 'Riwayat Penilaian' }]}
+        breadcrumb={[{ label: 'Beranda', to: '/dosen' }, { label: 'Riwayat Penilaian' }]}
       />
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -49,7 +49,7 @@ export default function PenilaianPage() {
             setPage(1)
           }}
           className="field-input h-10 w-full max-w-sm"
-          aria-label="Filter lowongan"
+          aria-label="Saring lowongan"
         >
           <option value="">Semua lowongan</option>
           {lowonganOptions.map((item) => (

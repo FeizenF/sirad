@@ -119,7 +119,7 @@ export default function UsersPage() {
       <PageHeader
         title="Akun Pengguna"
         description="Kelola status aktif seluruh akun dan reset password pengguna."
-        breadcrumb={[{ label: 'Dashboard', to: '/admin' }, { label: 'Akun Pengguna' }]}
+        breadcrumb={[{ label: 'Beranda', to: '/admin' }, { label: 'Akun Pengguna' }]}
       />
 
       <FilterBar columns={3} onSubmit={applyFilter}>
@@ -239,7 +239,7 @@ export default function UsersPage() {
           <EmptyState
             icon={Users}
             title="Pengguna tidak ditemukan"
-            description="Tidak ada akun yang cocok dengan filter yang dipilih."
+            description="Tidak ada akun yang cocok dengan penyaringan yang dipilih."
           />
         </Card>
       )}

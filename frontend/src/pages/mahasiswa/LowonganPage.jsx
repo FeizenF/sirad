@@ -54,7 +54,7 @@ export default function MahasiswaLowonganPage() {
       <PageHeader
         title="Lowongan Tersedia"
         description="Pilih lowongan yang sesuai dengan program studi dan minat Anda. Baca persyaratan dengan teliti sebelum mendaftar."
-        breadcrumb={[{ label: 'Dashboard', to: '/mahasiswa' }, { label: 'Lowongan' }]}
+        breadcrumb={[{ label: 'Beranda', to: '/mahasiswa' }, { label: 'Lowongan' }]}
       />
 
       <FilterBar columns={3} onSubmit={submit}>
@@ -68,7 +68,7 @@ export default function MahasiswaLowonganPage() {
           }
         />
         <Select
-          aria-label="Filter program studi"
+          aria-label="Saring program studi"
           value={filters.program_studi}
           onChange={(event) =>
             setFilters((current) => ({ ...current, program_studi: event.target.value }))
@@ -80,7 +80,7 @@ export default function MahasiswaLowonganPage() {
             Filter
           </Button>
           {(applied.search || applied.program_studi) && (
-            <Button type="button" variant="secondary" size="icon" onClick={reset} aria-label="Reset filter">
+            <Button type="button" variant="secondary" size="icon" onClick={reset} aria-label="Hapus penyaringan">
               <X className="h-4 w-4" />
             </Button>
           )}
@@ -163,13 +163,13 @@ export default function MahasiswaLowonganPage() {
             title="Belum ada lowongan tersedia"
             description={
               applied.search || applied.program_studi
-                ? 'Tidak ada lowongan yang cocok dengan filter Anda. Coba reset filter.'
+                ? 'Tidak ada lowongan yang cocok dengan penyaringan Anda. Coba hapus penyaringan.'
                 : 'Saat ini belum ada lowongan dengan periode pendaftaran aktif.'
             }
             action={
               (applied.search || applied.program_studi) && (
                 <Button variant="secondary" onClick={reset}>
-                  Reset filter
+                  Hapus penyaringan
                 </Button>
               )
             }

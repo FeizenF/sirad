@@ -72,7 +72,7 @@ export default function MahasiswaLowonganDetailPage() {
         title={lowongan.judul}
         description={`${lowongan.kode_lowongan} • ${lowongan.program_studi}`}
         breadcrumb={[
-          { label: 'Dashboard', to: '/mahasiswa' },
+          { label: 'Beranda', to: '/mahasiswa' },
           { label: 'Lowongan', to: '/mahasiswa/lowongan' },
           { label: lowongan.kode_lowongan },
         ]}

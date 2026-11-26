@@ -52,7 +52,7 @@ export default function LoginPage() {
     setSubmitting(true)
     try {
       const res = await login(form)
-      toast.success(`Selamat datang, ${res.data.user.nama}.`, 'Login berhasil')
+      toast.success(`Selamat datang, ${res.data.user.nama}.`, 'Masuk berhasil')
       const from = location.state?.from?.pathname
       const target =
         res.data.user.role === 'mahasiswa' && from?.startsWith('/mahasiswa')
@@ -61,7 +61,7 @@ export default function LoginPage() {
       navigate(target, { replace: true })
     } catch (err) {
       setError(
-        err.response?.data?.message || 'Login gagal. Periksa email dan password Anda.',
+        err.response?.data?.message || 'Masuk gagal. Periksa email dan password Anda.',
       )
     } finally {
       setSubmitting(false)
@@ -78,7 +78,7 @@ export default function LoginPage() {
         {
           icon: Users,
           title: 'Tiga peran terintegrasi',
-          text: 'Mahasiswa, admin, dan dosen memiliki dashboard serta hak akses masing-masing.',
+          text: 'Mahasiswa, admin, dan dosen memiliki halaman ringkasan serta hak akses masing-masing.',
         },
         {
           icon: ShieldCheck,

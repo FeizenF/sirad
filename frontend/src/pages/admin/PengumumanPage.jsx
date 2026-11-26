@@ -153,7 +153,7 @@ export default function PengumumanPage() {
       <PageHeader
         title="Manajemen Pengumuman"
         description="Buat dan publikasikan pengumuman hasil seleksi. Hasil akhir hanya terlihat mahasiswa setelah pengumuman dipublikasikan."
-        breadcrumb={[{ label: 'Dashboard', to: '/admin' }, { label: 'Pengumuman' }]}
+        breadcrumb={[{ label: 'Beranda', to: '/admin' }, { label: 'Pengumuman' }]}
         actions={
           <Button icon={Plus} onClick={openCreate} disabled={lowonganOptions.length === 0}>
             Buat Pengumuman
