@@ -23,12 +23,12 @@ const VARIANTS = {
 }
 
 const SIZES = {
-  xs: 'h-8 px-3 text-xs',
-  sm: 'h-9 px-3.5 text-sm',
-  md: 'h-10 px-4 text-sm',
-  lg: 'h-11 px-5 text-sm',
-  icon: 'h-10 w-10',
-  'icon-sm': 'h-9 w-9',
+  xs: 'h-11 px-3 text-xs',
+  sm: 'h-11 px-3.5 text-sm',
+  md: 'h-11 px-4 text-sm',
+  lg: 'h-12 px-5 text-sm',
+  icon: 'h-11 w-11',
+  'icon-sm': 'h-11 w-11',
 }
 
 export function buttonClasses({ variant = 'primary', size = 'md', className = '' } = {}) {

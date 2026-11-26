@@ -25,7 +25,7 @@ export default {
         },
       },
       fontSize: {
-        '2xs': ['0.6875rem', { lineHeight: '1rem' }],
+        '2xs': ['0.75rem', { lineHeight: '1rem' }],
       },
       maxWidth: {
         content: '80rem',
@@ -42,6 +42,14 @@ export default {
           'Helvetica Neue',
           'Arial',
           'sans-serif',
+        ],
+        mono: [
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'Monaco',
+          'Consolas',
+          'monospace',
         ],
       },
       boxShadow: {

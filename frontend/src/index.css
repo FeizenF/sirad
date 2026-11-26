@@ -3,6 +3,20 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --color-navy: #172554;
+    --color-blue: #2563eb;
+    --color-paper: #f7f6f2;
+    --color-ink: #0f172a;
+    --color-muted: #64748b;
+    --color-line: #e2e8f0;
+    --font-ui: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --radius-card: 8px;
+    --space-section: clamp(4rem, 8vw, 7rem);
+    --touch-min: 44px;
+  }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
@@ -159,17 +173,165 @@
     @apply rounded-full bg-slate-300;
   }
 
-  /* Public-page reveal: section-level, never per word or control. */
+  /* Public-page reveal: section-level, never per word or control. Default
+     state stays visible so content is readable without JavaScript. */
   .reveal {
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .reveal.is-visible {
     opacity: 1;
     transform: none;
+  }
+
+  /* Editorial shell ---------------------------------------------------- */
+  .page-section {
+    @apply mx-auto w-full max-w-content px-4 sm:px-6 lg:px-8;
+    padding-block: var(--space-section);
+  }
+
+  .eyebrow-mono {
+    font-family: var(--font-mono);
+    @apply text-2xs font-medium uppercase tracking-[0.16em];
+  }
+
+  .rule-accent {
+    @apply h-px w-10 bg-brand-600;
+  }
+
+  /* Hero trace panel --------------------------------------------------- */
+  .trace-panel {
+    @apply relative overflow-hidden border border-white/10 bg-navy-800 p-5 sm:p-6;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.04);
+  }
+
+  .trace-corner {
+    @apply pointer-events-none absolute h-4 w-4 border-white/40;
+  }
+
+  .trace-corner-tl {
+    @apply left-3 top-3 border-l border-t;
+  }
+
+  .trace-corner-tr {
+    @apply right-3 top-3 border-r border-t;
+  }
+
+  .trace-corner-bl {
+    @apply bottom-3 left-3 border-b border-l;
+  }
+
+  .trace-corner-br {
+    @apply bottom-3 right-3 border-b border-r;
+  }
+
+  .trace-node {
+    @apply flex min-h-11 items-center gap-3 border border-white/10 bg-white/5 px-3 py-2.5 transition-colors duration-300;
+  }
+
+  .trace-node-active {
+    @apply border-brand-400/70 bg-brand-500/15;
+  }
+
+  .trace-index {
+    @apply w-7 shrink-0 font-mono text-2xs font-medium text-brand-300;
+  }
+
+  .trace-connector {
+    @apply ml-[22px] h-3 w-px bg-white/15;
+  }
+
+  .word-reveal {
+    display: inline-block;
+    will-change: transform, opacity;
+  }
+
+  .reduced-motion .word-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Stepper ------------------------------------------------------------ */
+  .stepper {
+    @apply grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-3;
+  }
+
+  .stepper-item {
+    @apply flex min-w-0 items-start gap-3 border-l border-slate-200 pl-3;
+  }
+
+  .stepper-marker {
+    @apply mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white font-mono text-2xs font-semibold text-slate-500;
+  }
+
+  .stepper-item-done {
+    @apply border-emerald-300;
+  }
+
+  .stepper-item-done .stepper-marker {
+    @apply border-emerald-600 bg-emerald-600 text-white;
+  }
+
+  .stepper-item-active {
+    @apply border-brand-500;
+  }
+
+  .stepper-item-active .stepper-marker {
+    @apply border-brand-600 bg-brand-600 text-white;
+  }
+
+  .stepper-label {
+    @apply min-w-0 text-sm text-slate-600;
+  }
+
+  /* Status and feedback ------------------------------------------------ */
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium;
+  }
+
+  .status-dot {
+    @apply h-1.5 w-1.5 rounded-full bg-current;
+  }
+
+  .status-neutral {
+    @apply border-slate-200 bg-slate-50 text-slate-600;
+  }
+
+  .status-success {
+    @apply border-emerald-200 bg-emerald-50 text-emerald-700;
+  }
+
+  .status-warning {
+    @apply border-amber-200 bg-amber-50 text-amber-700;
+  }
+
+  .status-danger {
+    @apply border-red-200 bg-red-50 text-red-700;
+  }
+
+  .status-info {
+    @apply border-brand-200 bg-brand-50 text-brand-700;
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-slate-200;
+  }
+
+  .error-state {
+    @apply flex items-start gap-3 border border-red-200 bg-red-50/60 p-4 text-sm text-red-700;
+  }
+
+  .error-state-icon {
+    @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600;
+  }
+
+  .mobile-card-list {
+    @apply divide-y divide-slate-100 sm:hidden;
+  }
+
+  .mobile-card-list-item {
+    @apply flex min-h-11 flex-col gap-2 px-4 py-3;
+  }
+
+  .touch-target {
+    min-height: var(--touch-min);
+    min-width: var(--touch-min);
   }
 }
 

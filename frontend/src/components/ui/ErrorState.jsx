@@ -1,34 +1,25 @@
-import { AlertTriangle, RefreshCw } from 'lucide-react'
-import { cn } from '../../utils/format'
+import { AlertTriangle } from 'lucide-react'
+import Button from './Button'
 
 export default function ErrorState({
-  title = 'Gagal memuat data',
-  message = 'Terjadi kesalahan saat menghubungi server.',
+  message = 'Data belum dapat dimuat.',
   onRetry,
-  className,
+  className = '',
 }) {
   return (
-    <div
-      className={cn(
-        'flex flex-col items-center justify-center rounded-lg border border-red-100 bg-red-50/50 px-6 py-12 text-center',
-        className,
-      )}
-    >
-      <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-red-100 text-red-600">
-        <AlertTriangle className="h-6 w-6" />
+    <div className={`error-state ${className}`} role="alert">
+      <span className="error-state-icon" aria-hidden="true">
+        <AlertTriangle size={18} />
+      </span>
+      <div>
+        <p className="font-medium text-slate-800">Gagal memuat data</p>
+        <p className="mt-1 text-sm text-slate-500">{message}</p>
+        {onRetry && (
+          <Button variant="secondary" size="sm" className="mt-4" onClick={onRetry}>
+            Coba lagi
+          </Button>
+        )}
       </div>
-      <h3 className="mt-4 text-base font-semibold text-slate-900">{title}</h3>
-      <p className="mt-1 max-w-md text-sm leading-relaxed text-slate-600">{message}</p>
-      {onRetry && (
-        <button
-          type="button"
-          onClick={() => onRetry()}
-          className="mt-5 inline-flex items-center gap-2 rounded-md border border-red-200 bg-white px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-50"
-        >
-          <RefreshCw className="h-4 w-4" />
-          Coba lagi
-        </button>
-      )}
     </div>
   )
 }
