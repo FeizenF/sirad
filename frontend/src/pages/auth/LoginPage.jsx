@@ -7,13 +7,11 @@ import AuthLayout from '../../layouts/AuthLayout'
 import Button from '../../components/ui/Button'
 import { Input, PasswordInput } from '../../components/ui/Input'
 
-const DEMO_ACCOUNTS = import.meta.env.DEV
-  ? [
-      { role: 'Mahasiswa', email: 'mahasiswa@kampus.ac.id', password: 'Mhs123!' },
-      { role: 'Dosen', email: 'budi@kampus.ac.id', password: 'Dosen123!' },
-      { role: 'Admin', email: 'admin@kampus.ac.id', password: 'Admin123!' },
-    ]
-  : []
+const DEMO_ACCOUNTS = [
+  { role: 'Mahasiswa', email: 'mahasiswa@kampus.ac.id', password: 'Mhs123!' },
+  { role: 'Dosen', email: 'budi@kampus.ac.id', password: 'Dosen123!' },
+  { role: 'Admin', email: 'admin@kampus.ac.id', password: 'Admin123!' },
+]
 
 export default function LoginPage() {
   const { user, loading, login } = useAuth()
@@ -130,7 +128,7 @@ export default function LoginPage() {
         </Link>
       </p>
 
-      {import.meta.env.DEV && DEMO_ACCOUNTS.length > 0 && (
+      {DEMO_ACCOUNTS.length > 0 && (
         <div className="mt-8 border-t border-slate-200 pt-5">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-brand-600" />
