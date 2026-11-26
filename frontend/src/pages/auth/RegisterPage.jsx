@@ -30,6 +30,19 @@ const PROGRAM_STUDI = [
   'Statistika',
 ]
 
+const FAKULTAS_PROGRAM = {
+  Informatika: 'Fakultas Teknik',
+  'Sistem Informasi': 'Fakultas Teknik',
+  'Teknik Komputer': 'Fakultas Teknik',
+  'Teknik Elektro': 'Fakultas Teknik',
+  Manajemen: 'Fakultas Ekonomi dan Bisnis',
+  Akuntansi: 'Fakultas Ekonomi dan Bisnis',
+  'Ilmu Komunikasi': 'Fakultas Ilmu Sosial',
+  'Pendidikan Bahasa Inggris': 'Fakultas Pendidikan',
+  Matematika: 'Fakultas Matematika dan Ilmu Pengetahuan Alam',
+  Statistika: 'Fakultas Matematika dan Ilmu Pengetahuan Alam',
+}
+
 const initialForm = {
   nama: '',
   email: '',
@@ -56,7 +69,12 @@ export default function RegisterPage() {
   if (!loading && user) return <Navigate to={`/${user.role}`} replace />
 
   const setField = (field) => (event) => {
-    setForm((current) => ({ ...current, [field]: event.target.value }))
+    const value = event.target.value
+    setForm((current) => ({
+      ...current,
+      [field]: value,
+      ...(field === 'program_studi' ? { fakultas: FAKULTAS_PROGRAM[value] || '' } : {}),
+    }))
     setErrors((current) => ({ ...current, [field]: undefined }))
   }
 
@@ -145,7 +163,12 @@ export default function RegisterPage() {
         </div>
 
         <form onSubmit={submit} className="mt-6 space-y-5" noValidate>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <fieldset>
+            <legend className="flex items-center gap-3 border-b border-slate-200 pb-3">
+              <span className="font-mono text-2xs text-brand-600">01</span>
+              <span className="text-sm font-semibold text-slate-800">Akun</span>
+            </legend>
+            <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
             <Input
               label="Nama lengkap"
               icon={UserRound}
@@ -184,7 +207,7 @@ export default function RegisterPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword((value) => !value)}
-                className="mt-1 inline-flex min-h-8 items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-900"
+                className="mt-1 inline-flex min-h-11 items-center gap-2 text-xs font-medium text-slate-600 hover:text-slate-900"
               >
                 {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                 {showPassword ? 'Sembunyikan' : 'Tampilkan'} password
@@ -200,10 +223,15 @@ export default function RegisterPage() {
               autoComplete="new-password"
               required
             />
-          </div>
+            </div>
+          </fieldset>
 
-          <div className="border-t border-slate-200 pt-5">
-            <p className="mb-4 text-sm font-semibold text-slate-800">Data Akademik</p>
+          <fieldset>
+            <legend className="flex items-center gap-3 border-b border-slate-200 pb-3">
+              <span className="font-mono text-2xs text-brand-600">02</span>
+              <span className="text-sm font-semibold text-slate-800">Data Akademik</span>
+            </legend>
+            <div className="pt-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Input
                 label="NIM"
@@ -230,6 +258,7 @@ export default function RegisterPage() {
                 onChange={setField('fakultas')}
                 error={errors.fakultas}
                 placeholder="Fakultas Teknik"
+                hint="Diisi otomatis dari program studi; boleh diubah jika perlu."
               />
               <Input
                 label="Semester"
@@ -274,12 +303,13 @@ export default function RegisterPage() {
               className="mt-4"
               wrapperClassName="mt-4"
             />
-          </div>
+            </div>
+          </fieldset>
 
           <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-slate-500">
               Sudah punya akun?{' '}
-              <Link to="/login" className="inline-flex min-h-8 items-center font-semibold text-brand-600 hover:underline">
+              <Link to="/login" className="inline-flex min-h-11 items-center font-semibold text-brand-600 hover:underline">
                 Masuk di sini
               </Link>
             </p>

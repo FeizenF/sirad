@@ -19,6 +19,10 @@ export default function AuthLayout({
   return (
     <div className={cn('flex min-h-screen bg-white', className)}>
       <div className="relative hidden w-[42%] flex-col justify-between border-r border-slate-200 bg-navy-800 px-10 py-10 text-white lg:flex xl:px-14">
+        <span className="pointer-events-none absolute left-6 top-6 h-4 w-4 border-l border-t border-white/30" aria-hidden="true" />
+        <span className="pointer-events-none absolute right-6 top-6 h-4 w-4 border-r border-t border-white/30" aria-hidden="true" />
+        <span className="pointer-events-none absolute bottom-6 left-6 h-4 w-4 border-b border-l border-white/30" aria-hidden="true" />
+        <span className="pointer-events-none absolute bottom-6 right-6 h-4 w-4 border-b border-r border-white/30" aria-hidden="true" />
         <Link to="/" className="inline-flex items-center gap-2.5" aria-label="SIRAD, ke beranda">
           <span className="flex h-8 w-8 items-center justify-center border border-white/25">
             <GraduationCap className="h-4.5 w-4.5" aria-hidden="true" />
@@ -33,7 +37,7 @@ export default function AuthLayout({
           {badge && (
             <div className="flex items-center gap-2">
               <span className="h-3 w-0.5 bg-brand-400" aria-hidden="true" />
-              <span className="text-2xs font-semibold uppercase tracking-[0.18em] text-brand-300">
+              <span className="eyebrow-mono text-brand-300">
                 {BadgeIcon && <BadgeIcon className="mr-1.5 inline h-3.5 w-3.5" aria-hidden="true" />}
                 {badge}
               </span>
@@ -96,7 +100,7 @@ export default function AuthLayout({
             </Link>
             <Link
               to="/"
-              className="inline-flex min-h-8 items-center gap-1 rounded-sm px-1 text-xs font-medium text-slate-500 transition hover:text-slate-900"
+              className="inline-flex min-h-11 items-center gap-1 rounded-sm px-1 text-xs font-medium text-slate-500 transition hover:text-slate-900"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Beranda

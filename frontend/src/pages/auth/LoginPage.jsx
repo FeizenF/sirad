@@ -17,11 +17,13 @@ import AuthLayout from '../../layouts/AuthLayout'
 import Button from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
 
-const DEMO_ACCOUNTS = [
-  { role: 'Mahasiswa', email: 'mahasiswa@kampus.ac.id', password: 'Mhs123!' },
-  { role: 'Dosen', email: 'budi@kampus.ac.id', password: 'Dosen123!' },
-  { role: 'Admin', email: 'admin@kampus.ac.id', password: 'Admin123!' },
-]
+const DEMO_ACCOUNTS = import.meta.env.DEV
+  ? [
+      { role: 'Mahasiswa', email: 'mahasiswa@kampus.ac.id', password: 'Mhs123!' },
+      { role: 'Dosen', email: 'budi@kampus.ac.id', password: 'Dosen123!' },
+      { role: 'Admin', email: 'admin@kampus.ac.id', password: 'Admin123!' },
+    ]
+  : []
 
 export default function LoginPage() {
   const { user, loading, login } = useAuth()
@@ -68,7 +70,7 @@ export default function LoginPage() {
 
   return (
     <AuthLayout
-      badge="Academic Management System"
+      badge="Sistem Manajemen Akademik"
       badgeIcon={Sparkles}
       title="Satu platform untuk seluruh proses rekrutmen asisten dosen."
       description="Kelola publikasi lowongan, pendaftaran mahasiswa, verifikasi dokumen, penjadwalan seleksi, penilaian dosen, hingga pengumuman hasil secara terintegrasi dan aman."
@@ -104,7 +106,7 @@ export default function LoginPage() {
       </div>
 
       {error && (
-        <div className="mt-5 border-l-2 border-red-500 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div role="alert" className="mt-5 border-l-2 border-red-500 bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
         </div>
       )}
@@ -138,7 +140,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() => setShowPassword((value) => !value)}
-            className="mt-1 inline-flex min-h-8 items-center gap-1 text-xs font-medium text-slate-600 transition hover:text-slate-900"
+            className="mt-1 inline-flex min-h-11 items-center gap-2 text-xs font-medium text-slate-600 transition hover:text-slate-900"
           >
             {showPassword ? (
               <>
@@ -165,45 +167,42 @@ export default function LoginPage() {
 
       <p className="mt-5 text-center text-sm text-slate-500">
         Belum memiliki akun?{' '}
-        <Link to="/register" className="inline-flex min-h-8 items-center font-semibold text-brand-600 hover:underline">
+        <Link to="/register" className="inline-flex min-h-11 items-center font-semibold text-brand-600 hover:underline">
           Daftar sebagai mahasiswa
         </Link>
       </p>
 
-      <div className="mt-8 border-t border-slate-200 pt-5">
-        <div className="flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-brand-600" />
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Akun demo pengujian
+      {import.meta.env.DEV && DEMO_ACCOUNTS.length > 0 && (
+        <div className="mt-8 border-t border-slate-200 pt-5">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="h-4 w-4 text-brand-600" />
+            <p className="text-2xs font-semibold uppercase tracking-wider text-slate-500">
+              Akun demo pengujian
+            </p>
+          </div>
+          <div className="mt-3 space-y-1">
+            {DEMO_ACCOUNTS.map((account) => (
+              <button
+                key={account.role}
+                type="button"
+                onClick={() => setForm({ email: account.email, password: account.password })}
+                className="flex min-h-11 w-full items-center justify-between gap-3 border-b border-slate-200 px-3 text-left transition hover:bg-slate-50"
+              >
+                <span>
+                  <span className="block text-xs font-semibold text-slate-800">
+                    {account.role}
+                  </span>
+                  <span className="block text-xs text-slate-500">{account.email}</span>
+                </span>
+                <span className="font-mono text-xs text-slate-500">{account.password}</span>
+              </button>
+            ))}
+          </div>
+          <p className="mt-2 text-xs leading-relaxed text-slate-500">
+            Klik salah satu akun untuk mengisi form. Akun demo dibuat oleh perintah seed backend.
           </p>
         </div>
-        <div className="mt-3 space-y-2">
-          {DEMO_ACCOUNTS.map((account) => (
-            <button
-              key={account.role}
-              type="button"
-              onClick={() => setForm({ email: account.email, password: account.password })}
-              className="flex w-full items-center justify-between gap-3 border-b border-slate-200 px-3 py-2.5 text-left transition hover:bg-slate-50"
-            >
-              <span>
-                <span className="block text-xs font-semibold text-slate-800">
-                  {account.role}
-                </span>
-                <span className="block text-xs text-slate-500">
-                  {account.email}
-                </span>
-              </span>
-              <span className="text-xs font-mono text-slate-500">
-                {account.password}
-              </span>
-            </button>
-          ))}
-        </div>
-        <p className="mt-2 text-xs leading-relaxed text-slate-500">
-          Klik salah satu akun untuk mengisi form. Akun demo dibuat oleh perintah
-          seed backend.
-        </p>
-      </div>
+      )}
     </AuthLayout>
   )
 }
