@@ -1,6 +1,13 @@
-import { useEffect, useState } from 'react'
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { ArrowRight, GraduationCap, LogIn, Menu, UserPlus, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import {
+  ArrowRight,
+  GraduationCap,
+  LogIn,
+  Menu,
+  UserPlus,
+  X,
+} from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { buttonClasses } from '../components/ui/Button'
 import { cn } from '../utils/format'
@@ -9,17 +16,22 @@ const NAV_LINKS = [
   { label: 'Beranda', to: '/' },
   { label: 'Lowongan', to: '/lowongan' },
   { label: 'Alur Seleksi', to: '/#alur' },
+  { label: 'Peran', to: '/#peran' },
   { label: 'Keunggulan', to: '/#keunggulan' },
 ]
 
-function NavbarLink({ item, onClick, mobile = false }) {
+const SECTION_IDS = ['alur', 'peran', 'keunggulan']
+
+function NavbarLink({ item, onClick, mobile = false, activeHash }) {
   const location = useLocation()
   if (item.to.startsWith('/#')) {
     const hash = item.to.slice(1)
+    const active = location.pathname === '/' && activeHash === hash
     const handleClick = (event) => {
       if (location.pathname === '/') {
         event.preventDefault()
         document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' })
+        window.history.replaceState(null, '', hash)
       }
       onClick?.()
     }
@@ -27,11 +39,19 @@ function NavbarLink({ item, onClick, mobile = false }) {
       <a
         href={item.to}
         onClick={handleClick}
-        className={
+        aria-current={active ? 'location' : undefined}
+        className={cn(
           mobile
-            ? 'block border-b border-slate-200 py-3 text-sm font-medium text-slate-700'
-            : 'border-b-2 border-transparent py-2 text-sm font-medium text-slate-600 transition hover:border-slate-300 hover:text-slate-900'
-        }
+            ? 'flex min-h-11 items-center border-b border-slate-200 text-sm font-medium'
+            : 'flex min-h-11 items-center border-b-2 px-1 text-sm font-medium transition-colors',
+          active
+            ? mobile
+              ? 'text-brand-700'
+              : 'border-brand-600 text-brand-700'
+            : mobile
+              ? 'text-slate-700'
+              : 'border-transparent text-slate-600 hover:text-slate-900',
+        )}
       >
         {item.label}
       </a>
@@ -40,19 +60,20 @@ function NavbarLink({ item, onClick, mobile = false }) {
   return (
     <NavLink
       to={item.to}
+      end={item.to === '/'}
       onClick={onClick}
       className={({ isActive }) =>
         cn(
           mobile
-            ? 'block border-b border-slate-200 py-3 text-sm font-medium transition'
-            : 'border-b-2 py-2 text-sm font-medium transition',
+            ? 'flex min-h-11 items-center border-b border-slate-200 text-sm font-medium transition'
+            : 'flex min-h-11 items-center border-b-2 px-1 text-sm font-medium transition',
           isActive
             ? mobile
               ? 'text-brand-700'
               : 'border-brand-600 text-brand-700'
             : mobile
               ? 'text-slate-700'
-              : 'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900',
+              : 'border-transparent text-slate-600 hover:text-slate-900',
         )
       }
     >
@@ -67,7 +88,7 @@ function Wordmark({ light = false }) {
       <span
         className={cn(
           'flex h-8 w-8 items-center justify-center border',
-          light ? 'border-white/25 text-white' : 'border-navy-800 bg-navy-800 text-white',
+          light ? 'border-white/30 text-white' : 'border-navy-800 bg-navy-800 text-white',
         )}
       >
         <GraduationCap className="h-4.5 w-4.5" aria-hidden="true" />
@@ -92,12 +113,76 @@ function Wordmark({ light = false }) {
 export default function PublicLayout() {
   const { user } = useAuth()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [activeHash, setActiveHash] = useState('')
+  const drawerRef = useRef(null)
+  const menuButtonRef = useRef(null)
   const location = useLocation()
-  const navigate = useNavigate()
 
   useEffect(() => {
     setMobileOpen(false)
   }, [location.pathname])
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    if (location.pathname !== '/') return undefined
+    if (location.hash) setActiveHash(location.hash)
+    const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean)
+    if (!sections.length) return undefined
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+        if (visible[0]) setActiveHash(`#${visible[0].target.id}`)
+      },
+      { rootMargin: '-25% 0px -65% 0px', threshold: 0 }
+    )
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [location.pathname, location.hash])
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined
+    const previousFocus = document.activeElement
+    const drawer = drawerRef.current
+    const focusable = () =>
+      drawer
+        ? Array.from(
+            drawer.querySelectorAll('a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])')
+          )
+        : []
+    focusable()[0]?.focus()
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false)
+        menuButtonRef.current?.focus()
+      }
+      if (event.key !== 'Tab') return
+      const items = focusable()
+      if (!items.length) return
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      if (previousFocus instanceof HTMLElement) previousFocus.focus()
+    }
+  }, [mobileOpen])
 
   useEffect(() => {
     if (location.hash) {
@@ -111,15 +196,20 @@ export default function PublicLayout() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <header
+        className={cn(
+          'sticky top-0 z-50 border-b bg-white transition-shadow',
+          scrolled ? 'border-slate-300 shadow-soft' : 'border-slate-200'
+        )}
+      >
+        <div className="mx-auto flex h-16 max-w-content items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link to="/" className="rounded-sm" aria-label="SIRAD, ke beranda">
             <Wordmark />
           </Link>
 
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Navigasi utama">
             {NAV_LINKS.map((item) => (
-              <NavbarLink key={item.label} item={item} />
+              <NavbarLink key={item.label} item={item} activeHash={activeHash} />
             ))}
           </nav>
 
@@ -131,10 +221,7 @@ export default function PublicLayout() {
               </Link>
             ) : (
               <>
-                <Link
-                  to="/login"
-                  className={buttonClasses({ variant: 'ghost', size: 'sm' })}
-                >
+                <Link to="/login" className={buttonClasses({ variant: 'ghost', size: 'sm' })}>
                   <LogIn className="h-4 w-4" />
                   Masuk
                 </Link>
@@ -147,36 +234,43 @@ export default function PublicLayout() {
           </div>
 
           <button
+            ref={menuButtonRef}
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center border border-slate-300 text-slate-600 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center border border-slate-300 text-slate-600 lg:hidden"
             onClick={() => setMobileOpen((value) => !value)}
             aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
 
         {mobileOpen && (
-          <div className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-slate-200 bg-white lg:hidden">
-            <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
+          <div
+            id="mobile-nav"
+            ref={drawerRef}
+            className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-slate-200 bg-white lg:hidden"
+          >
+            <div className="mx-auto max-w-content px-4 pb-5 pt-2 sm:px-6" role="dialog" aria-modal="true" aria-label="Menu navigasi">
               {NAV_LINKS.map((item) => (
                 <NavbarLink
                   key={item.label}
                   item={item}
                   mobile
+                  activeHash={activeHash}
                   onClick={() => setMobileOpen(false)}
                 />
               ))}
-              <div className="flex flex-col gap-2 py-4">
+              <div className="flex flex-col gap-2 pt-5">
                 {user ? (
-                  <button
-                    type="button"
+                  <Link
+                    to={`/${user.role}`}
                     className={buttonClasses({ size: 'sm' })}
-                    onClick={() => navigate(`/${user.role}`)}
+                    onClick={() => setMobileOpen(false)}
                   >
                     Buka Dashboard
-                  </button>
+                  </Link>
                 ) : (
                   <>
                     <Link
@@ -208,32 +302,27 @@ export default function PublicLayout() {
       </main>
 
       <footer className="border-t-2 border-brand-600 bg-navy-800 text-slate-300">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-content px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
             <div>
               <Wordmark light />
               <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-300">
-                Platform rekrutmen asisten dosen untuk mengelola lowongan,
-                pendaftaran, verifikasi berkas, penilaian, dan pengumuman hasil
-                dalam satu alur kerja.
+                Platform rekrutmen asisten dosen untuk mengelola lowongan, pendaftaran,
+                verifikasi berkas, penilaian, dan pengumuman hasil dalam satu alur kerja.
               </p>
             </div>
             <div>
-              <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-white">
-                Navigasi
-              </p>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                <li><Link to="/" className="inline-flex min-h-8 items-center transition hover:text-white">Beranda</Link></li>
-                <li><Link to="/lowongan" className="inline-flex min-h-8 items-center transition hover:text-white">Lowongan</Link></li>
-                <li><Link to="/login" className="inline-flex min-h-8 items-center transition hover:text-white">Masuk</Link></li>
-                <li><Link to="/register" className="inline-flex min-h-8 items-center transition hover:text-white">Registrasi</Link></li>
+              <p className="eyebrow-mono text-white">Navigasi</p>
+              <ul className="mt-3 text-sm">
+                <li><Link to="/" className="inline-flex min-h-11 items-center transition hover:text-white">Beranda</Link></li>
+                <li><Link to="/lowongan" className="inline-flex min-h-11 items-center transition hover:text-white">Lowongan</Link></li>
+                <li><Link to="/login" className="inline-flex min-h-11 items-center transition hover:text-white">Masuk</Link></li>
+                <li><Link to="/register" className="inline-flex min-h-11 items-center transition hover:text-white">Registrasi</Link></li>
               </ul>
             </div>
             <div>
-              <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-white">
-                Kontak akademik
-              </p>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <p className="eyebrow-mono text-white">Kontak akademik</p>
+              <ul className="mt-3 space-y-1 text-sm">
                 <li>Bagian Akademik</li>
                 <li>Gedung Rektorat, Lantai 2</li>
                 <li>akademik@kampus.ac.id</li>
