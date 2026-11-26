@@ -303,7 +303,7 @@ export default function SeleksiPage() {
               disabled={loadingCalon}
               options={calonOptions.map((item) => ({
                 value: item.id,
-                label: `${item.mahasiswa?.nama || '-'} — ${item.lowongan?.judul || '-'}`,
+                label: `${item.mahasiswa?.nama || '-'}, ${item.lowongan?.judul || '-'}`,
               }))}
               hint="Hanya pendaftar berstatus Lolos Administrasi yang dapat dijadwalkan."
               required

@@ -108,7 +108,7 @@ export default function DosenLowonganDetailPage() {
                 />
                 <InfoItem
                   label="Periode Pendaftaran"
-                  value={`${formatDate(lowongan.periode_mulai, { short: true })} — ${formatDate(
+                  value={`${formatDate(lowongan.periode_mulai, { short: true })} sampai ${formatDate(
                     lowongan.periode_selesai,
                     { short: true },
                   )}`}
@@ -189,7 +189,7 @@ export default function DosenLowonganDetailPage() {
                             <span className="text-sm font-semibold text-slate-700">
                               {item.rata_rata_nilai != null
                                 ? formatScore(item.rata_rata_nilai)
-                                : '—'}
+                                : '-'}
                             </span>
                           </TD>
                           <TD>

@@ -109,7 +109,7 @@ export default function LaporanPage() {
             <option value="">Semua Lowongan</option>
             {lowonganOptions.map((item) => (
               <option key={item.id} value={item.id}>
-                {item.kode_lowongan} — {item.judul}
+                {item.kode_lowongan}, {item.judul}
               </option>
             ))}
           </select>

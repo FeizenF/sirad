@@ -251,6 +251,39 @@ Rute detail pendaftaran pada audit memakai ID uji yang valid; ID yang tidak
 ada menghasilkan 404 API yang ditampilkan sebagai keadaan error, bukan cacat
 layout.
 
+### 6.2 Penyesuaian Navigasi dan Autentikasi
+
+Halaman login dan registrasi memakai satu `AuthLayout` yang sama: panel kiri
+navy berpikan tetap setinggi viewport, sisi form berwarna krem, logo dan tautan
+kembali ke beranda di posisi tetap, serta lebar form yang identik. Panel kiri
+berisi judul, satu kalimat penjelas, maksimal tiga poin pendek, dan catatan
+keamanan singkat. Di bawah 1024 px panel diganti strip logo dan tautan kembali.
+Tautan kembali selalu menuju `/` bagian atas, bukan riwayat browser.
+
+Navigasi publik tidak memakai penanda aktif atau scroll-spy. `Beranda` dan logo
+kembali ke bagian atas. `Lowongan`, `Alur Seleksi`, dan `Peran` menggulir ke
+bagian landing dengan offset tinggi navbar, memakai Lenis bila tersedia dan
+`window.scrollTo` dengan `behavior: 'smooth'` bila tidak. Untuk reduced motion,
+gulir terjadi seketika. Tidak ada hash pada URL.
+
+Kolom password memakai tombol mata di dalam field, dapat dicapai dengan Tab,
+memiliki `aria-label` dan `aria-pressed`, serta tidak menghilangkan fokus atau
+pilihan teks saat diklik. Login memiliki satu toggle, registrasi dua toggle
+yang berdiri sendiri. Registrasi dikelompokkan menjadi `Akun` dan `Data
+akademik` dengan dua kolom pada desktop, satu kolom pada ponsel, penanda
+`(opsional)`, alamat dua baris, pesan bantuan password yang tepat, dan fokus
+otomatis ke field pertama yang gagal saat pengiriman ditolak.
+
+Verifikasi tambahan dijalankan terhadap build produksi: **46/46 pemeriksaan
+autentikasi dan navigasi lolos**, mencakup lebar 320, 375, 768, 1024, 1366,
+1440, dan 1920 px, urutan Tab, toggle password, kesetaraan geometri login dan
+registrasi, tautan kembali, offset gulir nav, login nyata, registrasi dengan
+data unik, fokus error pertama, dan tanpa error konsol. Audit 204/204, target
+sentuh 30/30, smoke browser, dan reduced motion juga dijalankan ulang dengan
+hasil lolos. `npm run build` berhasil dengan peringatan ukuran chunk yang sudah
+ada. Seluruh string antarmuka bebas dari en dash, em dash, dan ` -- `; rentang
+tanggal memakai kata `sampai`.
+
 ## 7. Catatan dan Batasan
 
 - Pengujian memakai server pengembangan Flask dan Vite, bukan konfigurasi

@@ -423,7 +423,7 @@ export default function DashboardLayout() {
         </main>
 
         <footer className="mx-auto max-w-content px-4 pb-8 text-xs text-slate-500 sm:px-6 lg:px-8 no-print">
-          © {new Date().getFullYear()} SIRAD — Sistem Informasi Rekrutmen Asisten Dosen
+          © {new Date().getFullYear()} SIRAD, Sistem Informasi Rekrutmen Asisten Dosen
         </footer>
       </div>
     </div>

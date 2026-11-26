@@ -410,7 +410,7 @@ export default function DosenPendaftaranDetailPage() {
               title={penilaianSaya ? 'Ubah Penilaian' : 'Form Penilaian'}
               description={
                 bolehMenilai
-                  ? 'Berikan nilai 0 — 100 pada setiap aspek penilaian.'
+                  ? 'Berikan nilai 0 sampai 100 pada setiap aspek penilaian.'
                   : 'Pendaftar belum dapat dinilai pada status saat ini.'
               }
               icon={ClipboardCheck}
@@ -451,7 +451,7 @@ export default function DosenPendaftaranDetailPage() {
                       onChange={setField(field.key)}
                       error={errors[field.key]}
                       hint={field.hint}
-                      placeholder="0 — 100"
+                      placeholder="0 sampai 100"
                       required
                     />
                   ))}
@@ -462,7 +462,7 @@ export default function DosenPendaftaranDetailPage() {
                         Rata-rata sementara
                       </span>
                       <span className="text-lg font-semibold text-brand-700">
-                        {rataRataForm ?? '—'}
+                        {rataRataForm ?? '-'}
                       </span>
                     </div>
                   </div>

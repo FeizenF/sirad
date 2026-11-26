@@ -251,7 +251,7 @@ export default function PendaftaranDetailPage() {
                   label="Periode Pendaftaran"
                   value={
                     lowongan.periode_mulai
-                      ? `${formatDate(lowongan.periode_mulai, { short: true })} — ${formatDate(
+                      ? `${formatDate(lowongan.periode_mulai, { short: true })} sampai ${formatDate(
                           lowongan.periode_selesai,
                           { short: true },
                         )}`

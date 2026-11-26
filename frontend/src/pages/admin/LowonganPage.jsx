@@ -175,7 +175,7 @@ export default function LowonganPage() {
                       <TD>
                         <p className="flex items-center gap-1.5 whitespace-nowrap text-xs text-slate-600">
                           <CalendarDays className="h-3.5 w-3.5 text-slate-400" />
-                          {formatDate(item.periode_mulai, { short: true })} —{' '}
+                          {formatDate(item.periode_mulai, { short: true })} sampai{' '}
                           {formatDate(item.periode_selesai, { short: true })}
                         </p>
                       </TD>

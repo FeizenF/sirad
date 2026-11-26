@@ -306,7 +306,7 @@ export default function PengumumanPage() {
             }
             options={lowonganOptions.map((item) => ({
               value: item.id,
-              label: `${item.kode_lowongan} — ${item.judul}`,
+              label: `${item.kode_lowongan}, ${item.judul}`,
             }))}
             error={errors.lowongan_id}
             disabled={Boolean(editing)}

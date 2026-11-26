@@ -169,7 +169,7 @@ export default function DosenDashboard() {
               <p className="mt-3 text-xs leading-relaxed text-slate-500">
                 Rata-rata nilai yang Anda berikan:{' '}
                 <span className="font-semibold text-slate-700">
-                  {ringkasan.rata_rata_nilai != null ? formatScore(ringkasan.rata_rata_nilai) : '—'}
+                  {ringkasan.rata_rata_nilai != null ? formatScore(ringkasan.rata_rata_nilai) : '-'}
                 </span>
               </p>
             </div>

@@ -110,7 +110,7 @@ export default function HasilPage() {
                               <span className="font-semibold text-slate-800">
                                 {peserta.rata_rata_nilai != null
                                   ? formatScore(peserta.rata_rata_nilai)
-                                  : '—'}
+                                  : '-'}
                               </span>
                             </TD>
                             <TD>
