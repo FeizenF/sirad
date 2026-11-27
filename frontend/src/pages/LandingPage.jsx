@@ -208,7 +208,7 @@ export default function LandingPage() {
 
   return (
     <div>
-      <section data-nav-section="beranda" className="hero-shell relative overflow-hidden bg-[#071a38] text-[#f8fbff]">
+      <section data-nav-section="beranda" className="hero-shell relative flex min-h-[100svh] flex-col overflow-hidden bg-[#071a38] text-[#f8fbff]">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="hero-glow-blue absolute -right-24 -top-32 h-[34rem] w-[34rem]" />
           <div className="hero-glow-ice absolute -bottom-40 -left-24 h-[30rem] w-[30rem]" />
@@ -233,16 +233,13 @@ export default function LandingPage() {
           </svg>
         </div>
 
-        <div className="relative mx-auto grid max-w-content grid-cols-1 gap-12 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-16 lg:px-8 lg:py-20">
+        <div className="relative mx-auto grid w-full max-w-content grid-cols-1 gap-8 px-4 pb-12 pt-16 sm:gap-10 sm:px-6 sm:pb-16 sm:pt-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-16 lg:px-8 lg:pb-20 lg:pt-24">
           <div className="min-w-0">
-            <div data-hero-eyebrow className="flex items-center gap-2.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#93c5fd]" aria-hidden="true" />
-              <span className="eyebrow-mono text-white/50">
-                SIRAD / Sistem Rekrutmen Asisten Dosen
-              </span>
+            <div data-hero-eyebrow className="eyebrow-mono text-white/60">
+              Sistem Rekrutmen Asisten Dosen
             </div>
 
-            <h1 className="mt-6 max-w-[22ch] text-[2.35rem] font-medium leading-[1.04] tracking-[-0.045em] text-[#f8fbff] sm:text-[3rem] lg:text-[3.5rem]">
+            <h1 className="mt-4 max-w-[22ch] text-[1.9rem] font-medium leading-[1.06] tracking-[-0.045em] text-[#f8fbff] sm:mt-6 sm:text-[3rem] sm:leading-[1.04] lg:text-[3.5rem]">
               {words.map((word, index) => (
                 <Fragment key={`${word}-${index}`}>
                   <span className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
@@ -264,18 +261,18 @@ export default function LandingPage() {
 
             <p
               data-hero-fade
-              className="mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-[1.0625rem]"
+              className="mt-4 max-w-xl text-sm leading-relaxed text-white/70 sm:mt-6 sm:text-[1.0625rem]"
             >
               Lowongan, berkas, jadwal, penilaian, dan pengumuman bergerak dalam satu alur yang
               bisa diikuti siapa saja.
             </p>
 
-            <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <div className="mt-5 flex w-full flex-row flex-wrap gap-2 sm:mt-8 sm:gap-3">
               <Link
                 to="/lowongan"
                 data-hero-fade
                 data-magnetic
-                className="hero-cta-primary group inline-flex min-h-12 items-center justify-center gap-2 px-6 text-sm font-semibold"
+                className="hero-cta-primary group inline-flex min-h-12 items-center justify-center gap-2 px-4 text-sm font-semibold sm:px-6"
               >
                 Lihat Lowongan
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -284,43 +281,29 @@ export default function LandingPage() {
                 type="button"
                 data-hero-fade
                 onClick={() => scrollToLandingTarget('alur')}
-                className="hero-cta-secondary group inline-flex min-h-12 items-center justify-center gap-2 px-5 text-sm font-medium"
+                className="hero-cta-secondary group inline-flex min-h-12 items-center justify-center gap-2 px-4 text-sm font-medium sm:px-5"
               >
                 Pelajari Alur
                 <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
               </button>
             </div>
-
-            <div
-              data-hero-fade
-              className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/55"
-            >
-              <span>Enam tahap</span>
-              <span className="h-3 w-px bg-white/15" aria-hidden="true" />
-              <span>Tiga peran</span>
-              <span className="h-3 w-px bg-white/15" aria-hidden="true" />
-              <span>Satu riwayat</span>
-            </div>
           </div>
 
-          <div data-reveal className="relative mx-auto w-full max-w-[34rem] lg:max-w-none">
+          <div data-reveal className="relative mx-auto w-full max-w-[14rem] sm:max-w-[20rem] lg:max-w-none">
             <HeroProcessMap />
           </div>
         </div>
 
-        <div className="relative border-t border-white/10">
-          <div className="mx-auto flex max-w-content flex-col gap-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-            <p className="eyebrow-mono text-white/50">Alur rekrutmen / 01 sampai 06</p>
-            <button
-              type="button"
-              onClick={() => scrollToLandingTarget('alur')}
-              className="group inline-flex min-h-11 items-center gap-2 text-xs font-medium text-white/65 transition-colors hover:text-white"
-            >
-              Lihat enam tahap
-              <ChevronDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-            </button>
-          </div>
-        </div>
+        <button
+          type="button"
+          data-hero-fade
+          onClick={() => scrollToLandingTarget('alur')}
+          className="group absolute bottom-6 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-2 text-xs font-medium text-white/70 transition-colors hover:text-white"
+        >
+          Gulir ke bawah
+          <ChevronDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
+        </button>
+        <div data-hero-end className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-white/10" aria-hidden="true" />
       </section>
 
       <section className="page-section bg-white">

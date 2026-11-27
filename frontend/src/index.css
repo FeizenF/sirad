@@ -259,11 +259,103 @@
   .nav-link-mobile-active {
     border-left-color: var(--nav-accent);
     font-weight: 700;
-    color: var(--color-ink);
+    color: var(--nav-ink);
+  }
+
+  .public-header {
+    --nav-bg: rgb(255 255 255 / 0.78);
+    --nav-solid: #ffffff;
+    --nav-line: rgb(30 64 175 / 0.14);
+    --nav-ink: #071a38;
+    --nav-ink-muted: #3f5578;
+    --nav-accent: #1d4ed8;
+    --nav-outline: rgb(30 64 175 / 0.28);
+    --nav-primary: #2563eb;
+    background: var(--nav-bg);
+    border-color: var(--nav-line);
+    color: var(--nav-ink);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 28px rgb(7 26 56 / 0.06);
+    transition:
+      background-color 280ms ease,
+      border-color 280ms ease,
+      color 280ms ease,
+      box-shadow 280ms ease;
+  }
+
+  .public-header[data-nav-surface='hero'] {
+    --nav-bg: rgb(7 26 56 / 0.62);
+    --nav-solid: #071a38;
+    --nav-line: rgb(191 219 254 / 0.2);
+    --nav-ink: #f8fbff;
+    --nav-ink-muted: rgb(248 251 255 / 0.84);
+    --nav-accent: #93c5fd;
+    --nav-outline: rgb(191 219 254 / 0.48);
+    --nav-primary: #2563eb;
+    box-shadow: none;
+  }
+
+  .public-nav-link {
+    color: var(--nav-ink-muted);
+  }
+
+  .public-nav-link:hover,
+  .public-nav-link[aria-current] {
+    color: var(--nav-ink);
+  }
+
+  .public-nav-link-mobile {
+    border-bottom-color: var(--nav-line);
+    border-left-color: var(--nav-line);
+  }
+
+  .public-nav-action {
+    border-color: var(--nav-outline);
+    background: transparent;
+    color: var(--nav-ink);
+  }
+
+  .public-nav-action:hover {
+    background: rgb(191 219 254 / 0.12);
+    color: var(--nav-ink);
+  }
+
+  .public-nav-action-primary,
+  .public-nav-action-primary:hover {
+    border-color: transparent;
+    background: var(--nav-primary);
+    color: #ffffff;
+  }
+
+  .public-nav-action-primary:hover {
+    background: #1d4ed8;
+  }
+
+  .public-nav-menu-button {
+    border-color: var(--nav-line);
+    color: var(--nav-ink);
+  }
+
+  .public-nav-drawer {
+    border-color: var(--nav-line);
+    background: var(--nav-solid);
+    color: var(--nav-ink);
+  }
+
+  .public-header[data-nav-surface='hero'] :focus-visible {
+    --tw-ring-color: #bfdbfe;
+    --tw-ring-offset-color: #071a38;
+  }
+
+  .public-header[data-nav-surface='solid'] :focus-visible {
+    --tw-ring-color: #2563eb;
+    --tw-ring-offset-color: #ffffff;
   }
 
   /* Landing hero ------------------------------------------------------- */
   .hero-shell {
+    min-height: 100svh;
     font-family: var(--font-display);
     font-feature-settings: 'ss01', 'cv11';
   }
@@ -341,7 +433,7 @@
 
   .hero-map-label {
     font-family: var(--font-display);
-    font-size: 14px;
+    font-size: 17px;
     fill: rgb(248 251 255 / 0.9);
   }
 
@@ -365,7 +457,7 @@
     }
 
     .hero-map-label {
-      display: none;
+      font-size: 30px;
     }
 
     .hero-node-pulse {
@@ -379,7 +471,7 @@
     }
 
     .hero-map-index {
-      font-size: 17px;
+      font-size: 26px;
     }
 
     .hero-map-node-ring {
@@ -396,6 +488,16 @@
 
     .hero-map-base {
       stroke-width: 1.4;
+    }
+  }
+
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .hero-map-label {
+      font-size: 22px;
+    }
+
+    .hero-map-index {
+      font-size: 14px;
     }
   }
 
@@ -1095,6 +1197,36 @@
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
       background: var(--dash-solid);
+    }
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .public-header {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    .public-header[data-nav-surface='hero'] {
+      --nav-bg: #071a38;
+    }
+
+    .public-header[data-nav-surface='solid'] {
+      --nav-bg: #ffffff;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .public-header {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    .public-header[data-nav-surface='hero'] {
+      --nav-bg: #071a38;
+    }
+
+    .public-header[data-nav-surface='solid'] {
+      --nav-bg: #ffffff;
     }
   }
 

@@ -55,10 +55,10 @@ function NavbarLink({ item, onClick, mobile = false, activeKey, onSelect }) {
       onClick={handleClick}
       aria-current={current}
       className={cn(
-        'flex min-h-11 items-center text-sm text-slate-600 transition-colors hover:text-slate-900',
+        'public-nav-link flex min-h-11 items-center text-sm transition-colors',
         mobile
           ? cn(
-              'border-b border-l-4 border-slate-200 py-2 pl-3',
+              'public-nav-link-mobile border-b border-l-4 py-2 pl-3',
               isActive ? 'nav-link-mobile-active font-bold' : 'font-medium',
             )
           : cn('rounded-sm px-1 font-medium'),
@@ -99,12 +99,12 @@ function Wordmark({ light = false }) {
 
 export default function PublicLayout() {
   const { user } = useAuth()
-  const [mobileOpen, setMobileOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const drawerRef = useRef(null)
-  const menuButtonRef = useRef(null)
   const location = useLocation()
   const navigate = useNavigate()
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [overHero, setOverHero] = useState(() => location.pathname === '/')
+  const drawerRef = useRef(null)
+  const menuButtonRef = useRef(null)
   const navRef = useRef(null)
   const lockRef = useRef(null)
   const [activeKey, setActiveKey] = useState(() => routeActiveKey(location.pathname) || null)
@@ -223,11 +223,28 @@ export default function PublicLayout() {
   }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    if (location.pathname !== '/') {
+      setOverHero(false)
+      return undefined
+    }
+
+    setOverHero(true)
+    let observer
+    const frame = requestAnimationFrame(() => {
+      const marker = document.querySelector('[data-hero-end]')
+      if (!marker) return
+      observer = new IntersectionObserver(
+        ([entry]) => setOverHero(entry.boundingClientRect.top > 64),
+        { rootMargin: '-64px 0px 0px 0px', threshold: 0 },
+      )
+      observer.observe(marker)
+    })
+
+    return () => {
+      cancelAnimationFrame(frame)
+      observer?.disconnect()
+    }
+  }, [location.pathname])
 
   useEffect(() => {
     const requested = location.state?.scrollTo
@@ -282,10 +299,8 @@ export default function PublicLayout() {
   return (
     <div className="min-h-screen bg-slate-50">
       <header
-        className={cn(
-          'sticky top-0 z-50 border-b bg-white transition-shadow',
-          scrolled ? 'border-slate-300 shadow-soft' : 'border-slate-200'
-        )}
+        data-nav-surface={overHero ? 'hero' : 'solid'}
+        className="public-header fixed inset-x-0 top-0 z-50 border-b"
       >
         <div className="mx-auto flex h-16 max-w-content items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link
@@ -294,7 +309,7 @@ export default function PublicLayout() {
             className="inline-flex min-h-11 items-center rounded-sm"
             aria-label="SIRAD, ke beranda"
           >
-            <Wordmark />
+            <Wordmark light={overHero} />
           </Link>
 
           <nav
@@ -323,17 +338,32 @@ export default function PublicLayout() {
 
           <div className="hidden items-center gap-2 lg:flex">
             {user ? (
-              <Link to={`/${user.role}`} className={buttonClasses({ size: 'sm' })}>
+              <Link
+                to={`/${user.role}`}
+                className={buttonClasses({
+                  size: 'sm',
+                  className: 'public-nav-action public-nav-action-primary',
+                })}
+              >
                 Ringkasan
                 <ArrowRight className="h-4 w-4" />
               </Link>
             ) : (
               <>
-                <Link to="/login" className={buttonClasses({ variant: 'ghost', size: 'sm' })}>
+                <Link
+                  to="/login"
+                  className={buttonClasses({ size: 'sm', className: 'public-nav-action' })}
+                >
                   <LogIn className="h-4 w-4" />
                   Masuk
                 </Link>
-                <Link to="/register" className={buttonClasses({ size: 'sm' })}>
+                <Link
+                  to="/register"
+                  className={buttonClasses({
+                    size: 'sm',
+                    className: 'public-nav-action public-nav-action-primary',
+                  })}
+                >
                   <UserPlus className="h-4 w-4" />
                   Daftar
                 </Link>
@@ -344,7 +374,7 @@ export default function PublicLayout() {
           <button
             ref={menuButtonRef}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center border border-slate-300 text-slate-600 lg:hidden"
+            className="public-nav-menu-button inline-flex h-11 w-11 items-center justify-center border lg:hidden"
             onClick={() => setMobileOpen((value) => !value)}
             aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'}
             aria-expanded={mobileOpen}
@@ -358,7 +388,7 @@ export default function PublicLayout() {
           <div
             id="mobile-nav"
             ref={drawerRef}
-            className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-slate-200 bg-white lg:hidden"
+            className="public-nav-drawer max-h-[calc(100vh-4rem)] overflow-y-auto border-t lg:hidden"
           >
             <div className="mx-auto max-w-content px-4 pb-5 pt-2 sm:px-6" role="dialog" aria-modal="true" aria-label="Menu navigasi">
               {NAV_LINKS.map((item) => (
@@ -375,7 +405,10 @@ export default function PublicLayout() {
                 {user ? (
                   <Link
                     to={`/${user.role}`}
-                    className={buttonClasses({ size: 'sm' })}
+                    className={buttonClasses({
+                      size: 'sm',
+                      className: 'public-nav-action public-nav-action-primary w-full',
+                    })}
                     onClick={() => setMobileOpen(false)}
                   >
                     Buka Ringkasan
@@ -384,7 +417,10 @@ export default function PublicLayout() {
                   <>
                     <Link
                       to="/login"
-                      className={buttonClasses({ variant: 'secondary', size: 'sm' })}
+                      className={buttonClasses({
+                        size: 'sm',
+                        className: 'public-nav-action w-full',
+                      })}
                       onClick={() => setMobileOpen(false)}
                     >
                       <LogIn className="h-4 w-4" />
@@ -392,7 +428,10 @@ export default function PublicLayout() {
                     </Link>
                     <Link
                       to="/register"
-                      className={buttonClasses({ size: 'sm' })}
+                      className={buttonClasses({
+                        size: 'sm',
+                        className: 'public-nav-action public-nav-action-primary w-full',
+                      })}
                       onClick={() => setMobileOpen(false)}
                     >
                       <UserPlus className="h-4 w-4" />
@@ -406,7 +445,7 @@ export default function PublicLayout() {
         )}
       </header>
 
-      <main>
+      <main className={location.pathname === '/' ? undefined : 'pt-16'}>
         <Outlet />
       </main>
 

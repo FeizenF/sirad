@@ -46,8 +46,7 @@ export default function HeroProcessMap() {
       >
         <p className="eyebrow-mono text-[10px] text-[#93c5fd]/85">Alur seleksi</p>
         <p className="mt-1 text-sm font-medium text-white">Enam tahap terhubung</p>
-        <div className="mt-2.5 flex items-center gap-2">
-          <span className="h-1 w-1 rounded-full bg-[#bfdbfe]" aria-hidden="true" />
+        <div className="mt-2.5">
           <span className="text-[11px] text-white/65">Publikasi sampai pengumuman</span>
         </div>
         <div className="mt-3 h-px w-full bg-white/10" aria-hidden="true">
@@ -193,18 +192,6 @@ export default function HeroProcessMap() {
           ))}
         </g>
       </svg>
-
-      <ul
-        className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1.5 border-t border-white/10 pt-4 sm:hidden"
-        aria-hidden="true"
-      >
-        {STAGES.map((stage) => (
-          <li key={stage.index} className="flex items-center gap-2 text-xs text-white/65">
-            <span className="font-mono text-[10px] text-[#93c5fd]">{stage.index}</span>
-            {stage.label}
-          </li>
-        ))}
-      </ul>
     </div>
   )
 }
