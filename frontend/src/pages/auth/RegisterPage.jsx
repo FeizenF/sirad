@@ -127,19 +127,20 @@ export default function RegisterPage() {
 
   return (
     <AuthLayout
-      title="Buat akun untuk mulai mendaftar."
+      formClassName="max-w-2xl"
+      title={
+        <>
+          Daftar sekali, pantau{' '}
+          <span className="hero-editorial text-[#93c5fd]">seluruh seleksi</span>.
+        </>
+      }
       description="Isi data diri dan akademik sekali. Data ini dipakai untuk verifikasi dan seleksi."
-      items={[
-        'Buat akun mahasiswa.',
-        'Pilih lowongan yang sesuai.',
-        'Pantau seleksi hingga pengumuman.',
-      ]}
-      note="Dokumen tersimpan privat dan hanya diakses panitia terkait."
+      note="Dokumen Anda tersimpan privat dan hanya dapat dibuka panitia yang berwenang."
     >
-      <div className="border-b border-slate-200 pb-4">
+      <div className="border-b border-slate-200 pb-3">
         <div className="flex items-center gap-2">
           <span className="h-3 w-0.5 bg-brand-600" aria-hidden="true" />
-          <span className="eyebrow">Pendaftaran akun mahasiswa</span>
+          <span className="eyebrow">Registrasi mahasiswa</span>
         </div>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
           Buat akun mahasiswa
@@ -147,13 +148,12 @@ export default function RegisterPage() {
         <p className="mt-1 text-sm text-slate-500">Lengkapi data berikut dengan benar.</p>
       </div>
 
-      <form ref={formRef} onSubmit={submit} className="mt-5 space-y-5" noValidate>
+      <form ref={formRef} onSubmit={submit} className="mt-4 space-y-4" noValidate>
         <fieldset>
-          <legend className="flex w-full items-center gap-3 border-b border-slate-200 pb-2">
-            <span className="font-mono text-2xs text-brand-600">01</span>
-            <span className="text-sm font-semibold text-slate-800">Akun</span>
+          <legend className="w-full border-b border-slate-200 pb-2 text-sm font-semibold text-slate-800">
+            Akun
           </legend>
-          <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 pt-3 sm:grid-cols-2">
             <Input
               label="Nama lengkap"
               icon={UserRound}
@@ -197,11 +197,10 @@ export default function RegisterPage() {
         </fieldset>
 
         <fieldset>
-          <legend className="flex w-full items-center gap-3 border-b border-slate-200 pb-2">
-            <span className="font-mono text-2xs text-brand-600">02</span>
-            <span className="text-sm font-semibold text-slate-800">Data akademik</span>
+          <legend className="w-full border-b border-slate-200 pb-2 text-sm font-semibold text-slate-800">
+            Data akademik
           </legend>
-          <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 pt-3 sm:grid-cols-2">
             <Input
               label="NIM"
               value={form.nim}
@@ -249,6 +248,7 @@ export default function RegisterPage() {
               onChange={setField('ipk')}
               error={errors.ipk}
               placeholder="3.50"
+              hint="Skala 4,00"
               required
             />
             <Input
@@ -273,7 +273,7 @@ export default function RegisterPage() {
         </fieldset>
 
         <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-600">
             Sudah punya akun?{' '}
             <Link to="/login" className="inline-flex min-h-11 min-w-11 items-center justify-center font-semibold text-brand-600 hover:underline">
               Masuk

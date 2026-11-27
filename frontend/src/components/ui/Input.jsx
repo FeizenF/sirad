@@ -27,7 +27,7 @@ export function Field({
           {error}
         </p>
       ) : (
-        hint && <p className="mt-1.5 text-xs text-slate-500">{hint}</p>
+        hint && <p className="mt-1.5 text-xs text-slate-600">{hint}</p>
       )}
     </div>
   )
@@ -70,7 +70,7 @@ export function Input({
             'field-input',
             Icon && 'pl-10',
             rightAdornment && 'pr-12',
-            error && 'border-red-300 focus:border-red-500 focus:ring-red-100',
+            error && 'border-red-700 focus:border-red-700 focus:ring-red-100',
             className,
           )}
           aria-invalid={Boolean(error)}
@@ -178,7 +178,7 @@ export function Select({
         id={inputId}
         className={cn(
           'field-input appearance-none bg-[length:16px] bg-[right_0.9rem_center] bg-no-repeat pr-10',
-          error && 'border-red-300 focus:border-red-500 focus:ring-red-100',
+          error && 'border-red-700 focus:border-red-700 focus:ring-red-100',
           className,
         )}
         aria-invalid={Boolean(error)}
@@ -229,7 +229,7 @@ export function Textarea({
         rows={rows}
         className={cn(
           'field-input resize-y',
-          error && 'border-red-300 focus:border-red-500 focus:ring-red-100',
+          error && 'border-red-700 focus:border-red-700 focus:ring-red-100',
           className,
         )}
         aria-invalid={Boolean(error)}

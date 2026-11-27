@@ -27,6 +27,7 @@ import useLandingMotion, {
 } from '../hooks/useLandingMotion'
 import { publicService } from '../services/publicService'
 import HeroProcessMap from '../components/HeroProcessMap'
+import JourneyPath from '../components/brand/JourneyPath'
 import { buttonClasses } from '../components/ui/Button'
 import { LowonganStatusBadge } from '../components/ui/Badge'
 import { formatDate } from '../utils/format'
@@ -211,24 +212,7 @@ export default function LandingPage() {
           <div className="hero-glow-blue absolute -right-24 -top-32 h-[34rem] w-[34rem]" />
           <div className="hero-glow-ice absolute -bottom-40 -left-24 h-[30rem] w-[30rem]" />
           <div className="hero-grid absolute inset-0" />
-          <svg
-            className="absolute inset-0 h-full w-full"
-            viewBox="0 0 1440 900"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M-120 700 C 240 620 470 780 820 560 S 1220 300 1560 380"
-              fill="none"
-              stroke="rgba(147,197,253,0.14)"
-              strokeWidth="1"
-            />
-            <path
-              d="M-80 250 C 300 170 560 350 900 220 S 1280 80 1560 160"
-              fill="none"
-              stroke="rgba(255,255,255,0.05)"
-              strokeWidth="1"
-            />
-          </svg>
+          <JourneyPath className="absolute inset-0 h-full w-full" />
         </div>
 
         <div className="relative mx-auto grid w-full max-w-content grid-cols-1 gap-8 px-4 pb-12 pt-16 sm:gap-10 sm:px-6 sm:pb-16 sm:pt-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-16 lg:px-8 lg:pb-20 lg:pt-24">
