@@ -352,8 +352,13 @@
     --nav-ink: #071a38;
     --nav-ink-muted: #3f5578;
     --nav-accent: #1d4ed8;
-    --nav-outline: rgb(30 64 175 / 0.28);
+    --nav-outline: rgb(7 26 56 / 0.25);
+    --nav-outline-hover: rgb(7 26 56 / 0.25);
+    --nav-action-bg: transparent;
+    --nav-action-bg-hover: rgb(7 26 56 / 0.06);
     --nav-primary: #2563eb;
+    --nav-focus: #1d4ed8;
+    --nav-focus-offset: #ffffff;
     background: var(--nav-bg);
     border-color: var(--nav-line);
     color: var(--nav-ink);
@@ -361,21 +366,26 @@
     backdrop-filter: blur(12px);
     box-shadow: 0 8px 28px rgb(7 26 56 / 0.06);
     transition:
-      background-color 280ms ease,
-      border-color 280ms ease,
-      color 280ms ease,
-      box-shadow 280ms ease;
+      background-color 250ms ease,
+      border-color 250ms ease,
+      color 250ms ease,
+      box-shadow 250ms ease;
   }
 
   .public-header[data-nav-surface='hero'] {
-    --nav-bg: rgb(7 26 56 / 0.62);
+    --nav-bg: rgb(7 26 56 / 0.66);
     --nav-solid: #071a38;
     --nav-line: rgb(191 219 254 / 0.2);
     --nav-ink: #f8fbff;
-    --nav-ink-muted: rgb(248 251 255 / 0.84);
+    --nav-ink-muted: rgb(248 251 255 / 0.88);
     --nav-accent: #93c5fd;
-    --nav-outline: rgb(191 219 254 / 0.48);
+    --nav-outline: rgb(255 255 255 / 0.45);
+    --nav-outline-hover: rgb(255 255 255 / 0.7);
+    --nav-action-bg: rgb(255 255 255 / 0.09);
+    --nav-action-bg-hover: rgb(255 255 255 / 0.16);
     --nav-primary: #2563eb;
+    --nav-focus: #bfdbfe;
+    --nav-focus-offset: #071a38;
     box-shadow: none;
   }
 
@@ -393,26 +403,28 @@
     border-left-color: var(--nav-line);
   }
 
-  .public-nav-action {
-    border: 1px solid var(--nav-outline);
-    background: transparent;
-    color: var(--nav-ink);
+  .public-header .public-nav-action {
+    border: 1px solid var(--nav-outline) !important;
+    background: var(--nav-action-bg) !important;
+    color: var(--nav-ink) !important;
+    transition-duration: 250ms !important;
   }
 
-  .public-nav-action:hover {
-    background: rgb(191 219 254 / 0.12);
-    color: var(--nav-ink);
+  .public-header .public-nav-action:hover {
+    border-color: var(--nav-outline-hover) !important;
+    background: var(--nav-action-bg-hover) !important;
+    color: var(--nav-ink) !important;
   }
 
-  .public-nav-action-primary,
-  .public-nav-action-primary:hover {
-    border-color: transparent;
-    background: var(--nav-primary);
-    color: #ffffff;
+  .public-header .public-nav-action-primary,
+  .public-header .public-nav-action-primary:hover {
+    border-color: transparent !important;
+    background: var(--nav-primary) !important;
+    color: #ffffff !important;
   }
 
-  .public-nav-action-primary:hover {
-    background: #1d4ed8;
+  .public-header .public-nav-action-primary:hover {
+    background: #1d4ed8 !important;
   }
 
   .public-nav-menu-button {
@@ -426,14 +438,10 @@
     color: var(--nav-ink);
   }
 
-  .public-header[data-nav-surface='hero'] :focus-visible {
-    --tw-ring-color: #bfdbfe;
-    --tw-ring-offset-color: #071a38;
-  }
-
-  .public-header[data-nav-surface='solid'] :focus-visible {
-    --tw-ring-color: #2563eb;
-    --tw-ring-offset-color: #ffffff;
+  .public-header :focus-visible {
+    outline: 2px solid var(--nav-focus);
+    outline-offset: 2px;
+    box-shadow: none !important;
   }
 
   /* Landing hero ------------------------------------------------------- */

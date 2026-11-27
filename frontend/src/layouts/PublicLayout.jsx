@@ -352,7 +352,7 @@ export default function PublicLayout() {
               <>
                 <Link
                   to="/login"
-                  className={buttonClasses({ variant: 'ghost', size: 'sm', className: 'public-nav-action' })}
+                  className={buttonClasses({ variant: 'ghost', size: 'sm', className: 'public-nav-action px-4' })}
                 >
                   <LogIn className="h-4 w-4" />
                   Masuk
@@ -361,7 +361,7 @@ export default function PublicLayout() {
                   to="/register"
                   className={buttonClasses({
                     size: 'sm',
-                    className: 'public-nav-action public-nav-action-primary',
+                    className: 'public-nav-action public-nav-action-primary px-4',
                   })}
                 >
                   <UserPlus className="h-4 w-4" />
@@ -420,7 +420,7 @@ export default function PublicLayout() {
                       className={buttonClasses({
                         variant: 'ghost',
                         size: 'sm',
-                        className: 'public-nav-action w-full',
+                        className: 'public-nav-action w-full px-4',
                       })}
                       onClick={() => setMobileOpen(false)}
                     >
@@ -431,7 +431,7 @@ export default function PublicLayout() {
                       to="/register"
                       className={buttonClasses({
                         size: 'sm',
-                        className: 'public-nav-action public-nav-action-primary w-full',
+                        className: 'public-nav-action public-nav-action-primary w-full px-4',
                       })}
                       onClick={() => setMobileOpen(false)}
                     >
