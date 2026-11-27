@@ -485,6 +485,39 @@ Jawaban FAQ yang perlu dikonfirmasi ke pihak kampus:
 4. Penanganan perubahan jadwal: teks menyatakan jadwal dan notifikasi diperbarui admin.
 5. Pembatalan pendaftaran: teks mengarah ke administrator kampus.
 
+### 6.9 Ritme Latar Section Landing
+
+Hero, komposisi SVG, dan palet biru putih tidak diubah. Section berikutnya
+memakai ritme: Konteks putih, Alur rekrutmen navy, Lowongan putih, Peran biru
+pucat, Fitur dan FAQ putih, lalu CTA dan footer navy. Warna pita dipasang pada
+elemen `<section>` penuh lebar; seluruh isi memakai satu `.page-section` dengan
+`max-width` yang sama.
+
+Konteks memakai grid CSS murni dengan opacity 5 persen, tanpa animasi, dan
+`mask-image` radial yang memudar ke tepi. Kolom kiri memiliki satu garis
+vertikal tipis hanya pada tampilan desktop. Transisi hero ke Konteks memakai
+gradasi pendek 56 px, atau 48 px di mobile, bukan potongan tajam.
+
+Alur rekrutmen memakai navy yang sama dengan hero, grid dengan warna terang
+5 persen, dan dua lengkungan statis berupa border CSS beropacity rendah.
+Teks judul, peran, nomor tahap, dan isi tahap memakai putih atau biru muda
+dengan kontras AA. Garis pemisah tahap memakai `rgb(191 219 254 / 0.4)` agar
+tetap terbaca pada latar gelap. Animasi reveal dan pin desktop tidak diubah.
+
+Lowongan dan FAQ tetap putih polos tanpa tekstur. Peran memakai `#e7f0ff`
+dengan pemisah vertikal tipis di dua kolom pertama pada desktop dan pemisah
+horizontal di mobile. CTA memakai navy dengan lengkungan CSS halus tanpa glow.
+Footer memakai navy yang sama dan dipisahkan dari CTA oleh garis tipis 1 px.
+
+Verifikasi `sectionbands` **112/112** pada 375, 768, 1024, dan 1440 px:
+warna tiap section sesuai ritme, kontras teks AA di semua section, tidak ada
+overflow horizontal, tidak ada jarak antar section, padding tidak melebihi
+112 px, dan tekstur grid mengecil menjadi 48 px di mobile. Audit lama tetap
+lolos: hero **96/96**, aksesibilitas hero **46/46**, hero fit **62/62**,
+prioritas **128/128**, navbar **47/47**, publik **66/66**, palet **12/12**,
+dan shell **85/85**. `npm run build` berhasil dengan peringatan ukuran chunk
+yang sudah ada.
+
 ## 7. Catatan dan Batasan
 
 - Pengujian memakai server pengembangan Flask dan Vite, bukan konfigurasi
