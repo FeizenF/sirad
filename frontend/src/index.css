@@ -343,23 +343,30 @@
     color: #0f172a;
   }
 
-  .auth-journey .hero-map-path {
-    animation: hero-dash 14s linear 1 both;
+  .auth-panel-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.875rem, 2.4vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    color: #f8fbff;
   }
 
-  .auth-journey .hero-node-pulse {
-    animation: none;
-    opacity: 0.45;
+  .auth-form-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 3vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    color: #0f172a;
   }
 
-  .auth-journey .hero-map-label {
-    font-size: 22px;
-    fill: rgb(248 251 255 / 0.76);
+  .auth-field {
+    @apply min-h-12 rounded-[5px] border border-slate-500 bg-[var(--color-paper)] px-3 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-600 focus:border-brand-600 focus:ring-2 focus:ring-brand-200;
   }
 
-  .auth-journey .hero-map-index {
-    font-size: 18px;
-    fill: rgb(147 197 253 / 0.72);
+  .auth-field[aria-invalid='true'] {
+    @apply border-red-700 focus:border-red-700 focus:ring-red-100;
   }
 
   .flow-path {

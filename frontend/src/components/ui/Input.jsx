@@ -22,7 +22,7 @@ export function Field({
       )}
       {children}
       {error ? (
-        <p className="field-error">
+        <p className="field-error" aria-live="polite">
           <AlertCircle className="h-3.5 w-3.5 shrink-0" />
           {error}
         </p>

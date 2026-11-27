@@ -642,24 +642,43 @@ navbar **61/61**, navbar **47/47**, latar section **108/108**, publik
 kontras AA **48/48**, palet **12/12**, shell dashboard **85/85**, dashboard
 **89/89**, polling OK, dan `npm run build` berhasil.
 
-Penyempurnaan lanjutan Login dan Register mempertahankan split-screen navy,
-grid tipis, tipografi, dan seluruh field. Panel kiri memakai SVG peta proses
-yang sama dengan hero dalam ukuran lebih besar, enam label minimal 12 px dengan
-opasitas 65–80 persen, animasi sekali jalan, tanpa glow. Panel kanan Login
-memakai bingkai tipis 1 px, latar putih, padding 32–40 px, radius kecil, dua
-ornamen sudut, serta baris bantuan dengan email Bagian Akademik. Register
-memakai nilai awal kosong, contoh sebagai placeholder, Fakultas otomatis setelah
-program studi dipilih, ikon field dihapus kecuali tombol mata password, dan
-spacing kelompok dinaikkan tanpa mengubah payload.
+Login dan Register sekarang memakai `AuthShell` bersama: halaman navy dengan
+grid halus, kartu putih terpusat maksimal 1040 px dengan border 1 px, radius
+6 px, padding 12 px, empat ornamen sudut, dan bayangan lembut. Kartu memakai
+grid 5/7; panel kiri navy berisi logo SIRAD, pill “Kembali ke Beranda”, judul
+display dengan satu frasa serif miring berwarna biru muda, serta catatan
+privasi. Login memakai judul panel “Satu ruang untuk seluruh rekrutmen asisten
+dosen.”; Register “Daftar sekali, pantau seluruh seleksi.” dan tiga langkah
+singkat. Peta proses hero tidak dipakai lagi di halaman auth. Copyright berada
+di bawah kartu, bukan di dalam panel. Di bawah 1024 px, kartu penuh lebar tanpa
+latar navy dan ornamen; panel kiri menjadi strip naval setinggi 72 px dengan
+logo dan pill, sementara judul serta catatan privasi disembunyikan. Teks pill
+menjadi “Beranda” di bawah 360 px.
 
-Verifikasi terbaru: `refinecheck` **226/226**, `authcheck` **369/369**,
-`prioritycheck` **135/135**, `landingrefine` **247/247**, `sectionbands`
-**108/108**, `publicaudit` **66/66**, `navbuttons` **61/61**, `contrastcheck`
-**48/48**, `herofit` **62/62**, dan `npm run build` berhasil dengan peringatan
-ukuran chunk yang sudah ada sebelumnya. Screenshot 100 persen zoom tersimpan
-sebagai `refine-login-*.png`, `refine-register-*.png`, dan
-`refine-landing-*.png` untuk 375x667, 768x900, 1024x768, 1366x768, dan
-1440x900.
+Form Login dan Register mempertahankan semua field, autocomplete, validasi,
+payload, dan alur autentikasi. Eyebrow dan tautan kembali di kolom form dihapus.
+Setiap halaman punya satu `h1` 36–40 px dengan satu baris tautan pindah halaman
+langsung di bawahnya. Field seragam: label di atas, tinggi 48 px, border 1 px
+kontras minimal 3:1, radius 5 px, latar `[var(--color-paper)]`, dan ring fokus
+biru 2 px. Ikon di dalam field dihapus kecuali tombol mata password. Error
+menggunakan `aria-live="polite"` dan fokus berpindah ke field invalid pertama.
+Login memakai form yang tervertikal terpusat, dua field, tombol “Masuk” penuh
+lebar, garis tipis, lalu baris bantuan dengan email Bagian Akademik. Register
+mempertahankan kelompok “Akun” dan “Data akademik”, dua kolom, `(opsional)`,
+“Skala 4,00”, helper password, Fakultas otomatis, dan tombol “Buat Akun”
+rata kanan di desktop serta penuh lebar di mobile.
+
+Verifikasi auth baru: `authshellcheck` **405/405** pada 1440x900, 1366x768,
+1024x768, 768x900, 375x667, dan 320x640, termasuk zoom 125% dan 150%. Screenshot
+100% tersimpan sebagai `authshell-login-*.png` dan `authshell-register-*.png`;
+screenshot zoom tersimpan sebagai `authshell-*-zoom-125.png` dan
+`authshell-*-zoom-150.png` untuk setiap viewport. Audit lama `refinecheck`
+dan `authcheck` sudah tidak relevan karena menguji tata letak auth lama.
+Audit lain tetap lolos: `prioritycheck` **135/135**, `landingrefine`
+**247/247**, `sectionbands` **108/108**, `publicaudit` **66/66**, `navbuttons`
+**61/61**, `contrastcheck` **48/48**, `dashboardcheck` **89/89**, `layoutcheck`
+**85/85**, `herocheck` **96/96**, `heroa11y` **46/46**, dan `npm run build`
+berhasil dengan peringatan ukuran chunk yang sudah ada sebelumnya.
 
 Jawaban FAQ berikut masih perlu konfirmasi kampus sebelum dipakai sebagai
 informasi final: biaya pendaftaran, dokumen yang wajib disiapkan, waktu

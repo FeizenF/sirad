@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
-import AuthLayout from '../../layouts/AuthLayout'
+import AuthShell from '../../layouts/AuthShell'
 import Button from '../../components/ui/Button'
 import { Input, PasswordInput, Select, Textarea } from '../../components/ui/Input'
 import { extractFieldErrors } from '../../utils/format'
@@ -126,43 +126,51 @@ export default function RegisterPage() {
   }
 
   return (
-    <AuthLayout
-      formClassName="max-w-2xl"
-      title={
+    <AuthShell
+      panelTitle={
         <>
           Daftar sekali, pantau{' '}
           <span className="hero-editorial text-[#93c5fd]">seluruh seleksi</span>.
         </>
       }
-      description="Isi data diri dan akademik sekali. Data ini dipakai untuk verifikasi dan seleksi."
+      panelDescription="Isi data diri dan akademik sekali. Data ini dipakai untuk verifikasi dan seleksi."
+      steps={[
+        'Buat akun mahasiswa',
+        'Pilih lowongan yang sesuai',
+        'Pantau seleksi hingga pengumuman',
+      ]}
       note="Dokumen Anda tersimpan privat dan hanya dapat dibuka panitia yang berwenang."
+      formTitle="Buat akun mahasiswa"
+      switchPrompt={
+        <>
+          Sudah punya akun?{' '}
+          <Link
+            to="/login"
+            className="inline-flex min-h-11 items-center font-semibold text-brand-700 hover:underline"
+          >
+            Masuk
+          </Link>
+        </>
+      }
     >
-      <div className="border-b border-slate-200 pb-3">
-        <div className="flex items-center gap-2">
-          <span className="h-3 w-0.5 bg-brand-600" aria-hidden="true" />
-          <span className="eyebrow">Registrasi mahasiswa</span>
-        </div>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
-          Buat akun mahasiswa
-        </h2>
-        <p className="mt-1 text-sm text-slate-500">Lengkapi data berikut dengan benar.</p>
-      </div>
-
-      <form ref={formRef} onSubmit={submit} className="mt-5 space-y-5" noValidate>
+      <form ref={formRef} onSubmit={submit} className="space-y-5" noValidate>
         <fieldset>
           <legend className="w-full border-b border-slate-200 pb-2 text-sm font-semibold text-slate-800">
             Akun
           </legend>
           <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
             <Input
+              className="auth-field"
               label="Nama lengkap"
               value={form.nama}
               onChange={setField('nama')}
               error={errors.nama}
               placeholder="Nama sesuai KTM"
+              autoComplete="name"
               required
             />
             <Input
+              className="auth-field"
               label="Email"
               type="email"
               value={form.email}
@@ -173,6 +181,7 @@ export default function RegisterPage() {
               required
             />
             <PasswordInput
+              className="auth-field"
               label="Password"
               value={form.password}
               onChange={setField('password')}
@@ -182,6 +191,7 @@ export default function RegisterPage() {
               required
             />
             <PasswordInput
+              className="auth-field"
               label="Konfirmasi password"
               value={form.konfirmasi}
               onChange={setField('konfirmasi')}
@@ -198,14 +208,17 @@ export default function RegisterPage() {
           </legend>
           <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
             <Input
+              className="auth-field"
               label="NIM"
               value={form.nim}
               onChange={setField('nim')}
               error={errors.nim}
               placeholder="20210001"
+              autoComplete="off"
               required
             />
             <Select
+              className="auth-field"
               label="Program studi"
               value={form.program_studi}
               onChange={setField('program_studi')}
@@ -215,6 +228,7 @@ export default function RegisterPage() {
               required
             />
             <Input
+              className="auth-field"
               label="Fakultas"
               optional
               value={form.fakultas}
@@ -224,6 +238,7 @@ export default function RegisterPage() {
               hint="Diisi otomatis dari program studi dan dapat diubah."
             />
             <Input
+              className="auth-field"
               label="Semester"
               type="number"
               min="1"
@@ -235,6 +250,7 @@ export default function RegisterPage() {
               required
             />
             <Input
+              className="auth-field"
               label="IPK"
               type="number"
               step="0.01"
@@ -248,14 +264,17 @@ export default function RegisterPage() {
               required
             />
             <Input
+              className="auth-field"
               label="Nomor HP"
               optional
               value={form.no_hp}
               onChange={setField('no_hp')}
               error={errors.no_hp}
               placeholder="08xxxxxxxxxx"
+              autoComplete="tel"
             />
             <Textarea
+              className="auth-field"
               label="Alamat"
               optional
               value={form.alamat}
@@ -268,18 +287,19 @@ export default function RegisterPage() {
           </div>
         </fieldset>
 
-        <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-slate-600">
-            Sudah punya akun?{' '}
-            <Link to="/login" className="inline-flex min-h-11 min-w-11 items-center justify-center font-semibold text-brand-600 hover:underline">
-              Masuk
-            </Link>
-          </p>
-          <Button type="submit" size="lg" loading={submitting} iconRight={ArrowRight}>
+        <div className="flex flex-col gap-3 border-t border-slate-200 pt-5 lg:flex-row lg:justify-end">
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            className="h-12 w-full lg:w-auto"
+            loading={submitting}
+            iconRight={ArrowRight}
+          >
             Buat Akun
           </Button>
         </div>
       </form>
-    </AuthLayout>
+    </AuthShell>
   )
 }
