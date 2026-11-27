@@ -4,7 +4,7 @@ const STAGES = [
   { index: '03', label: 'Verifikasi', x: 216, y: 348 },
   { index: '04', label: 'Penjadwalan', x: 286, y: 290 },
   { index: '05', label: 'Penilaian', x: 356, y: 232 },
-  { index: '06', label: 'Pengumuman', x: 430, y: 172 },
+  { index: '06', label: 'Pengumuman', x: 430, y: 172, labelX: 542, labelAnchor: 'end' },
 ]
 
 const GRID_LINES = Array.from({ length: 10 }, (_, index) => index)
@@ -185,7 +185,12 @@ export default function HeroProcessMap() {
               <text x={stage.x + 28} y={stage.y - 14} className="hero-map-index">
                 {stage.index}
               </text>
-              <text x={stage.x + 28} y={stage.y + 26} className="hero-map-label">
+              <text
+                x={stage.labelX ?? stage.x + 28}
+                y={stage.y + 26}
+                textAnchor={stage.labelAnchor ?? 'start'}
+                className="hero-map-label"
+              >
                 {stage.label}
               </text>
             </g>

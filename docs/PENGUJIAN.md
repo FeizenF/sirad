@@ -601,13 +601,17 @@ Keadaan solid setelah hero dan focus ring tidak diubah.
 Hero tidak memakai glow biru kiri bawah lagi. Petunjuk "Gulir ke bawah" tetap
 terlihat tanpa scroll pada 1366x768 dan 1440x900. Angka dan label pada peta
 proses dipisahkan, berukuran minimal 12 px setelah penskalaan SVG, dan tidak
-saling menimpa pada lebar 375, 768, 1024, 1366, dan 1440 px.
+saling menimpa pada lebar 375, 768, 1024, 1366, dan 1440 px. Label terakhir
+dibiarkan utuh dan rata kanan di dalam `viewBox` agar tidak terpotong.
 
 Bagian Alur tetap memakai latar navy, animasi, dan pin desktop. Enam kartu
 diganti jalur dengan enam penanda bernomor, satu penanda di atas setiap tahap.
 Penanda aktif mengikuti scroll, berwarna biru terang, dan garis terisi sampai
-penanda tersebut. Pada layar di bawah 1024 px, jalur menjadi vertikal tanpa
-pin. Lengkung hero diulang dengan opasitas 6–10 persen tanpa glow. Peran,
+penanda tersebut. Ujung garis diukur dari tengah penanda pertama dan terakhir
+agar tidak meleset akibat `gap` grid. Pada layar di bawah 1024 px, jalur
+menjadi vertikal tanpa pin. Untuk `prefers-reduced-motion: reduce`, pin dan
+animasi dimatikan, tetapi progres jalur tetap diperbarui lewat listener scroll
+pasif. Lengkung hero diulang dengan opasitas 6–10 persen tanpa glow. Peran,
 nomor, dan label berukuran minimal 12 px serta lolos AA di atas navy. Tinggi
 section mengikuti isi, kecuali ruang scroll yang disengaja untuk animasi.
 
@@ -627,7 +631,7 @@ memakai navy `#0b2148`, sedikit lebih terang daripada footer `#071a38`,
 dipisahkan garis aksen tipis, dan memakai lengkung hero yang sangat redup tanpa
 glow.
 
-Verifikasi `landingrefine` **234/234** pada 375x667, 768x900, 1024x768,
+Verifikasi `landingrefine` **247/247** pada 375x667, 768x900, 1024x768,
 1366x768, dan 1440x900. Screenshot tersimpan sebagai `refine-375x667.png`,
 `refine-768x900.png`, `refine-1024x768.png`, `refine-1366x768.png`, dan
 `refine-1440x900.png`. Audit lain tetap lolos: prioritas **135/135**, tombol

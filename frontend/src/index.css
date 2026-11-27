@@ -335,8 +335,8 @@
   .flow-track {
     position: absolute;
     top: 13px;
-    left: calc(100% / 12);
-    right: calc(100% / 12);
+    left: calc((100% - 5 * 1rem) / 12);
+    right: calc((100% - 5 * 1rem) / 12);
     height: 1px;
     background: rgb(191 219 254 / 0.35);
     pointer-events: none;

@@ -38,16 +38,43 @@ export function scrollToLandingTarget(target, { offset = NAV_OFFSET } = {}) {
 export default function useLandingMotion() {
   useEffect(() => {
     const root = document.documentElement
-    if (prefersReducedMotion()) {
-      root.classList.add('reduced-motion')
-      return () => root.classList.remove('reduced-motion')
+    const reduced = prefersReducedMotion()
+    const flowRoot = document.querySelector('[data-flow-path]')
+    const flowTrack = flowRoot?.querySelector('.flow-track')
+    const flowSteps = Array.from(document.querySelectorAll('[data-flow-step]'))
+    const getMarkers = () =>
+      flowSteps.map((step) => step.querySelector('.flow-marker')).filter(Boolean)
+
+    const updateFlowGeometry = () => {
+      if (!flowRoot || !flowTrack) return
+      const markers = getMarkers()
+      if (markers.length < 2) return
+
+      const rootRect = flowRoot.getBoundingClientRect()
+      const first = markers[0].getBoundingClientRect()
+      const last = markers[markers.length - 1].getBoundingClientRect()
+      const firstX = first.left + first.width / 2 - rootRect.left
+      const lastX = last.left + last.width / 2 - rootRect.left
+      const firstY = first.top + first.height / 2 - rootRect.top
+      const lastY = last.top + last.height / 2 - rootRect.top
+
+      flowTrack.style.right = 'auto'
+      flowTrack.style.width = '1px'
+      flowTrack.style.height = 'auto'
+
+      if (window.matchMedia('(min-width: 1024px)').matches) {
+        flowTrack.style.left = `${firstX - 0.5}px`
+        flowTrack.style.top = `${firstY - 0.5}px`
+        flowTrack.style.right = `${Math.max(0, rootRect.width - lastX - 0.5)}px`
+        flowTrack.style.height = '1px'
+        flowTrack.style.width = 'auto'
+      } else {
+        flowTrack.style.left = `${firstX - 0.5}px`
+        flowTrack.style.top = `${firstY}px`
+        flowTrack.style.height = `${Math.max(0, lastY - firstY)}px`
+      }
     }
 
-    let lenis
-    let ticker
-    let cancelled = false
-    const flowRoot = document.querySelector('[data-flow-path]')
-    const flowSteps = Array.from(document.querySelectorAll('[data-flow-step]'))
     const setFlowProgress = (progress) => {
       if (!flowRoot || flowSteps.length === 0) return
       const clamped = Math.min(1, Math.max(0, progress))
@@ -58,6 +85,44 @@ export default function useLandingMotion() {
         step.dataset.passed = String(index <= active)
       })
     }
+
+    const reducedFlowProgress = () => {
+      if (!flowRoot) return 0
+      const rect = flowRoot.getBoundingClientRect()
+      const start = window.innerHeight * 0.78
+      const end = window.innerHeight * 0.62
+      return (start - rect.top) / Math.max(1, rect.height + start - end)
+    }
+
+    if (reduced) {
+      root.classList.add('reduced-motion')
+      const update = () => setFlowProgress(reducedFlowProgress())
+      const handleResize = () => {
+        updateFlowGeometry()
+        update()
+      }
+      const observer =
+        typeof ResizeObserver !== 'undefined' && flowRoot
+          ? new ResizeObserver(handleResize)
+          : null
+
+      updateFlowGeometry()
+      update()
+      window.addEventListener('scroll', update, { passive: true })
+      window.addEventListener('resize', handleResize)
+      observer?.observe(flowRoot)
+
+      return () => {
+        root.classList.remove('reduced-motion')
+        window.removeEventListener('scroll', update)
+        window.removeEventListener('resize', handleResize)
+        observer?.disconnect()
+      }
+    }
+
+    let lenis
+    let ticker
+    let cancelled = false
 
     const ctx = gsap.context(() => {
       const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
@@ -129,6 +194,15 @@ export default function useLandingMotion() {
       return () => trigger.kill()
     })
 
+    const handleResize = () => updateFlowGeometry()
+    window.addEventListener('resize', handleResize)
+    ScrollTrigger.addEventListener('refresh', updateFlowGeometry)
+    const observer =
+      typeof ResizeObserver !== 'undefined' && flowRoot
+        ? new ResizeObserver(updateFlowGeometry)
+        : null
+    if (flowRoot) observer?.observe(flowRoot)
+
     if (!cancelled) {
       lenis = new Lenis({ duration: 1.05, smoothWheel: true, touchMultiplier: 1.1 })
       activeLenis = lenis
@@ -137,9 +211,13 @@ export default function useLandingMotion() {
       gsap.ticker.add(ticker)
       gsap.ticker.lagSmoothing(0)
       ScrollTrigger.refresh()
+      updateFlowGeometry()
       document.fonts?.ready
         .then(() => {
-          if (!cancelled) ScrollTrigger.refresh()
+          if (!cancelled) {
+            ScrollTrigger.refresh()
+            updateFlowGeometry()
+          }
         })
         .catch(() => {})
     }
@@ -162,6 +240,9 @@ export default function useLandingMotion() {
 
     return () => {
       cancelled = true
+      window.removeEventListener('resize', handleResize)
+      ScrollTrigger.removeEventListener('refresh', updateFlowGeometry)
+      observer?.disconnect()
       mm.revert()
       ctx.revert()
       magneticHandlers.forEach(({ element, move, leave }) => {
