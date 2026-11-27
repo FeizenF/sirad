@@ -408,6 +408,32 @@ AA lolos**, **85/85 pemeriksaan shell tema lolos**, dan uji polling dengan
 jam tiris memastikan toast perubahan dan indikator `Diperbarui ... lalu`
 muncul. `npm run build` lolos dengan peringatan ukuran chunk yang sudah ada.
 
+### 6.7 Palet Biru dan Putih Tunggal
+
+Seluruh antarmuka memakai satu keluarga warna biru dan putih. Hero tetap
+memakai komposisi charcoal editorial sebelumnya, tetapi permukaannya kini
+navy tua, tipografinya putih, dan aksennya biru muda. Grid, kurva, simpul,
+panel mengambang, dan dua CTA mengikuti aksen yang sama. Nama kelas lama
+`hero-glow-yellow` dan `hero-glow-sage` diganti `hero-glow-blue` dan
+`hero-glow-ice`.
+
+`tailwind.config.js` memetakan `brand`, `sky`, `emerald`, `amber`, `red`, dan
+`violet` ke skala biru. Status tetap dibedakan oleh label dan ikon, bukan warna
+hue baru. `navy` memakai skala biru tua. Token `:root` dan `[data-theme='dark']`
+memakai biru, putih, dan biru muda untuk latar, teks, garis, sidebar, dan
+`--chart-1` sampai `--chart-4`. Kontras tiap seri grafik tetap di atas 3:1.
+
+Halaman publik yang sebelumnya memakai kertas hangat kini memakai
+`#f5f8ff`. Favicon sudah memakai navy dan putih sehingga tidak diubah.
+Backend, endpoint, route, dan autentikasi tidak tersentuh.
+
+Verifikasi: audit palet **12/12 lolos** pada landing, halaman lowongan,
+login, dan tiga dashboard dalam tema terang serta gelap. Audit memeriksa
+`color`, `background`, `border`, `fill`, `stroke`, dan `stop-color`, lalu
+menandai warna jenuh di luar rentang hue biru 185 sampai 265. Regresi tetap
+lolos: navbar 47/47, dashboard 89/89, kontras AA 48/48, shell tema 85/85,
+polling dan toast lolos, serta `npm run build` berhasil.
+
 ## 7. Catatan dan Batasan
 
 - Pengujian memakai server pengembangan Flask dan Vite, bukan konfigurasi
