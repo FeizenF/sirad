@@ -182,10 +182,10 @@ export default function HeroProcessMap() {
                 stroke="rgba(248,251,255,0.26)"
                 strokeWidth="1"
               />
-              <text x={stage.x + 28} y={stage.y - 2} className="hero-map-index">
+              <text x={stage.x + 28} y={stage.y - 14} className="hero-map-index">
                 {stage.index}
               </text>
-              <text x={stage.x + 28} y={stage.y + 11} className="hero-map-label">
+              <text x={stage.x + 28} y={stage.y + 26} className="hero-map-label">
                 {stage.label}
               </text>
             </g>

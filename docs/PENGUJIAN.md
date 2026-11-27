@@ -591,6 +591,57 @@ section **112/112**, hero **96/96**, aksesibilitas hero **46/46**, hero fit
 **62/62**, publik **66/66**, palet **12/12**, dashboard **89/89**, kontras AA
 **48/48**, shell **85/85**, polling OK, dan `npm run build` berhasil.
 
+### 6.12 Perapian Landing dan Alur Berbasis Jalur
+
+Tombol `Masuk` di navbar transparan memakai teks `#ffffff`, border
+`rgb(255 255 255 / 0.6)`, latar `rgb(255 255 255 / 0.12)`, hover latar `0.2`
+dan border `0.8`, serta tinggi 42 px. Tidak ada `opacity` pada tombol.
+Keadaan solid setelah hero dan focus ring tidak diubah.
+
+Hero tidak memakai glow biru kiri bawah lagi. Petunjuk "Gulir ke bawah" tetap
+terlihat tanpa scroll pada 1366x768 dan 1440x900. Angka dan label pada peta
+proses dipisahkan, berukuran minimal 12 px setelah penskalaan SVG, dan tidak
+saling menimpa pada lebar 375, 768, 1024, 1366, dan 1440 px.
+
+Bagian Alur tetap memakai latar navy, animasi, dan pin desktop. Enam kartu
+diganti jalur dengan enam penanda bernomor, satu penanda di atas setiap tahap.
+Penanda aktif mengikuti scroll, berwarna biru terang, dan garis terisi sampai
+penanda tersebut. Pada layar di bawah 1024 px, jalur menjadi vertikal tanpa
+pin. Lengkung hero diulang dengan opasitas 6–10 persen tanpa glow. Peran,
+nomor, dan label berukuran minimal 12 px serta lolos AA di atas navy. Tinggi
+section mengikuti isi, kecuali ruang scroll yang disengaja untuk animasi.
+
+Bagian "Keunggulan sistem" dihapus. Kalimat privasi dipindah ke bagian Peran
+persis sebagai: "Dokumen Anda tersimpan privat, dan setiap perubahan status
+diberitahukan lewat notifikasi." Tombol "Daftar sebagai Mahasiswa" berada di
+barisnya sendiri di bawah tiga kolom, rata kiri; kalimat akun kampus dan tautan
+`Masuk` berada di kanan dan bertumpuk di mobile. Tiga kolom Peran memiliki
+tinggi sama pada desktop.
+
+FAQ memakai judul di atas daftar, satu kolom rata kiri dengan lebar maksimal
+720 px. Dua pertanyaan pertama adalah "Apa itu SI RAD?" dan "Siapa yang dapat
+mendaftar?". Judul section memakai keluarga display yang sama dengan hero,
+weight lebih ringan, tracking rapat. Aksen serif miring hanya pada satu kata di
+judul Konteks ("tersebar") dan satu kata di judul CTA ("berikutnya"). CTA
+memakai navy `#0b2148`, sedikit lebih terang daripada footer `#071a38`,
+dipisahkan garis aksen tipis, dan memakai lengkung hero yang sangat redup tanpa
+glow.
+
+Verifikasi `landingrefine` **234/234** pada 375x667, 768x900, 1024x768,
+1366x768, dan 1440x900. Screenshot tersimpan sebagai `refine-375x667.png`,
+`refine-768x900.png`, `refine-1024x768.png`, `refine-1366x768.png`, dan
+`refine-1440x900.png`. Audit lain tetap lolos: prioritas **135/135**, tombol
+navbar **61/61**, navbar **47/47**, latar section **108/108**, publik
+**66/66**, hero **96/96**, aksesibilitas hero **46/46**, hero fit **62/62**,
+kontras AA **48/48**, palet **12/12**, shell dashboard **85/85**, dashboard
+**89/89**, polling OK, dan `npm run build` berhasil.
+
+Jawaban FAQ berikut masih perlu konfirmasi kampus sebelum dipakai sebagai
+informasi final: biaya pendaftaran, dokumen yang wajib disiapkan, waktu
+pengumuman hasil, alur notifikasi perubahan jadwal, serta kontak dan kebijakan
+pembatalan. Data kontak footer masih berupa contoh: `akademik@kampus.ac.id`,
+`(022) 123-4567`, dan `Gedung Rektorat`.
+
 ## 7. Catatan dan Batasan
 
 - Pengujian memakai server pengembangan Flask dan Vite, bukan konfigurasi

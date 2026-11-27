@@ -5,7 +5,6 @@ import {
   ArrowDown,
   ArrowRight,
   Award,
-  BellRing,
   Briefcase,
   CalendarClock,
   ChevronDown,
@@ -14,8 +13,6 @@ import {
   FileText,
   LayoutDashboard,
   RotateCw,
-  Search,
-  ShieldCheck,
   UserCheck,
   Users,
 } from 'lucide-react'
@@ -108,15 +105,15 @@ const PERAN = [
   },
 ]
 
-const FITUR = [
-  { title: 'Ringkasan sesuai peran', text: 'Ringkasan kerja disusun berdasarkan tugas masing-masing peran.', icon: LayoutDashboard },
-  { title: 'Berkas privat', text: 'Dokumen pendukung disimpan di lokasi yang tidak dapat diakses publik.', icon: ShieldCheck },
-  { title: 'Notifikasi status', text: 'Pendaftar menerima kabar saat berkas diverifikasi atau hasil diumumkan.', icon: BellRing },
-  { title: 'Penilaian terstruktur', text: 'Nilai akademik, teknis, komunikasi, dan sikap dirangkum dalam rekomendasi.', icon: ClipboardCheck },
-  { title: 'Pencarian dan laporan', text: 'Penyaringan, halaman, dan ekspor membantu admin meninjau pendaftar.', icon: Search },
-]
-
 const FAQ = [
+  {
+    question: 'Apa itu SI RAD?',
+    answer: 'SI RAD adalah Sistem Informasi Rekrutmen Asisten Dosen untuk mengelola lowongan, pendaftaran, seleksi, dan pengumuman dalam satu alur.',
+  },
+  {
+    question: 'Siapa yang dapat mendaftar?',
+    answer: 'Mahasiswa yang memenuhi syarat pada lowongan yang dibuka kampus dapat mendaftar melalui halaman registrasi.',
+  },
   {
     question: 'Apakah saya perlu membayar untuk mendaftar?',
     answer: 'Tidak. Pendaftaran asisten dosen melalui SIRAD tidak memungut biaya.',
@@ -210,7 +207,6 @@ export default function LandingPage() {
       <section data-nav-section="beranda" className="hero-shell relative flex min-h-[100svh] flex-col overflow-hidden bg-[#071a38] text-[#f8fbff]">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="hero-glow-blue absolute -right-24 -top-32 h-[34rem] w-[34rem]" />
-          <div className="hero-glow-ice absolute -bottom-40 -left-24 h-[30rem] w-[30rem]" />
           <div className="hero-grid absolute inset-0" />
           <JourneyPath className="absolute inset-0 h-full w-full" />
         </div>
@@ -295,7 +291,13 @@ export default function LandingPage() {
           <div data-reveal className="lg:border-r lg:border-slate-200 lg:pr-12">
             <SectionIntro
               eyebrow="Konteks sistem"
-              title="Proses rekrutmen tidak lagi tersebar di berkas dan pesan."
+              title={
+                <>
+                  Proses rekrutmen tidak lagi{' '}
+                  <span className="hero-editorial text-brand-700">tersebar</span> di berkas dan
+                  pesan.
+                </>
+              }
               text="SIRAD menyimpan setiap langkah di satu tempat sehingga mahasiswa, admin, dan dosen bekerja dari data yang sama."
             />
           </div>
@@ -332,24 +334,35 @@ export default function LandingPage() {
           />
           <div
             data-pin-flow
+            data-flow-path
             data-reveal
-            className="mt-10 grid gap-x-10 border-t border-brand-200/40 lg:grid-cols-3"
+            className="flow-path relative mt-8"
           >
-            {TAHAPAN.map((step, index) => (
-              <div
-                key={step.title}
-                className="flex gap-4 border-b border-l border-brand-200/40 py-5 pl-4 lg:border-l-0 lg:pl-0"
-              >
-                <span className="w-10 shrink-0 font-mono text-2xs font-medium text-brand-300">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <div className="min-w-0">
-                  <p className="eyebrow-mono text-brand-200">{step.role}</p>
-                  <h3 className="mt-1 text-sm font-semibold text-white">{step.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-brand-100">{step.text}</p>
-                </div>
-              </div>
-            ))}
+            <div className="flow-track" aria-hidden="true">
+              <div data-flow-progress className="flow-progress" />
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-6 lg:gap-x-4">
+              {TAHAPAN.map((step, index) => (
+                <article
+                  key={step.title}
+                  data-flow-step
+                  data-active={index === 0 ? 'true' : 'false'}
+                  data-passed={index === 0 ? 'true' : 'false'}
+                  className="flow-step relative ml-3 border-l border-brand-200/40 pb-6 pl-11 last:pb-0 lg:ml-0 lg:border-l-0 lg:pb-0 lg:pl-0 lg:pt-12"
+                >
+                  <span className="flow-marker absolute -left-[14px] top-0 lg:left-1/2 lg:-translate-x-1/2">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="eyebrow-mono text-xs text-brand-200">{step.role}</p>
+                    <h3 className="mt-1 text-sm font-medium text-white">{step.title}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-brand-100 sm:text-sm">
+                      {step.text}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -485,90 +498,66 @@ export default function LandingPage() {
                   <item.icon className="h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-slate-700">{item.text}</p>
-                {item.role === 'Mahasiswa' && (
-                  <Link
-                    to="/register"
-                    className={buttonClasses({ variant: 'secondary', size: 'sm', className: 'mt-6 w-full' })}
-                  >
-                    Daftar sebagai Mahasiswa
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                )}
               </article>
             ))}
           </div>
-          <p data-reveal className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-700">
-            <span>Dosen dan admin masuk dengan akun yang diberikan kampus.</span>
-            <Link to="/login" className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand-700 hover:text-brand-800">
-              Masuk
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <div data-reveal className="mt-8 flex flex-col gap-4 border-t border-slate-300/70 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <Link
+              to="/register"
+              className={buttonClasses({ variant: 'secondary', size: 'sm' })}
+            >
+              Daftar sebagai Mahasiswa
+              <ArrowRight className="h-4 w-4" />
             </Link>
+            <p className="text-sm text-slate-700">
+              Dosen dan admin masuk dengan akun yang diberikan kampus.{' '}
+              <Link to="/login" className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand-700 hover:text-brand-800">
+                Masuk
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </p>
+          </div>
+          <p data-reveal className="mt-4 text-sm leading-relaxed text-slate-700">
+            Dokumen Anda tersimpan privat, dan setiap perubahan status diberitahukan lewat notifikasi.
           </p>
         </div>
       </section>
 
-      <section
-        id="keunggulan"
-        data-band="fitur"
-        className="scroll-mt-24 border-b border-slate-200 bg-white"
-      >
-        <div className="page-section grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-          <SectionIntro
-            eyebrow="Keunggulan sistem"
-            title="Dirancang untuk kebutuhan operasional kampus."
-            text="Fitur mengikuti alur kerja rekrutmen, bukan sekadar kumpulan modul terpisah."
-          />
-          <div data-reveal className="grid gap-x-8 border-t border-slate-200 sm:grid-cols-2">
-            {FITUR.map((item, index) => (
-              <div key={item.title} className="flex gap-3 border-b border-slate-200 py-5">
-                <span className="w-6 shrink-0 font-mono text-2xs text-brand-600">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <div className="min-w-0">
-                  <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                    <item.icon className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{item.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section data-band="faq" className="border-b border-slate-200 bg-white">
-        <div className="page-section grid gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
-          <SectionIntro
-            eyebrow="Pertanyaan umum"
-            title="Hal yang sering ditanyakan pendaftar."
-          />
-          <div data-reveal className="border-t border-slate-300">
-            {FAQ.map((item, index) => (
-              <FaqItem
-                key={item.question}
-                item={item}
-                index={index}
-                open={openFaq === index}
-                onToggle={() => setOpenFaq(openFaq === index ? -1 : index)}
-              />
-            ))}
+      <section id="faq" data-band="faq" className="border-b border-slate-200 bg-white">
+        <div className="page-section">
+          <div className="max-w-[720px]">
+            <SectionIntro
+              eyebrow="Pertanyaan umum"
+              title="Hal yang sering ditanyakan pendaftar."
+            />
+            <div data-reveal className="mt-8 border-t border-slate-300">
+              {FAQ.map((item, index) => (
+                <FaqItem
+                  key={item.question}
+                  item={item}
+                  index={index}
+                  open={openFaq === index}
+                  onToggle={() => setOpenFaq(openFaq === index ? -1 : index)}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       <section
         data-band="cta"
-        className="relative overflow-hidden border-t border-brand-200/30 bg-navy-900 text-white"
+        className="relative overflow-hidden border-t border-brand-300/70 bg-[#0b2148] text-white"
       >
-        <div className="section-curves" aria-hidden="true" />
+        <div className="section-curves cta-curves" aria-hidden="true" />
         <div className="page-section relative z-10 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
           <div data-reveal>
             <div className="flex items-center gap-3">
               <span className="eyebrow-mono text-brand-300">Mulai dari sini</span>
             </div>
-            <h2 className="mt-4 max-w-2xl text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
-              Siap menjadi asisten dosen berikutnya?
+            <h2 className="section-title section-title-light mt-4 max-w-2xl">
+              Siap menjadi asisten dosen{' '}
+              <span className="hero-editorial text-[#93c5fd]">berikutnya</span>?
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-200">
               Lengkapi profil akademik, pilih lowongan yang sesuai, dan unggah dokumen persyaratan.

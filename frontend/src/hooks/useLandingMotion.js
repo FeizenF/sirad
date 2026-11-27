@@ -46,6 +46,19 @@ export default function useLandingMotion() {
     let lenis
     let ticker
     let cancelled = false
+    const flowRoot = document.querySelector('[data-flow-path]')
+    const flowSteps = Array.from(document.querySelectorAll('[data-flow-step]'))
+    const setFlowProgress = (progress) => {
+      if (!flowRoot || flowSteps.length === 0) return
+      const clamped = Math.min(1, Math.max(0, progress))
+      const active = Math.min(flowSteps.length - 1, Math.round(clamped * (flowSteps.length - 1)))
+      flowRoot.style.setProperty('--flow-progress', String(active / (flowSteps.length - 1 || 1)))
+      flowSteps.forEach((step, index) => {
+        step.dataset.active = String(index === active)
+        step.dataset.passed = String(index <= active)
+      })
+    }
+
     const ctx = gsap.context(() => {
       const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
       intro
@@ -96,6 +109,22 @@ export default function useLandingMotion() {
         end: '+=260',
         pin: true,
         pinSpacing: true,
+        onUpdate: (self) => setFlowProgress(self.progress),
+        onLeave: () => setFlowProgress(1),
+        onLeaveBack: () => setFlowProgress(0),
+      })
+      return () => trigger.kill()
+    })
+
+    mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
+      if (!flowRoot) return undefined
+      const trigger = ScrollTrigger.create({
+        trigger: flowRoot,
+        start: 'top 78%',
+        end: 'bottom 62%',
+        onUpdate: (self) => setFlowProgress(self.progress),
+        onLeave: () => setFlowProgress(1),
+        onLeaveBack: () => setFlowProgress(0),
       })
       return () => trigger.kill()
     })
