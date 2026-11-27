@@ -208,10 +208,10 @@ export default function LandingPage() {
 
   return (
     <div>
-      <section data-nav-section="beranda" className="hero-shell relative overflow-hidden bg-[#11130f] text-[#f4f2ea]">
+      <section data-nav-section="beranda" className="hero-shell relative overflow-hidden bg-[#071a38] text-[#f8fbff]">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <div className="hero-glow-yellow absolute -right-24 -top-32 h-[34rem] w-[34rem]" />
-          <div className="hero-glow-sage absolute -bottom-40 -left-24 h-[30rem] w-[30rem]" />
+          <div className="hero-glow-blue absolute -right-24 -top-32 h-[34rem] w-[34rem]" />
+          <div className="hero-glow-ice absolute -bottom-40 -left-24 h-[30rem] w-[30rem]" />
           <div className="hero-grid absolute inset-0" />
           <svg
             className="absolute inset-0 h-full w-full"
@@ -221,7 +221,7 @@ export default function LandingPage() {
             <path
               d="M-120 700 C 240 620 470 780 820 560 S 1220 300 1560 380"
               fill="none"
-              stroke="rgba(228,196,122,0.10)"
+              stroke="rgba(147,197,253,0.14)"
               strokeWidth="1"
             />
             <path
@@ -236,13 +236,13 @@ export default function LandingPage() {
         <div className="relative mx-auto grid max-w-content grid-cols-1 gap-12 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-16 lg:px-8 lg:py-20">
           <div className="min-w-0">
             <div data-hero-eyebrow className="flex items-center gap-2.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#e4c47a]" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#93c5fd]" aria-hidden="true" />
               <span className="eyebrow-mono text-white/50">
                 SIRAD / Sistem Rekrutmen Asisten Dosen
               </span>
             </div>
 
-            <h1 className="mt-6 max-w-[22ch] text-[2.35rem] font-medium leading-[1.04] tracking-[-0.045em] text-[#f7f5ed] sm:text-[3rem] lg:text-[3.5rem]">
+            <h1 className="mt-6 max-w-[22ch] text-[2.35rem] font-medium leading-[1.04] tracking-[-0.045em] text-[#f8fbff] sm:text-[3rem] lg:text-[3.5rem]">
               {words.map((word, index) => (
                 <Fragment key={`${word}-${index}`}>
                   <span className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
@@ -255,7 +255,7 @@ export default function LandingPage() {
               <span className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
                 <span
                   data-hero-word
-                  className="word-reveal hero-editorial text-[#e6c77e]"
+                  className="word-reveal hero-editorial text-[#93c5fd]"
                 >
                   {headlineAccent}
                 </span>
@@ -346,7 +346,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="alur" data-nav-section="alur" className="scroll-mt-24 border-y border-slate-200 bg-[#f7f6f2] py-16 lg:py-24">
+      <section id="alur" data-nav-section="alur" className="scroll-mt-24 border-y border-slate-200 bg-[#f5f8ff] py-16 lg:py-24">
         <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
           <SectionIntro
             eyebrow="Alur rekrutmen"
@@ -424,7 +424,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="peran" data-nav-section="peran" className="scroll-mt-24 border-y border-slate-200 bg-[#f7f6f2] py-16 lg:py-24">
+      <section id="peran" data-nav-section="peran" className="scroll-mt-24 border-y border-slate-200 bg-[#f5f8ff] py-16 lg:py-24">
         <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
           <SectionIntro
             eyebrow="Tiga peran"
@@ -492,7 +492,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="border-y border-slate-200 bg-[#f7f6f2] py-16 lg:py-24">
+      <section className="border-y border-slate-200 bg-[#f5f8ff] py-16 lg:py-24">
         <div className="mx-auto grid max-w-content gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16 lg:px-8">
           <SectionIntro
             eyebrow="Pertanyaan umum"

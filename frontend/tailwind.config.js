@@ -1,28 +1,56 @@
 /** @type {import('tailwindcss').Config} */
+const blue = {
+  50: '#eff6ff',
+  100: '#dbeafe',
+  200: '#bfdbfe',
+  300: '#93c5fd',
+  400: '#60a5fa',
+  500: '#3b82f6',
+  600: '#2563eb',
+  700: '#1d4ed8',
+  800: '#1e40af',
+  900: '#1e3a8a',
+}
+
+const deepBlue = {
+  ...blue,
+  500: '#2563eb',
+  700: '#1e40af',
+  800: '#1e3a8a',
+  900: '#172554',
+}
+
+const indigoBlue = {
+  50: '#eef2ff',
+  100: '#e0e7ff',
+  200: '#c7d2fe',
+  300: '#a5b4fc',
+  400: '#818cf8',
+  500: '#4f46e5',
+  600: '#4338ca',
+  700: '#3730a3',
+  800: '#312e81',
+  900: '#272c6b',
+}
+
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
         navy: {
-          50: '#eef2ff',
-          100: '#e0e7ff',
-          700: '#1e3a8a',
-          800: '#172554',
-          900: '#0f172a',
-        },
-        brand: {
           50: '#eff6ff',
           100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
+          700: '#1e3a8a',
+          800: '#172554',
+          900: '#071a38',
         },
+        brand: blue,
+        sky: blue,
+        emerald: blue,
+        amber: deepBlue,
+        red: deepBlue,
+        violet: indigoBlue,
       },
       fontSize: {
         '2xs': ['0.75rem', { lineHeight: '1rem' }],

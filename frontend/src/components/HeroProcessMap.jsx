@@ -42,16 +42,16 @@ export default function HeroProcessMap() {
     <div className="relative">
       <div
         data-hero-panel
-        className="hero-float-panel absolute left-0 top-2 z-10 hidden w-48 border border-white/10 bg-[#171a14]/85 p-3.5 backdrop-blur-sm sm:block"
+        className="hero-float-panel absolute left-0 top-2 z-10 hidden w-48 border border-white/10 bg-[#0b2147]/85 p-3.5 backdrop-blur-sm sm:block"
       >
-        <p className="eyebrow-mono text-[10px] text-[#e4c47a]/80">Alur seleksi</p>
+        <p className="eyebrow-mono text-[10px] text-[#93c5fd]/85">Alur seleksi</p>
         <p className="mt-1 text-sm font-medium text-white">Enam tahap terhubung</p>
         <div className="mt-2.5 flex items-center gap-2">
-          <span className="h-1 w-1 rounded-full bg-[#a9b8a1]" aria-hidden="true" />
+          <span className="h-1 w-1 rounded-full bg-[#bfdbfe]" aria-hidden="true" />
           <span className="text-[11px] text-white/65">Publikasi sampai pengumuman</span>
         </div>
         <div className="mt-3 h-px w-full bg-white/10" aria-hidden="true">
-          <div className="h-px w-1/6 bg-[#e4c47a]" />
+          <div className="h-px w-1/6 bg-[#93c5fd]" />
         </div>
       </div>
 
@@ -66,9 +66,9 @@ export default function HeroProcessMap() {
             <rect x="18" y="24" width="524" height="512" />
           </clipPath>
           <linearGradient id="hero-map-stroke" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stopColor="#e4c47a" stopOpacity="0.04" />
-            <stop offset="55%" stopColor="#e4c47a" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#e4c47a" stopOpacity="0.9" />
+            <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.04" />
+            <stop offset="55%" stopColor="#60a5fa" stopOpacity="0.5" />
+            <stop offset="100%" stopColor="#93c5fd" stopOpacity="0.95" />
           </linearGradient>
         </defs>
 
@@ -79,7 +79,7 @@ export default function HeroProcessMap() {
           height="520"
           transform="rotate(-7 287 274)"
           fill="none"
-          stroke="rgba(228,196,122,0.10)"
+          stroke="rgba(147,197,253,0.14)"
           strokeWidth="1"
         />
 
@@ -140,7 +140,7 @@ export default function HeroProcessMap() {
           ))}
         </g>
 
-        <g fill="#e4c47a" aria-hidden="true">
+        <g fill="#93c5fd" aria-hidden="true">
           {DOTS.map(([cx, cy], index) => (
             <circle key={`dot-${index}`} cx={cx} cy={cy} r="1.8" opacity="0.45" />
           ))}
@@ -154,8 +154,8 @@ export default function HeroProcessMap() {
                 cx={stage.x}
                 cy={stage.y}
                 r="15"
-                fill="rgba(17,19,15,0.55)"
-                stroke="rgba(228,196,122,0.18)"
+                fill="rgba(7,26,56,0.6)"
+                stroke="rgba(147,197,253,0.24)"
                 strokeWidth="1"
               />
               <circle
@@ -164,7 +164,7 @@ export default function HeroProcessMap() {
                 cy={stage.y}
                 r="10"
                 fill="none"
-                stroke="rgba(228,196,122,0.5)"
+                stroke="rgba(147,197,253,0.6)"
                 strokeWidth="1"
                 style={{ animationDelay: `${index * 0.45}s` }}
               />
@@ -173,14 +173,14 @@ export default function HeroProcessMap() {
                 cx={stage.x}
                 cy={stage.y}
                 r="4.2"
-                fill="#e4c47a"
+                fill="#93c5fd"
               />
               <line
                 x1={stage.x + 11}
                 y1={stage.y}
                 x2={stage.x + 22}
                 y2={stage.y}
-                stroke="rgba(244,242,234,0.22)"
+                stroke="rgba(248,251,255,0.26)"
                 strokeWidth="1"
               />
               <text x={stage.x + 28} y={stage.y - 2} className="hero-map-index">
@@ -200,7 +200,7 @@ export default function HeroProcessMap() {
       >
         {STAGES.map((stage) => (
           <li key={stage.index} className="flex items-center gap-2 text-xs text-white/65">
-            <span className="font-mono text-[10px] text-[#e4c47a]">{stage.index}</span>
+            <span className="font-mono text-[10px] text-[#93c5fd]">{stage.index}</span>
             {stage.label}
           </li>
         ))}
