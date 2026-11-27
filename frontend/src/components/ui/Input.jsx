@@ -27,7 +27,7 @@ export function Field({
           {error}
         </p>
       ) : (
-        hint && <p className="mt-1.5 text-xs text-slate-600">{hint}</p>
+        hint && <p className="field-hint mt-1.5 text-[13px] leading-relaxed text-slate-600">{hint}</p>
       )}
     </div>
   )
@@ -134,9 +134,10 @@ export function PasswordInput({
           onMouseDown={(event) => event.preventDefault()}
           onClick={toggleVisibility}
           aria-label={visible ? 'Sembunyikan password' : 'Tampilkan password'}
+          title={visible ? 'Sembunyikan password' : 'Tampilkan password'}
           aria-pressed={visible}
           aria-controls={inputId}
-          className="flex h-11 w-11 items-center justify-center rounded-md text-slate-500 transition-colors hover:text-slate-800"
+          className="flex h-12 w-12 items-center justify-center rounded-md text-slate-600 transition-colors hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-brand-500"
         >
           {visible ? (
             <EyeOff className="h-4 w-4" aria-hidden="true" />

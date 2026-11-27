@@ -642,38 +642,85 @@ navbar **61/61**, navbar **47/47**, latar section **108/108**, publik
 kontras AA **48/48**, palet **12/12**, shell dashboard **85/85**, dashboard
 **89/89**, polling OK, dan `npm run build` berhasil.
 
-Login dan Register sekarang memakai `AuthShell` bersama: halaman navy dengan
-grid halus, kartu putih terpusat maksimal 1040 px dengan border 1 px, radius
-6 px, padding 12 px, empat ornamen sudut, dan bayangan lembut. Kartu memakai
-grid 5/7; panel kiri navy berisi logo SIRAD, pill “Kembali ke Beranda”, judul
-display dengan satu frasa serif miring berwarna biru muda, serta catatan
-privasi. Login memakai judul panel “Satu ruang untuk seluruh rekrutmen asisten
-dosen.”; Register “Daftar sekali, pantau seluruh seleksi.” dan tiga langkah
-singkat. Peta proses hero tidak dipakai lagi di halaman auth. Copyright berada
-di bawah kartu, bukan di dalam panel. Di bawah 1024 px, kartu penuh lebar tanpa
-latar navy dan ornamen; panel kiri menjadi strip naval setinggi 72 px dengan
-logo dan pill, sementara judul serta catatan privasi disembunyikan. Teks pill
-menjadi “Beranda” di bawah 360 px.
+Finalisasi auth memakai `AuthPanel` bersama di dalam `AuthShell`: halaman navy
+ber-grid halus dengan `min-height: 100svh` dan padding 24 px, kartu terpusat
+maksimal 1040 px dengan latar token putih/ivory, border 1 px, radius 4–6 px,
+padding 12 px, dan bayangan lembut. Kartu memakai grid 5/7 dan tinggi konstan
+`clamp(560px, 72svh, 680px)` untuk Login, Register langkah 1, dan Register
+langkah 2. Empat ornamen sudut berada 8 px di luar kartu, panjang 16 px, tebal
+1,5 px, dan putih 45–55 persen. Panel navy memakai grid halus plus gradien
+linier sangat redup; baris atas berisi logo SIRAD, subtitle 12–13 px, dan pill
+“Kembali ke Beranda” tinggi 44 px dengan `white-space: nowrap`, latar putih 12
+persen, dan border putih 25 persen. Di bawah lebar panel 480 px, subtitle
+disembunyikan dan label pill menjadi “Beranda”.
 
-Form Login dan Register mempertahankan semua field, autocomplete, validasi,
-payload, dan alur autentikasi. Eyebrow dan tautan kembali di kolom form dihapus.
-Setiap halaman punya satu `h1` 36–40 px dengan satu baris tautan pindah halaman
-langsung di bawahnya. Field seragam: label di atas, tinggi 48 px, border 1 px
-kontras minimal 3:1, radius 5 px, latar `[var(--color-paper)]`, dan ring fokus
-biru 2 px. Ikon di dalam field dihapus kecuali tombol mata password. Error
-menggunakan `aria-live="polite"` dan fokus berpindah ke field invalid pertama.
-Login memakai form yang tervertikal terpusat, dua field, tombol “Masuk” penuh
-lebar, garis tipis, lalu baris bantuan dengan email Bagian Akademik. Register
-mempertahankan kelompok “Akun” dan “Data akademik”, dua kolom, `(opsional)`,
-“Skala 4,00”, helper password, Fakultas otomatis, dan tombol “Buat Akun”
-rata kanan di desktop serta penuh lebar di mobile.
+Blok bawah panel memakai judul 30–34 px dengan satu frasa serif miring biru
+muda, deskripsi 15–16 px, dan catatan privasi minimal 12 px yang lolos AA.
+Judul Login: “Satu ruang untuk seluruh rekrutmen asisten dosen.” dengan frasa
+“asisten dosen”; deskripsi “Kelola lowongan, pendaftaran, seleksi, dan
+pengumuman dalam satu sistem.” Judul Register: “Daftar sekali, pantau seluruh
+seleksi.” dengan frasa “seluruh seleksi”; deskripsi “Data Anda dipakai untuk
+verifikasi dan seleksi.” Catatan kedua halaman persis “Dokumen Anda tersimpan
+privat dan hanya dapat dibuka panitia yang berwenang.” Tidak ada path SVG, daftar
+langkah, atau teks absolut bertumpuk di panel. `HeroProcessMap` tetap hanya di
+halaman landing.
 
-Verifikasi auth baru: `authshellcheck` **405/405** pada 1440x900, 1366x768,
-1024x768, 768x900, 375x667, dan 320x640, termasuk zoom 125% dan 150%. Screenshot
-100% tersimpan sebagai `authshell-login-*.png` dan `authshell-register-*.png`;
-screenshot zoom tersimpan sebagai `authshell-*-zoom-125.png` dan
-`authshell-*-zoom-150.png` untuk setiap viewport. Audit lama `refinecheck`
-dan `authcheck` sudah tidak relevan karena menguji tata letak auth lama.
+Kolom form memakai blok maksimal 440 px dengan padding horizontal 40–56 px, satu
+`h1` berukuran `clamp(28px, 2.6vw, 36px)`, tanpa eyebrow dan tanpa tautan home
+di kolom form. Baris pindah halaman langsung di bawah `h1`: Login “Belum punya
+akun? Daftar sebagai mahasiswa”; Register “Sudah punya akun? Masuk”. Field
+memakai label di atas 14–15 px, tinggi 48 px, border 1 px kontras minimal 3:1,
+radius 4–6 px, latar token tinted, teks 16 px, dan ring fokus biru 2 px. Satu-satunya
+ikon di dalam field adalah mata password di kanan dengan `aria-label`,
+`aria-pressed`, dan tooltip yang berubah. Error berada di bawah field, memakai
+ikon plus teks merah AA, `aria-live="polite"`, dan memindahkan fokus ke field
+invalid pertama.
+
+Login mempertahankan field Email dan Password, tombol “Masuk” penuh lebar setinggi
+48 px, garis tipis, lalu “Butuh bantuan masuk? Hubungi Bagian Akademik” dengan
+email Bagian Akademik yang sudah ada. Pesan gagal persis “Email atau password
+tidak sesuai. Periksa kembali, lalu coba lagi.”; saat memproses tombol disable
+dan teksnya “Memproses...”. Kartu Login muat di 1366x768 tanpa scroll.
+
+Register memakai satu state form dan dua langkah. API dipanggil sekali di akhir
+langkah 2 dengan payload yang sama; `konfirmasi` tidak dikirim. Indikator memakai
+“Langkah 1 dari 2” / “Langkah 2 dari 2”, nama “Akun” / “Data akademik”, dua
+segmen garis tipis, dan `<ol>` dengan `aria-current="step"`. Langkah 1 berisi
+Nama lengkap, Email, Password, dan Konfirmasi password dalam satu kolom dengan
+helper “Minimal 8 karakter, kombinasi huruf dan angka.” serta tombol “Lanjut”
+penuh lebar; Enter menjalankan “Lanjut”, dan field invalid membuat halaman tetap
+di langkah 1 dengan fokus pada error pertama. Langkah 2 berisi pasangan
+NIM/Program studi, Fakultas/Semester, dan IPK/Nomor HP plus textarea Alamat dua
+baris. Penanda `(opsional)` dipakai pada Fakultas, Nomor HP, dan Alamat; hint
+“Skala 4,00” dan “Terisi otomatis dari program studi dan dapat diubah” tetap
+ada. Tombol “Kembali” sekunder di kiri dan “Buat Akun” primer di kanan; “Kembali”
+menjaga semua nilai. Error field langkah 1 dari server mengembalikan ke langkah 1
+dan memfokuskan field itu; error lain tetap di langkah 2. Pesan validasi yang
+diperbolehkan dipakai persis, termasuk “Nama lengkap wajib diisi.”, “Format email
+belum benar.”, “Password minimal 8 karakter dan berisi huruf serta angka.”,
+“Konfirmasi password belum sama.”, “NIM wajib diisi.”, dan “IPK harus berupa angka
+antara 0 dan 4,00.”
+
+Di bawah 1024 px, kartu penuh lebar tanpa latar navy dan ornamen; panel menjadi
+strip navy sekitar 72 px dengan logo di kiri dan pill “Beranda” di kanan. Form
+satu kolom dan semua tombol penuh lebar; pasangan langkah 2 bertumpuk di bawah
+480 px, tanpa overflow horizontal pada 320 px. Label terhubung, autocomplete
+`email`, `current-password`, `new-password`, dan `name` sesuai field, urutan Tab
+logis, target sentuh minimal 48 px kecuali pill 44 px, serta status tidak hanya
+ditandai warna. Transisi hanya hover, focus, dan fade langkah 150 ms, dan dimatikan
+pada `prefers-reduced-motion: reduce`. Tidak ada gradient glow, blob, shadow tebal,
+judul lebih dari 40 px, ikon dekoratif, emoji, animasi masuk bertahap, latar
+beranimasi, kalimat marketing, atau tanda hubung ganda pada teks yang terlihat.
+
+Verifikasi akhir `authfinalcheck` **855/855** pada 1440x900, 1366x768, 1024x768,
+768x900, 375x667, dan 320x640, termasuk zoom 125% dan 150%; pemeriksaan mencakup
+geometri konstan, tidak ada tabrakan atau pemotongan teks, tidak ada overflow
+pada 320 px, kontras AA, dan alur login/register serta redirect peran. Screenshot
+tersimpan sebagai `authfinal-login-*.png`, `authfinal-register-step1-before-*.png`,
+`authfinal-register-step2-*.png`, `authfinal-login-zoom-125-*.png`,
+`authfinal-login-zoom-150-*.png`, `authfinal-register-zoom-125-*.png`, dan
+`authfinal-register-zoom-150-*.png`. Audit `refinecheck`, `authcheck`, dan
+`authshellcheck` sudah tidak relevan karena menguji tata letak auth sebelumnya.
 Audit lain tetap lolos: `prioritycheck` **135/135**, `landingrefine`
 **247/247**, `sectionbands` **108/108**, `publicaudit` **66/66**, `navbuttons`
 **61/61**, `contrastcheck` **48/48**, `dashboardcheck` **89/89**, `layoutcheck`

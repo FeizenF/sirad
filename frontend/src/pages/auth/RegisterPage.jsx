@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import AuthShell from '../../layouts/AuthShell'
@@ -48,11 +47,15 @@ const initialForm = {
   alamat: '',
 }
 
+const ACCOUNT_FIELDS = ['nama', 'email', 'password', 'konfirmasi']
+const STEP_NAMES = { 1: 'Akun', 2: 'Data akademik' }
+
 export default function RegisterPage() {
   const { user, loading, register } = useAuth()
   const toast = useToast()
   const navigate = useNavigate()
   const formRef = useRef(null)
+  const [step, setStep] = useState(1)
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
@@ -61,7 +64,9 @@ export default function RegisterPage() {
 
   const focusFirstError = () => {
     requestAnimationFrame(() => {
-      formRef.current?.querySelector('[aria-invalid="true"]')?.focus()
+      requestAnimationFrame(() => {
+        formRef.current?.querySelector('[aria-invalid="true"]')?.focus()
+      })
     })
   }
 
@@ -75,18 +80,26 @@ export default function RegisterPage() {
     setErrors((current) => ({ ...current, [field]: undefined }))
   }
 
-  const validate = () => {
+  const validateAccount = () => {
     const next = {}
-    if (form.nama.trim().length < 3) next.nama = 'Nama minimal 3 karakter.'
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email)) next.email = 'Format email tidak valid.'
-    if (form.password.length < 8) next.password = 'Password minimal 8 karakter.'
-    else if (!/[A-Za-z]/.test(form.password) || !/\d/.test(form.password)) {
-      next.password = 'Password harus mengandung huruf dan angka.'
+    if (form.nama.trim().length < 3) next.nama = 'Nama lengkap wajib diisi.'
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email)) next.email = 'Format email belum benar.'
+    if (
+      form.password.length < 8 ||
+      !/[A-Za-z]/.test(form.password) ||
+      !/\d/.test(form.password)
+    ) {
+      next.password = 'Password minimal 8 karakter dan berisi huruf serta angka.'
     }
-    if (form.password !== form.konfirmasi) next.konfirmasi = 'Konfirmasi password tidak cocok.'
-    if (!/^[A-Za-z0-9.\-]{4,20}$/.test(form.nim)) {
-      next.nim = 'NIM harus 4-20 karakter.'
+    if (form.password !== form.konfirmasi) {
+      next.konfirmasi = 'Konfirmasi password belum sama.'
     }
+    return next
+  }
+
+  const validateAcademic = () => {
+    const next = {}
+    if (!/^[A-Za-z0-9.\-]{4,20}$/.test(form.nim)) next.nim = 'NIM wajib diisi.'
     if (!form.program_studi) next.program_studi = 'Program studi wajib dipilih.'
     const semester = Number(form.semester)
     if (!form.semester || semester < 1 || semester > 14) {
@@ -94,19 +107,41 @@ export default function RegisterPage() {
     }
     const ipk = Number(form.ipk)
     if (form.ipk === '' || Number.isNaN(ipk) || ipk < 0 || ipk > 4) {
-      next.ipk = 'IPK harus antara 0 dan 4.'
+      next.ipk = 'IPK harus berupa angka antara 0 dan 4,00.'
     }
     return next
   }
 
-  const submit = async (event) => {
-    event.preventDefault()
-    const next = validate()
+  const goNext = () => {
+    const next = validateAccount()
     if (Object.keys(next).length) {
       setErrors(next)
       focusFirstError()
       return
     }
+    setErrors({})
+    setStep(2)
+  }
+
+  const goBack = () => {
+    setErrors({})
+    setStep(1)
+  }
+
+  const submit = async (event) => {
+    event.preventDefault()
+    if (step === 1) {
+      goNext()
+      return
+    }
+
+    const next = validateAcademic()
+    if (Object.keys(next).length) {
+      setErrors(next)
+      focusFirstError()
+      return
+    }
+
     setSubmitting(true)
     setErrors({})
     try {
@@ -118,6 +153,7 @@ export default function RegisterPage() {
     } catch (error) {
       const parsed = extractFieldErrors(error)
       setErrors(parsed.errors)
+      if (ACCOUNT_FIELDS.some((field) => parsed.errors[field])) setStep(1)
       focusFirstError()
       toast.error(parsed.message)
     } finally {
@@ -133,12 +169,7 @@ export default function RegisterPage() {
           <span className="hero-editorial text-[#93c5fd]">seluruh seleksi</span>.
         </>
       }
-      panelDescription="Isi data diri dan akademik sekali. Data ini dipakai untuk verifikasi dan seleksi."
-      steps={[
-        'Buat akun mahasiswa',
-        'Pilih lowongan yang sesuai',
-        'Pantau seleksi hingga pengumuman',
-      ]}
+      panelDescription="Data Anda dipakai untuk verifikasi dan seleksi."
       note="Dokumen Anda tersimpan privat dan hanya dapat dibuka panitia yang berwenang."
       formTitle="Buat akun mahasiswa"
       switchPrompt={
@@ -146,158 +177,192 @@ export default function RegisterPage() {
           Sudah punya akun?{' '}
           <Link
             to="/login"
-            className="inline-flex min-h-11 items-center font-semibold text-brand-700 hover:underline"
+            className="inline-flex min-h-12 items-center font-semibold text-brand-700 hover:underline focus-visible:ring-2 focus-visible:ring-brand-500"
           >
             Masuk
           </Link>
         </>
       }
     >
+      <div className="mb-4">
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="text-[13px] font-medium text-slate-600">Langkah {step} dari 2</p>
+          <p className="text-sm font-semibold text-slate-900">{STEP_NAMES[step]}</p>
+        </div>
+        <ol className="mt-2 flex gap-2" aria-label="Langkah pendaftaran">
+          {[1, 2].map((value) => (
+            <li
+              key={value}
+              aria-current={step === value ? 'step' : undefined}
+              className={`h-1 flex-1 rounded-full ${step === value ? 'bg-brand-600' : 'bg-slate-200'}`}
+            >
+              <span className="sr-only">Langkah {value}: {STEP_NAMES[value]}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
       <form ref={formRef} onSubmit={submit} className="space-y-5" noValidate>
-        <fieldset>
-          <legend className="w-full border-b border-slate-200 pb-2 text-sm font-semibold text-slate-800">
-            Akun
-          </legend>
-          <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
-            <Input
-              className="auth-field"
-              label="Nama lengkap"
-              value={form.nama}
-              onChange={setField('nama')}
-              error={errors.nama}
-              placeholder="Nama sesuai KTM"
-              autoComplete="name"
-              required
-            />
-            <Input
-              className="auth-field"
-              label="Email"
-              type="email"
-              value={form.email}
-              onChange={setField('email')}
-              error={errors.email}
-              placeholder="nama@kampus.ac.id"
-              autoComplete="email"
-              required
-            />
-            <PasswordInput
-              className="auth-field"
-              label="Password"
-              value={form.password}
-              onChange={setField('password')}
-              error={errors.password}
-              hint="Minimal 8 karakter, kombinasi huruf dan angka."
-              autoComplete="new-password"
-              required
-            />
-            <PasswordInput
-              className="auth-field"
-              label="Konfirmasi password"
-              value={form.konfirmasi}
-              onChange={setField('konfirmasi')}
-              error={errors.konfirmasi}
-              autoComplete="new-password"
-              required
-            />
-          </div>
-        </fieldset>
+        <div key={step} className="auth-step-panel space-y-3">
+          {step === 1 ? (
+            <div className="space-y-3">
+              <Input
+                className="auth-field"
+                label="Nama lengkap"
+                value={form.nama}
+                onChange={setField('nama')}
+                error={errors.nama}
+                placeholder="Nama sesuai KTM"
+                autoComplete="name"
+                required
+              />
+              <Input
+                className="auth-field"
+                label="Email"
+                type="email"
+                value={form.email}
+                onChange={setField('email')}
+                error={errors.email}
+                placeholder="nama@kampus.ac.id"
+                autoComplete="email"
+                required
+              />
+              <PasswordInput
+                className="auth-field"
+                label="Password"
+                value={form.password}
+                onChange={setField('password')}
+                error={errors.password}
+                hint="Minimal 8 karakter, kombinasi huruf dan angka."
+                autoComplete="new-password"
+                required
+              />
+              <PasswordInput
+                className="auth-field"
+                label="Konfirmasi password"
+                value={form.konfirmasi}
+                onChange={setField('konfirmasi')}
+                error={errors.konfirmasi}
+                autoComplete="new-password"
+                required
+              />
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-2 min-[480px]:grid-cols-2">
+              <Input
+                className="auth-field"
+                label="NIM"
+                value={form.nim}
+                onChange={setField('nim')}
+                error={errors.nim}
+                placeholder="20210001"
+                autoComplete="off"
+                required
+              />
+              <Select
+                className="auth-field"
+                label="Program studi"
+                value={form.program_studi}
+                onChange={setField('program_studi')}
+                error={errors.program_studi}
+                placeholder="Pilih program studi"
+                options={PROGRAM_STUDI.map((prodi) => ({ value: prodi, label: prodi }))}
+                required
+              />
+              <Input
+                className="auth-field"
+                label="Fakultas"
+                optional
+                value={form.fakultas}
+                onChange={setField('fakultas')}
+                error={errors.fakultas}
+                placeholder="Terisi otomatis"
+                hint="Terisi otomatis dari program studi dan dapat diubah"
+              />
+              <Input
+                className="auth-field"
+                label="Semester"
+                type="number"
+                min="1"
+                max="14"
+                value={form.semester}
+                onChange={setField('semester')}
+                error={errors.semester}
+                placeholder="6"
+                required
+              />
+              <Input
+                className="auth-field"
+                label="IPK"
+                type="number"
+                step="0.01"
+                min="0"
+                max="4"
+                value={form.ipk}
+                onChange={setField('ipk')}
+                error={errors.ipk}
+                placeholder="3.50"
+                hint="Skala 4,00"
+                required
+              />
+              <Input
+                className="auth-field"
+                label="Nomor HP"
+                optional
+                value={form.no_hp}
+                onChange={setField('no_hp')}
+                error={errors.no_hp}
+                placeholder="08xxxxxxxxxx"
+                autoComplete="tel"
+              />
+              <Textarea
+                className="auth-field auth-textarea"
+                label="Alamat"
+                optional
+                value={form.alamat}
+                onChange={setField('alamat')}
+                error={errors.alamat}
+                rows={2}
+                placeholder="Alamat tempat tinggal saat ini"
+                wrapperClassName="min-[480px]:col-span-2"
+              />
+            </div>
+          )}
 
-        <fieldset>
-          <legend className="w-full border-b border-slate-200 pb-2 text-sm font-semibold text-slate-800">
-            Data akademik
-          </legend>
-          <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
-            <Input
-              className="auth-field"
-              label="NIM"
-              value={form.nim}
-              onChange={setField('nim')}
-              error={errors.nim}
-              placeholder="20210001"
-              autoComplete="off"
-              required
-            />
-            <Select
-              className="auth-field"
-              label="Program studi"
-              value={form.program_studi}
-              onChange={setField('program_studi')}
-              error={errors.program_studi}
-              placeholder="Pilih program studi"
-              options={PROGRAM_STUDI.map((prodi) => ({ value: prodi, label: prodi }))}
-              required
-            />
-            <Input
-              className="auth-field"
-              label="Fakultas"
-              optional
-              value={form.fakultas}
-              onChange={setField('fakultas')}
-              error={errors.fakultas}
-              placeholder="Terisi otomatis"
-              hint="Diisi otomatis dari program studi dan dapat diubah."
-            />
-            <Input
-              className="auth-field"
-              label="Semester"
-              type="number"
-              min="1"
-              max="14"
-              value={form.semester}
-              onChange={setField('semester')}
-              error={errors.semester}
-              placeholder="6"
-              required
-            />
-            <Input
-              className="auth-field"
-              label="IPK"
-              type="number"
-              step="0.01"
-              min="0"
-              max="4"
-              value={form.ipk}
-              onChange={setField('ipk')}
-              error={errors.ipk}
-              placeholder="3.50"
-              hint="Skala 4,00"
-              required
-            />
-            <Input
-              className="auth-field"
-              label="Nomor HP"
-              optional
-              value={form.no_hp}
-              onChange={setField('no_hp')}
-              error={errors.no_hp}
-              placeholder="08xxxxxxxxxx"
-              autoComplete="tel"
-            />
-            <Textarea
-              className="auth-field"
-              label="Alamat"
-              optional
-              value={form.alamat}
-              onChange={setField('alamat')}
-              error={errors.alamat}
-              rows={2}
-              placeholder="Alamat tempat tinggal saat ini"
-              wrapperClassName="sm:col-span-2"
-            />
+          <div className="flex flex-col gap-3 border-t border-slate-200 pt-3 lg:flex-row lg:justify-between">
+            {step === 1 ? (
+              <Button
+                type="submit"
+                variant="primary"
+                size="lg"
+                className="h-12 w-full"
+              >
+                Lanjut
+              </Button>
+            ) : (
+              <>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="lg"
+                  className="h-12 w-full lg:w-auto"
+                  onClick={goBack}
+                >
+                  Kembali
+                </Button>
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="lg"
+                  className="h-12 w-full lg:w-auto"
+                  loading={submitting}
+                  showSpinner={false}
+                >
+                  {submitting ? 'Memproses...' : 'Buat Akun'}
+                </Button>
+              </>
+            )}
           </div>
-        </fieldset>
-
-        <div className="flex flex-col gap-3 border-t border-slate-200 pt-5 lg:flex-row lg:justify-end">
-          <Button
-            type="submit"
-            variant="primary"
-            size="lg"
-            className="h-12 w-full lg:w-auto"
-            loading={submitting}
-            iconRight={ArrowRight}
-          >
-            Buat Akun
-          </Button>
         </div>
       </form>
     </AuthShell>

@@ -47,6 +47,7 @@ export default function Button({
   variant = 'primary',
   size = 'md',
   loading = false,
+  showSpinner = true,
   icon: Icon,
   iconRight: IconRight,
   className = '',
@@ -62,7 +63,7 @@ export default function Button({
       {...props}
     >
       {loading ? (
-        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+        showSpinner && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
       ) : (
         Icon && <Icon className="h-4 w-4" aria-hidden="true" />
       )}
