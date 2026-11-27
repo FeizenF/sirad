@@ -450,7 +450,7 @@ export default function PublicLayout() {
         <Outlet />
       </main>
 
-      <footer className="border-t-2 border-brand-600 bg-navy-800 text-slate-300">
+      <footer className="border-t border-white/20 bg-navy-900 text-slate-300">
         <div className="mx-auto max-w-content px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
             <div>

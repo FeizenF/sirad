@@ -138,15 +138,17 @@ const FAQ = [
   },
 ]
 
-function SectionIntro({ eyebrow, title, text, id }) {
+function SectionIntro({ eyebrow, title, text, id, dark = false }) {
   return (
     <div data-reveal>
       {id && <span id={id} className="block scroll-mt-24" aria-hidden="true" />}
       <div className="flex items-center gap-3">
-        <span className="eyebrow-mono text-brand-600">{eyebrow}</span>
+        <span className={`eyebrow-mono ${dark ? 'text-brand-300' : 'text-brand-600'}`}>
+          {eyebrow}
+        </span>
       </div>
-      <h2 className="section-title mt-4">{title}</h2>
-      {text && <p className="section-lead">{text}</p>}
+      <h2 className={`section-title mt-4 ${dark ? 'section-title-light' : ''}`}>{title}</h2>
+      {text && <p className={`section-lead ${dark ? 'section-lead-light' : ''}`}>{text}</p>}
     </div>
   )
 }
@@ -302,13 +304,17 @@ export default function LandingPage() {
         <div data-hero-end className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-white/10" aria-hidden="true" />
       </section>
 
-      <section className="page-section bg-white">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-          <SectionIntro
-            eyebrow="Konteks sistem"
-            title="Proses rekrutmen tidak lagi tersebar di berkas dan pesan."
-            text="SIRAD menyimpan setiap langkah di satu tempat sehingga mahasiswa, admin, dan dosen bekerja dari data yang sama."
-          />
+      <section data-band="konteks" className="relative overflow-hidden bg-white">
+        <div className="section-grid" aria-hidden="true" />
+        <div className="section-bridge" aria-hidden="true" />
+        <div className="page-section relative z-10 grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
+          <div data-reveal className="lg:border-r lg:border-slate-200 lg:pr-12">
+            <SectionIntro
+              eyebrow="Konteks sistem"
+              title="Proses rekrutmen tidak lagi tersebar di berkas dan pesan."
+              text="SIRAD menyimpan setiap langkah di satu tempat sehingga mahasiswa, admin, dan dosen bekerja dari data yang sama."
+            />
+          </div>
           <div data-reveal className="divide-y divide-slate-200 border-t border-slate-200">
             {KONTEKS.map((item, index) => (
               <div key={item.title} className="grid gap-2 py-5 sm:grid-cols-[3rem_1fr] sm:gap-4">
@@ -325,9 +331,17 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="alur" data-nav-section="alur" className="scroll-mt-24 border-y border-slate-200 bg-[#f5f8ff] py-16 lg:py-24">
-        <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
+      <section
+        id="alur"
+        data-nav-section="alur"
+        data-band="alur"
+        className="relative scroll-mt-24 overflow-hidden border-b border-brand-200/30 bg-navy-900"
+      >
+        <div className="section-grid section-grid-dark" aria-hidden="true" />
+        <div className="section-curves" aria-hidden="true" />
+        <div className="page-section relative z-10">
           <SectionIntro
+            dark
             eyebrow="Alur rekrutmen"
             title="Enam tahap, satu riwayat yang terus diperbarui."
             text="Setiap tahap memiliki status jelas dan dapat dipantau melalui halaman masing-masing pengguna."
@@ -335,17 +349,20 @@ export default function LandingPage() {
           <div
             data-pin-flow
             data-reveal
-            className="mt-10 grid gap-x-10 border-t border-slate-300 lg:grid-cols-3"
+            className="mt-10 grid gap-x-10 border-t border-brand-200/40 lg:grid-cols-3"
           >
             {TAHAPAN.map((step, index) => (
-              <div key={step.title} className="flex gap-4 border-b border-l border-slate-300 py-5 pl-4 lg:border-l-0 lg:pl-0">
-                <span className="w-10 shrink-0 font-mono text-2xs font-medium text-brand-600">
+              <div
+                key={step.title}
+                className="flex gap-4 border-b border-l border-brand-200/40 py-5 pl-4 lg:border-l-0 lg:pl-0"
+              >
+                <span className="w-10 shrink-0 font-mono text-2xs font-medium text-brand-300">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <div className="min-w-0">
-                  <p className="eyebrow-mono text-slate-500">{step.role}</p>
-                  <h3 className="mt-1 text-sm font-semibold text-slate-900">{step.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{step.text}</p>
+                  <p className="eyebrow-mono text-brand-200">{step.role}</p>
+                  <h3 className="mt-1 text-sm font-semibold text-white">{step.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-brand-100">{step.text}</p>
                 </div>
               </div>
             ))}
@@ -353,117 +370,137 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="lowongan" data-nav-section="lowongan" className="page-section scroll-mt-16 bg-white">
-        <div data-reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <SectionIntro
-            eyebrow="Lowongan terbaru"
-            title="Kesempatan menjadi asisten dosen"
-            text="Lowongan yang sedang dibuka pada periode pendaftaran berjalan."
-          />
-          <Link to="/lowongan" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
-            Semua lowongan
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
+      <section
+        id="lowongan"
+        data-nav-section="lowongan"
+        data-band="lowongan"
+        className="scroll-mt-16 bg-white"
+      >
+        <div className="page-section">
+          <div data-reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <SectionIntro
+              eyebrow="Lowongan terbaru"
+              title="Kesempatan menjadi asisten dosen"
+              text="Lowongan yang sedang dibuka pada periode pendaftaran berjalan."
+            />
+            <Link to="/lowongan" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+              Semua lowongan
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
 
-        <div
-          data-reveal
-          aria-busy={lowonganLoading}
-          className="mt-8 border-t border-slate-200"
-        >
-          {lowonganLoading ? (
-            <div className="divide-y divide-slate-200" aria-hidden="true">
-              {[0, 1, 2].map((row) => (
-                <div key={row} className="animate-pulse py-5 sm:px-3">
-                  <div className="h-3 w-24 bg-slate-200" />
-                  <div className="mt-3 h-4 w-2/3 bg-slate-200" />
-                  <div className="mt-2 h-3 w-1/2 bg-slate-100" />
-                </div>
-              ))}
-              <span className="sr-only">Memuat lowongan</span>
-            </div>
-          ) : lowonganError ? (
-            <div className="flex flex-col gap-4 border-b border-slate-200 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-3">
-              <div className="flex items-start gap-3">
-                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
-                <div>
-                  <p className="text-sm font-semibold text-slate-900">Lowongan belum dapat dimuat</p>
-                  <p className="mt-1 text-sm text-slate-600">
-                    {lowonganError?.message || 'Periksa koneksi, lalu coba lagi.'}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => reloadLowongan()}
-                className={buttonClasses({ variant: 'outline', size: 'sm' })}
-              >
-                <RotateCw className="h-4 w-4" aria-hidden="true" />
-                Coba lagi
-              </button>
-            </div>
-          ) : lowongan.length > 0 ? (
-            lowongan.map((item) => (
-              <Link
-                key={item.id}
-                to={`/lowongan/${item.id}`}
-                className="grid min-h-11 gap-3 border-b border-slate-200 py-5 transition-colors hover:bg-slate-50 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:px-3"
-              >
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-2xs text-brand-600">{item.kode_lowongan}</span>
-                    <LowonganStatusBadge status={item.status} />
+          <div
+            data-reveal
+            aria-busy={lowonganLoading}
+            className="mt-8 border-t border-slate-200"
+          >
+            {lowonganLoading ? (
+              <div className="divide-y divide-slate-200" aria-hidden="true">
+                {[0, 1, 2].map((row) => (
+                  <div key={row} className="animate-pulse py-5 sm:px-3">
+                    <div className="h-3 w-24 bg-slate-200" />
+                    <div className="mt-3 h-4 w-2/3 bg-slate-200" />
+                    <div className="mt-2 h-3 w-1/2 bg-slate-100" />
                   </div>
-                  <p className="mt-1.5 text-base font-semibold text-slate-900">{item.judul}</p>
-                  <p className="mt-1 text-sm text-slate-600">
-                    {item.program_studi} · {item.kuota} kuota ·{' '}
-                    {formatDate(item.periode_selesai, { short: true })}
-                  </p>
-                </div>
-                <div className="flex items-center gap-3 sm:justify-end">
-                  <span className="text-xs font-semibold text-brand-600">Lihat detail</span>
-                  <ArrowRight className="h-4 w-4 text-brand-600" aria-hidden="true" />
-                </div>
-              </Link>
-            ))
-          ) : (
-            <div className="flex flex-col gap-3 border-b border-slate-200 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-3">
-              <div className="flex items-start gap-3">
-                <Briefcase className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
-                <div>
-                  <p className="text-sm font-semibold text-slate-900">Belum ada lowongan yang ditampilkan</p>
-                  <p className="mt-1 max-w-xl text-sm text-slate-600">
-                    Hanya lowongan berstatus aktif atau ditutup yang tampil di halaman ini. Lowongan
-                    berstatus draf tetap terlihat di dashboard admin.
-                  </p>
-                </div>
+                ))}
+                <span className="sr-only">Memuat lowongan</span>
               </div>
-              <Link to="/lowongan" className={buttonClasses({ variant: 'outline', size: 'sm' })}>
-                Lihat semua lowongan
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          )}
+            ) : lowonganError ? (
+              <div className="flex flex-col gap-4 border-b border-slate-200 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-3">
+                <div className="flex items-start gap-3">
+                  <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+                  <div>
+                    <p className="text-sm font-semibold text-slate-900">Lowongan belum dapat dimuat</p>
+                    <p className="mt-1 text-sm text-slate-600">
+                      {lowonganError?.message || 'Periksa koneksi, lalu coba lagi.'}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => reloadLowongan()}
+                  className={buttonClasses({ variant: 'outline', size: 'sm' })}
+                >
+                  <RotateCw className="h-4 w-4" aria-hidden="true" />
+                  Coba lagi
+                </button>
+              </div>
+            ) : lowongan.length > 0 ? (
+              lowongan.map((item) => (
+                <Link
+                  key={item.id}
+                  to={`/lowongan/${item.id}`}
+                  className="grid min-h-11 gap-3 border-b border-slate-200 py-5 transition-colors hover:bg-slate-50 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:px-3"
+                >
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-2xs text-brand-600">{item.kode_lowongan}</span>
+                      <LowonganStatusBadge status={item.status} />
+                    </div>
+                    <p className="mt-1.5 text-base font-semibold text-slate-900">{item.judul}</p>
+                    <p className="mt-1 text-sm text-slate-600">
+                      {item.program_studi} · {item.kuota} kuota ·{' '}
+                      {formatDate(item.periode_selesai, { short: true })}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3 sm:justify-end">
+                    <span className="text-xs font-semibold text-brand-600">Lihat detail</span>
+                    <ArrowRight className="h-4 w-4 text-brand-600" aria-hidden="true" />
+                  </div>
+                </Link>
+              ))
+            ) : (
+              <div className="flex flex-col gap-3 border-b border-slate-200 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-3">
+                <div className="flex items-start gap-3">
+                  <Briefcase className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+                  <div>
+                    <p className="text-sm font-semibold text-slate-900">Belum ada lowongan yang ditampilkan</p>
+                    <p className="mt-1 max-w-xl text-sm text-slate-600">
+                      Hanya lowongan berstatus aktif atau ditutup yang tampil di halaman ini. Lowongan
+                      berstatus draf tetap terlihat di dashboard admin.
+                    </p>
+                  </div>
+                </div>
+                <Link to="/lowongan" className={buttonClasses({ variant: 'outline', size: 'sm' })}>
+                  Lihat semua lowongan
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
-      <section id="peran" data-nav-section="peran" className="scroll-mt-24 border-y border-slate-200 bg-[#f5f8ff] py-16 lg:py-24">
-        <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
+      <section
+        id="peran"
+        data-nav-section="peran"
+        data-band="peran"
+        className="scroll-mt-24 border-y border-slate-300/70 bg-[#e7f0ff]"
+      >
+        <div className="page-section">
           <SectionIntro
             eyebrow="Tiga peran"
             title="Satu sistem, tiga cara kerja yang saling terhubung."
             text="Setiap peran melihat informasi sesuai tugasnya, tanpa keluar dari alur rekrutmen."
           />
-          <div className="mt-10 grid gap-px border border-slate-300 bg-slate-300 lg:grid-cols-3">
-            {PERAN.map((item) => (
-              <article key={item.role} data-reveal className="flex flex-col bg-white p-6">
+          <div className="mt-10 grid border-t border-slate-300/70 lg:grid-cols-3">
+            {PERAN.map((item, index) => (
+              <article
+                key={item.role}
+                data-reveal
+                className={`flex flex-col py-8 lg:py-0 ${
+                  index < PERAN.length - 1
+                    ? 'border-b border-slate-300/70 lg:border-b-0 lg:border-r lg:pr-8'
+                    : ''
+                } ${index > 0 ? 'lg:pl-8' : ''}`}
+              >
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-base font-semibold tracking-tight text-slate-900">
                     {item.role}
                   </h3>
                   <item.icon className="h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
                 </div>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.text}</p>
+                <p className="mt-3 text-sm leading-relaxed text-slate-700">{item.text}</p>
                 {item.role === 'Mahasiswa' && (
                   <Link
                     to="/register"
@@ -476,7 +513,7 @@ export default function LandingPage() {
               </article>
             ))}
           </div>
-          <p data-reveal className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-600">
+          <p data-reveal className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-700">
             <span>Dosen dan admin masuk dengan akun yang diberikan kampus.</span>
             <Link to="/login" className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand-700 hover:text-brand-800">
               Masuk
@@ -486,8 +523,12 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="keunggulan" className="scroll-mt-24 page-section bg-white">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <section
+        id="keunggulan"
+        data-band="fitur"
+        className="scroll-mt-24 border-b border-slate-200 bg-white"
+      >
+        <div className="page-section grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
           <SectionIntro
             eyebrow="Keunggulan sistem"
             title="Dirancang untuk kebutuhan operasional kampus."
@@ -512,8 +553,8 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="border-y border-slate-200 bg-[#f5f8ff] py-16 lg:py-24">
-        <div className="mx-auto grid max-w-content gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16 lg:px-8">
+      <section data-band="faq" className="border-b border-slate-200 bg-white">
+        <div className="page-section grid gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
           <SectionIntro
             eyebrow="Pertanyaan umum"
             title="Hal yang sering ditanyakan pendaftar."
@@ -532,8 +573,12 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="bg-navy-800 text-white">
-        <div className="mx-auto grid max-w-content gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end lg:px-8">
+      <section
+        data-band="cta"
+        className="relative overflow-hidden border-t border-brand-200/30 bg-navy-900 text-white"
+      >
+        <div className="section-curves" aria-hidden="true" />
+        <div className="page-section relative z-10 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
           <div data-reveal>
             <div className="flex items-center gap-3">
               <span className="eyebrow-mono text-brand-300">Mulai dari sini</span>

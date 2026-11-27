@@ -238,6 +238,89 @@
     @apply text-2xs font-medium uppercase tracking-[0.16em];
   }
 
+  .section-title.section-title-light {
+    color: #f8fbff;
+  }
+
+  .section-lead.section-lead-light {
+    color: #dbeafe;
+  }
+
+  .section-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgb(30 64 175 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(30 64 175 / 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 82% 76% at 50% 50%, #000 28%, transparent 100%);
+    mask-image: radial-gradient(ellipse 82% 76% at 50% 50%, #000 28%, transparent 100%);
+  }
+
+  .section-grid.section-grid-dark {
+    background-image:
+      linear-gradient(to right, rgb(191 219 254 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(191 219 254 / 0.05) 1px, transparent 1px);
+  }
+
+  .section-curves {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .section-curves::before,
+  .section-curves::after {
+    content: '';
+    position: absolute;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    transform: rotate(-7deg);
+  }
+
+  .section-curves::before {
+    left: -12%;
+    top: 14%;
+    width: 124%;
+    height: 58%;
+    border-bottom-color: rgb(147 197 253 / 0.07);
+  }
+
+  .section-curves::after {
+    left: -6%;
+    top: 34%;
+    width: 112%;
+    height: 46%;
+    border-top-color: rgb(255 255 255 / 0.04);
+    transform: rotate(5deg);
+  }
+
+  .section-bridge {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 56px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, #071a38, #ffffff);
+  }
+
+  @media (max-width: 639px) {
+    .section-grid {
+      background-size: 48px 48px;
+      opacity: 0.6;
+    }
+
+    .section-curves::before,
+    .section-curves::after {
+      opacity: 0.6;
+    }
+
+    .section-bridge {
+      height: 48px;
+    }
+  }
+
   .rule-accent {
     @apply h-px w-10 bg-brand-600;
   }
