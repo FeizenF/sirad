@@ -434,6 +434,57 @@ menandai warna jenuh di luar rentang hue biru 185 sampai 265. Regresi tetap
 lolos: navbar 47/47, dashboard 89/89, kontras AA 48/48, shell tema 85/85,
 polling dan toast lolos, serta `npm run build` berhasil.
 
+### 6.8 Penyesuaian Prioritas Landing Publik
+
+Hero memakai `min-height: 100svh`. Baris tiga kata, strip bawah, dan label
+`Lihat enam tahap` dihapus. Eyebrow kini hanya `Sistem Rekrutmen Asisten Dosen`
+tanpa titik. Petunjuk gulir `Gulir ke bawah` berada di dalam layar pertama,
+minimal 24 px dari tepi bawah, dan menggulir ke section `alur`. Tombol
+`Pelajari Alur` tetap ada. Komposisi SVG, empat kurva, enam simpul, dan panel
+mengambang tidak diubah; titik kecil pada panel dihapus. Label SVG kini minimal
+12 px pada lebar 375, 768, 1024, 1366, dan 1440 px. Hero muat satu layar pada
+375x667, 1366x768, dan 1440x900.
+
+Navbar mengambang di atas hero dengan latar navy `rgb(7 26 56 / 0.62)`,
+`backdrop-filter: blur(12px)`, border bawah tipis, teks terang, `Masuk`
+sekunder bergaris, dan `Daftar` utama biru. Penanda `[data-hero-end]` di bawah
+hero dipantau dengan `IntersectionObserver`. Setelah hero terlewati, navbar
+menjadi putih semi-transparan dengan teks gelap. Transisi 280 ms. Satu
+indicator tetap bergeser antar menu aktif. Fallback padat tersedia untuk
+perangkat tanpa `backdrop-filter` dan `prefers-reduced-transparency`.
+
+Section alur mempertahankan pin dan `pin-spacer` di desktop. `ScrollTrigger.refresh()`
+dipanggil setelah font siap dan setelah data lowongan selesai dimuat. Di bawah
+1024 px alur menjadi timeline vertikal satu kolom tanpa pin. Pin juga mati pada
+`prefers-reduced-motion`. Section peran menjadi satu baris tiga kolom, satu
+kolom di mobile, dengan satu kalimat tugas per peran. Hanya Mahasiswa yang
+memiliki tombol pendaftaran; Dosen dan Admin memakai satu catatan bersama dan
+tautan `Masuk`. Istilah teknis `JWT` dihapus; pembatasan akses sudah tercakup
+dalam kalimat peran.
+
+Lowongan landing memiliki tiga keadaan: skeleton saat memuat, pesan kesalahan
+dengan tombol `Coba lagi`, dan banner ringkas saat kosong. Banner menjelaskan
+penyebab data tidak tampil: endpoint publik hanya menampilkan lowongan
+berstatus `aktif` atau `ditutup` dan menutup yang sudah lewat periode, sedangkan
+dashboard admin juga menampilkan lowongan `draf`. FAQ mempertahankan kelima
+pertanyaan, `aria-expanded`, `aria-controls`, dan pengoperasian keyboard.
+Animasi pembukaan 220 ms tidak mengubah atribut `hidden` setelah transisi.
+
+Verifikasi: `prioritycheck` **128/128**, `herofit` **62/62**, hero **96/96**,
+aksesibilitas hero **46/46**, navbar **47/47**, publik **66/66**, palet
+**12/12**, dashboard **89/89**, kontras AA **48/48**, shell tema **85/85**,
+polling dan toast lolos, serta `npm run build` berhasil. Pemeriksaan mencakup
+375, 768, 1024, 1366, dan 1440 px, dua keadaan navbar, satu underline aktif,
+tanpa overflow horizontal, dan pin alur berjalan di desktop.
+
+Jawaban FAQ yang perlu dikonfirmasi ke pihak kampus:
+
+1. Status biaya pendaftaran: teks menyatakan tidak memungut biaya.
+2. Daftar dokumen yang diminta: teks mengarah ke detail tiap lowongan.
+3. Waktu tampilnya hasil: teks menyatakan hasil muncul setelah publikasi admin.
+4. Penanganan perubahan jadwal: teks menyatakan jadwal dan notifikasi diperbarui admin.
+5. Pembatalan pendaftaran: teks mengarah ke administrator kampus.
+
 ## 7. Catatan dan Batasan
 
 - Pengujian memakai server pengembangan Flask dan Vite, bukan konfigurasi
