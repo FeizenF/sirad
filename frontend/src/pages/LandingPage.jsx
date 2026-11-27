@@ -1,19 +1,19 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
+  AlertCircle,
   ArrowDown,
   ArrowRight,
   Award,
   BellRing,
   Briefcase,
   CalendarClock,
-  CheckCircle2,
   ChevronDown,
   ClipboardCheck,
   FileCheck2,
   FileText,
   LayoutDashboard,
-  LockKeyhole,
+  RotateCw,
   Search,
   ShieldCheck,
   UserCheck,
@@ -21,7 +21,10 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import useApi from '../hooks/useApi'
-import useLandingMotion, { scrollToLandingTarget } from '../hooks/useLandingMotion'
+import useLandingMotion, {
+  refreshLandingMotion,
+  scrollToLandingTarget,
+} from '../hooks/useLandingMotion'
 import { publicService } from '../services/publicService'
 import HeroProcessMap from '../components/HeroProcessMap'
 import { buttonClasses } from '../components/ui/Button'
@@ -89,39 +92,23 @@ const KONTEKS = [
 const PERAN = [
   {
     role: 'Mahasiswa',
-    label: 'Pendaftar',
-    title: 'Pantau status tanpa menebak.',
-    text: 'Pilih lowongan, unggah berkas, dan lihat tahap seleksi yang sedang berjalan.',
-    points: ['Riwayat pendaftaran', 'Jadwal terdekat', 'Profil akademik'],
+    text: 'Pilih lowongan, unggah berkas, dan pantau tahap seleksi.',
     icon: Users,
-    to: '/register',
-    cta: 'Daftar sebagai Mahasiswa',
   },
   {
     role: 'Dosen',
-    label: 'Penilai',
-    title: 'Nilai kandidat dengan kriteria sama.',
-    text: 'Lihat calon yang ditugaskan, isi penilaian, dan berikan rekomendasi.',
-    points: ['Daftar kandidat', 'Empat kriteria penilaian', 'Catatan rekomendasi'],
+    text: 'Lihat kandidat yang ditugaskan, isi penilaian, dan beri rekomendasi.',
     icon: UserCheck,
-    to: '/login',
-    cta: 'Masuk sebagai Dosen',
   },
   {
     role: 'Admin',
-    label: 'Pengelola',
-    title: 'Jalankan rekrutmen dari satu tempat.',
     text: 'Kelola lowongan, verifikasi berkas, susun jadwal, dan publikasikan hasil.',
-    points: ['Lowongan dan kuota', 'Verifikasi dokumen', 'Publikasi hasil'],
     icon: LayoutDashboard,
-    to: '/login',
-    cta: 'Masuk sebagai Admin',
   },
 ]
 
 const FITUR = [
   { title: 'Ringkasan sesuai peran', text: 'Ringkasan kerja disusun berdasarkan tugas masing-masing peran.', icon: LayoutDashboard },
-  { title: 'Akses berjenjang', text: 'JWT dan pembatasan peran menjaga data tetap pada tempatnya.', icon: LockKeyhole },
   { title: 'Berkas privat', text: 'Dokumen pendukung disimpan di lokasi yang tidak dapat diakses publik.', icon: ShieldCheck },
   { title: 'Notifikasi status', text: 'Pendaftar menerima kabar saat berkas diverifikasi atau hasil diumumkan.', icon: BellRing },
   { title: 'Penilaian terstruktur', text: 'Nilai akademik, teknis, komunikasi, dan sikap dirangkum dalam rekomendasi.', icon: ClipboardCheck },
@@ -188,7 +175,7 @@ function FaqItem({ item, open, onToggle, index }) {
           />
         </button>
       </h3>
-      <div id={panelId} hidden={!open} className="pb-4 pl-9 pr-4">
+      <div id={panelId} hidden={!open} className="faq-answer pb-4 pl-9 pr-4">
         <p className="text-sm leading-relaxed text-slate-600">{item.answer}</p>
       </div>
     </div>
@@ -199,8 +186,17 @@ export default function LandingPage() {
   useLandingMotion()
   const [openFaq, setOpenFaq] = useState(0)
   const { user } = useAuth()
-  const { data: lowonganData } = useApi(() => publicService.lowongan({ per_page: 3 }), [])
+  const {
+    data: lowonganData,
+    loading: lowonganLoading,
+    error: lowonganError,
+    reload: reloadLowongan,
+  } = useApi(() => publicService.lowongan({ per_page: 3 }), [])
   const lowongan = lowonganData?.items || []
+
+  useEffect(() => {
+    if (!lowonganLoading) refreshLandingMotion()
+  }, [lowonganLoading, lowonganData])
 
   const headlineLead = 'Temukan ruang untuk berkembang, mulai dari proses rekrutmen yang'
   const headlineAccent = 'lebih terarah.'
@@ -298,7 +294,7 @@ export default function LandingPage() {
           type="button"
           data-hero-fade
           onClick={() => scrollToLandingTarget('alur')}
-          className="group absolute bottom-6 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-2 text-xs font-medium text-white/70 transition-colors hover:text-white"
+          className="group absolute bottom-10 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-2 text-xs font-medium text-white/70 transition-colors hover:text-white"
         >
           Gulir ke bawah
           <ChevronDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
@@ -339,10 +335,10 @@ export default function LandingPage() {
           <div
             data-pin-flow
             data-reveal
-            className="mt-10 grid gap-x-10 border-t border-slate-300 sm:grid-cols-2 lg:grid-cols-3"
+            className="mt-10 grid gap-x-10 border-t border-slate-300 lg:grid-cols-3"
           >
             {TAHAPAN.map((step, index) => (
-              <div key={step.title} className="flex gap-4 border-b border-slate-300 py-5">
+              <div key={step.title} className="flex gap-4 border-b border-l border-slate-300 py-5 pl-4 lg:border-l-0 lg:pl-0">
                 <span className="w-10 shrink-0 font-mono text-2xs font-medium text-brand-600">
                   {String(index + 1).padStart(2, '0')}
                 </span>
@@ -370,8 +366,43 @@ export default function LandingPage() {
           </Link>
         </div>
 
-        <div data-reveal className="mt-8 border-t border-slate-200">
-          {lowongan.length > 0 ? (
+        <div
+          data-reveal
+          aria-busy={lowonganLoading}
+          className="mt-8 border-t border-slate-200"
+        >
+          {lowonganLoading ? (
+            <div className="divide-y divide-slate-200" aria-hidden="true">
+              {[0, 1, 2].map((row) => (
+                <div key={row} className="animate-pulse py-5 sm:px-3">
+                  <div className="h-3 w-24 bg-slate-200" />
+                  <div className="mt-3 h-4 w-2/3 bg-slate-200" />
+                  <div className="mt-2 h-3 w-1/2 bg-slate-100" />
+                </div>
+              ))}
+              <span className="sr-only">Memuat lowongan</span>
+            </div>
+          ) : lowonganError ? (
+            <div className="flex flex-col gap-4 border-b border-slate-200 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-3">
+              <div className="flex items-start gap-3">
+                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+                <div>
+                  <p className="text-sm font-semibold text-slate-900">Lowongan belum dapat dimuat</p>
+                  <p className="mt-1 text-sm text-slate-600">
+                    {lowonganError?.message || 'Periksa koneksi, lalu coba lagi.'}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => reloadLowongan()}
+                className={buttonClasses({ variant: 'outline', size: 'sm' })}
+              >
+                <RotateCw className="h-4 w-4" aria-hidden="true" />
+                Coba lagi
+              </button>
+            </div>
+          ) : lowongan.length > 0 ? (
             lowongan.map((item) => (
               <Link
                 key={item.id}
@@ -396,12 +427,21 @@ export default function LandingPage() {
               </Link>
             ))
           ) : (
-            <div className="border-b border-slate-200 py-12 text-center">
-              <Briefcase className="mx-auto h-7 w-7 text-slate-300" aria-hidden="true" />
-              <p className="mt-3 text-sm font-semibold text-slate-700">Belum ada lowongan aktif</p>
-              <p className="mt-1 text-sm text-slate-600">
-                Silakan periksa kembali pada periode pendaftaran berikutnya.
-              </p>
+            <div className="flex flex-col gap-3 border-b border-slate-200 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-3">
+              <div className="flex items-start gap-3">
+                <Briefcase className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+                <div>
+                  <p className="text-sm font-semibold text-slate-900">Belum ada lowongan yang ditampilkan</p>
+                  <p className="mt-1 max-w-xl text-sm text-slate-600">
+                    Hanya lowongan berstatus aktif atau ditutup yang tampil di halaman ini. Lowongan
+                    berstatus draf tetap terlihat di dashboard admin.
+                  </p>
+                </div>
+              </div>
+              <Link to="/lowongan" className={buttonClasses({ variant: 'outline', size: 'sm' })}>
+                Lihat semua lowongan
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           )}
         </div>
@@ -412,40 +452,37 @@ export default function LandingPage() {
           <SectionIntro
             eyebrow="Tiga peran"
             title="Satu sistem, tiga cara kerja yang saling terhubung."
-            text="Setiap peran melihat informasi yang relevan dengan tugasnya, tanpa keluar dari alur rekrutmen."
+            text="Setiap peran melihat informasi sesuai tugasnya, tanpa keluar dari alur rekrutmen."
           />
           <div className="mt-10 grid gap-px border border-slate-300 bg-slate-300 lg:grid-cols-3">
             {PERAN.map((item) => (
               <article key={item.role} data-reveal className="flex flex-col bg-white p-6">
-                <div className="flex items-center justify-between">
-                  <item.icon className="h-5 w-5 text-brand-600" aria-hidden="true" />
-                  <span className="eyebrow-mono text-slate-500">{item.label}</span>
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-base font-semibold tracking-tight text-slate-900">
+                    {item.role}
+                  </h3>
+                  <item.icon className="h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
                 </div>
-                <p className="mt-6 font-mono text-2xs uppercase tracking-widest text-brand-600">
-                  {item.role}
-                </p>
-                <h3 className="mt-2 text-lg font-semibold tracking-tight text-slate-900">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.text}</p>
-                <ul className="mt-5 flex-1 space-y-2 border-t border-slate-200 pt-4">
-                  {item.points.map((point) => (
-                    <li key={point} className="flex items-start gap-2 text-sm text-slate-600">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  to={item.to}
-                  className={buttonClasses({ variant: 'secondary', size: 'sm', className: 'mt-6 w-full' })}
-                >
-                  {item.cta}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.text}</p>
+                {item.role === 'Mahasiswa' && (
+                  <Link
+                    to="/register"
+                    className={buttonClasses({ variant: 'secondary', size: 'sm', className: 'mt-6 w-full' })}
+                  >
+                    Daftar sebagai Mahasiswa
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                )}
               </article>
             ))}
           </div>
+          <p data-reveal className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-600">
+            <span>Dosen dan admin masuk dengan akun yang diberikan kampus.</span>
+            <Link to="/login" className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand-700 hover:text-brand-800">
+              Masuk
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </p>
         </div>
       </section>
 

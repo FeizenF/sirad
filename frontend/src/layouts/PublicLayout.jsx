@@ -352,7 +352,7 @@ export default function PublicLayout() {
               <>
                 <Link
                   to="/login"
-                  className={buttonClasses({ size: 'sm', className: 'public-nav-action' })}
+                  className={buttonClasses({ variant: 'ghost', size: 'sm', className: 'public-nav-action' })}
                 >
                   <LogIn className="h-4 w-4" />
                   Masuk
@@ -418,6 +418,7 @@ export default function PublicLayout() {
                     <Link
                       to="/login"
                       className={buttonClasses({
+                        variant: 'ghost',
                         size: 'sm',
                         className: 'public-nav-action w-full',
                       })}

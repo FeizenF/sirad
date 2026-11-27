@@ -12,6 +12,10 @@ function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
+export function refreshLandingMotion() {
+  if (!prefersReducedMotion()) ScrollTrigger.refresh()
+}
+
 export function scrollToLandingTarget(target, { offset = NAV_OFFSET } = {}) {
   const immediate = prefersReducedMotion()
   if (target === 'top' || target === 0) {
@@ -83,7 +87,7 @@ export default function useLandingMotion() {
     })
 
     const mm = gsap.matchMedia()
-    mm.add('(min-width: 1024px)', () => {
+    mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
       const flow = document.querySelector('[data-pin-flow]')
       if (!flow) return undefined
       const trigger = ScrollTrigger.create({
@@ -104,6 +108,11 @@ export default function useLandingMotion() {
       gsap.ticker.add(ticker)
       gsap.ticker.lagSmoothing(0)
       ScrollTrigger.refresh()
+      document.fonts?.ready
+        .then(() => {
+          if (!cancelled) ScrollTrigger.refresh()
+        })
+        .catch(() => {})
     }
 
     const magnets = gsap.utils.toArray('[data-magnetic]')
