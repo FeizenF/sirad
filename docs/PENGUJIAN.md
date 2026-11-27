@@ -545,6 +545,52 @@ prioritas **128/128**, navbar **47/47**, latar section **112/112**, hero fit
 **62/62**, publik **66/66**, aksesibilitas hero **46/46**, palet **12/12**, dan
 `npm run build` berhasil.
 
+### 6.11 Perapian Lanjutan Login dan Register
+
+Login dan Register memakai satu `AuthLayout` yang sama. Panel kiri sticky
+setinggi layar, lebar 42 persen, grid 48 px, empat ornamen siku, margin kiri,
+posisi logo, ukuran judul, dan posisi judul identik di kedua halaman. Isi panel
+disusun dengan `justify-between`: logo, judul pendek dengan frasa serif miring,
+satu kalimat penjelasan, jalur enam tahap ringkas di bawah, catatan privasi,
+lalu hak cipta. Daftar bernomor `01`, `02`, `03` dan istilah `JWT` dihapus.
+Catatan privasi memakai teks: "Dokumen Anda tersimpan privat dan hanya dapat
+dibuka panitia yang berwenang."
+
+Jalur ringkas memakai komponen `JourneyPath` yang sama dengan hero, dalam
+versi `compact` berisi dua lengkung dan enam titik tanpa label, `aria-hidden`,
+tanpa animasi, serta opasitas 80 persen. Komponen hero tidak diubah secara
+visual. Judul kiri Login tetap "Satu ruang untuk seluruh rekrutmen asisten
+dosen." dengan "asisten dosen" memakai serif miring. Judul kiri Register
+menjadi "Daftar sekali, pantau seluruh seleksi." dengan "seluruh seleksi"
+beraksen serif miring. "Kembali ke Beranda" berada di dalam kolom form, rata
+dengan tepi kiri form, di atas eyebrow, dan tinggi sentuhnya 44 px.
+
+Lebar form boleh berbeda: Login `max-w-lg`, Register `max-w-2xl`. Tepi kiri,
+jarak atas, dan ukuran judul form sama. Border input memakai `slate-500`
+(sekitar 4,7:1 terhadap putih), placeholder memakai warna yang sama, dan teks
+bantu memakai `slate-600` berukuran 12 px. Kolom IPK memiliki keterangan
+"Skala 4,00". Jarak vertikal form Register dirapatkan agar halaman 1440x1080
+tidak melebihi 1120 px tinggi dokumen.
+
+Tombol akun demo diganti tiga tombol kecil bernama Mahasiswa, Dosen, dan
+Admin. Tombol hanya tampil saat `import.meta.env.DEV` atau
+`VITE_SHOW_DEMO_ACCOUNTS === "true"`. Klik tombol mengisi email dan password,
+tetapi password tidak pernah ditampilkan di layar. Build produksi menyembunyikan
+tombol ini. Di bawah 1024 px, panel kiri menjadi strip tipis berisi logo dan
+tautan kembali; form muncul langsung di bawahnya dan tidak meluber pada lebar
+320 px.
+
+Verifikasi `authcheck` **223/223** pada build produksi (1440x900, 1366x768,
+375x667, tambahan 320x640 dan 1440x1080) dan **232/232** pada server dev saat
+tombol demo diuji. Screenshot tersimpan sebagai `auth-login-1440x900.png`,
+`auth-register-1440x900.png`, `auth-login-1366x768.png`,
+`auth-register-1366x768.png`, `auth-login-375x667.png`,
+`auth-register-375x667.png`, dan `auth-register-1440x1080.png`. Audit lama tetap
+lolos: prioritas **128/128**, navbar **47/47**, tombol navbar **60/60**, latar
+section **112/112**, hero **96/96**, aksesibilitas hero **46/46**, hero fit
+**62/62**, publik **66/66**, palet **12/12**, dashboard **89/89**, kontras AA
+**48/48**, shell **85/85**, polling OK, dan `npm run build` berhasil.
+
 ## 7. Catatan dan Batasan
 
 - Pengujian memakai server pengembangan Flask dan Vite, bukan konfigurasi
