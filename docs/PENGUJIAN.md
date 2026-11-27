@@ -518,6 +518,33 @@ prioritas **128/128**, navbar **47/47**, publik **66/66**, palet **12/12**,
 dan shell **85/85**. `npm run build` berhasil dengan peringatan ukuran chunk
 yang sudah ada.
 
+### 6.10 Tombol Masuk Navbar di Atas Hero
+
+Pada keadaan transparan di atas hero, `Masuk` memakai border putih 1 px dengan
+opasitas 45 persen, latar putih 9 persen, teks putih penuh, tinggi 44 px, dan
+padding horizontal 16 px. Hover menaikkan latar menjadi 16 persen dan border
+menjadi 70 persen. `Daftar` tetap tombol utama biru padat dengan teks putih.
+Teks menu memakai putih 88 persen. Latar navbar dinaikkan menjadi navy 66 persen
+agar tetap aman di atas area grid dan lengkung SVG.
+
+Setelah hero terlewati, `Masuk` berubah menjadi border navy 25 persen dengan
+teks navy dan latar transparan. Hover memakai latar navy 6 persen. Ukuran
+tombol tidak berubah antar keadaan, sehingga tidak ada layout shift. Transisi
+warna navbar dan tombol memakai 250 ms.
+
+Fokus keyboard memakai outline 2 px dengan offset 2 px. Warnanya `#bfdbfe` pada
+keadaan gelap dan `#1d4ed8` pada keadaan terang. Tombol di drawer mobile tetap
+memiliki tinggi sentuh minimal 44 px dan kontras AA pada kedua keadaan navbar.
+
+Verifikasi `navbuttons` **60/60** pada lebar 375 dan 1440 px, dengan screenshot
+bagian atas halaman dan setelah scroll (`navbuttons-top-*.png` dan
+`navbuttons-solid-*.png`). Pemeriksaan mencakup opasitas border dan latar,
+warna teks, hover, focus ring, ketinggian tombol, nisbah kontras terhadap
+latar hero terburuk, dan tidak adanya perubahan ukuran. Audit lama tetap lolos:
+prioritas **128/128**, navbar **47/47**, latar section **112/112**, hero fit
+**62/62**, publik **66/66**, aksesibilitas hero **46/46**, palet **12/12**, dan
+`npm run build` berhasil.
+
 ## 7. Catatan dan Batasan
 
 - Pengujian memakai server pengembangan Flask dan Vite, bukan konfigurasi
