@@ -1,11 +1,16 @@
-const STAGES = [
-  { index: '01', label: 'Publikasi', x: 84, y: 470 },
-  { index: '02', label: 'Pendaftaran', x: 150, y: 408 },
-  { index: '03', label: 'Verifikasi', x: 216, y: 348 },
-  { index: '04', label: 'Penjadwalan', x: 286, y: 290 },
-  { index: '05', label: 'Penilaian', x: 356, y: 232 },
-  { index: '06', label: 'Pengumuman', x: 430, y: 172, labelX: 542, labelAnchor: 'end' },
+import { TAHAPAN } from '../data/recruitment'
+import { cn } from '../utils/format'
+
+const POSITIONS = [
+  { x: 84, y: 470 },
+  { x: 150, y: 408 },
+  { x: 216, y: 348 },
+  { x: 286, y: 290 },
+  { x: 356, y: 232 },
+  { x: 430, y: 172, labelX: 542, labelAnchor: 'end' },
 ]
+
+const STAGES = TAHAPAN.map((stage, index) => ({ ...stage, ...POSITIONS[index] }))
 
 const GRID_LINES = Array.from({ length: 10 }, (_, index) => index)
 
@@ -37,34 +42,43 @@ const DOTS = [
   [472, 142],
 ]
 
-export default function HeroProcessMap() {
+export default function HeroProcessMap({ variant = 'hero', className = '' }) {
+  const auth = variant === 'auth'
+
   return (
-    <div className="relative">
-      <div
-        data-hero-panel
-        className="hero-float-panel absolute left-0 top-2 z-10 hidden w-48 border border-white/10 bg-[#0b2147]/85 p-3.5 backdrop-blur-sm sm:block"
-      >
-        <p className="eyebrow-mono text-[10px] text-[#93c5fd]/85">Alur seleksi</p>
-        <p className="mt-1 text-sm font-medium text-white">Enam tahap terhubung</p>
-        <div className="mt-2.5">
-          <span className="text-[11px] text-white/65">Publikasi sampai pengumuman</span>
+    <div className={cn('relative', className)} aria-hidden={auth ? 'true' : undefined}>
+      {!auth && (
+        <div
+          data-hero-panel
+          className="hero-float-panel absolute left-0 top-2 z-10 hidden w-48 border border-white/10 bg-[#0b2147]/85 p-3.5 backdrop-blur-sm sm:block"
+        >
+          <p className="eyebrow-mono text-[10px] text-[#93c5fd]/85">Alur seleksi</p>
+          <p className="mt-1 text-sm font-medium text-white">Enam tahap terhubung</p>
+          <div className="mt-2.5">
+            <span className="text-[11px] text-white/65">Publikasi sampai pengumuman</span>
+          </div>
+          <div className="mt-3 h-px w-full bg-white/10" aria-hidden="true">
+            <div className="h-px w-1/6 bg-[#93c5fd]" />
+          </div>
         </div>
-        <div className="mt-3 h-px w-full bg-white/10" aria-hidden="true">
-          <div className="h-px w-1/6 bg-[#93c5fd]" />
-        </div>
-      </div>
+      )}
 
       <svg
         viewBox="0 0 560 560"
-        role="img"
-        aria-label="Enam tahap rekrutmen asisten dosen: publikasi, pendaftaran, verifikasi, penjadwalan, penilaian, dan pengumuman."
+        role={auth ? undefined : 'img'}
+        aria-label={
+          auth
+            ? undefined
+            : 'Enam tahap rekrutmen asisten dosen: publikasi, pendaftaran, verifikasi, penjadwalan, penilaian, dan pengumuman.'
+        }
+        aria-hidden={auth ? 'true' : undefined}
         className="h-auto w-full"
       >
         <defs>
-          <clipPath id="hero-map-grid-clip">
+          <clipPath id={auth ? 'auth-map-grid-clip' : 'hero-map-grid-clip'}>
             <rect x="18" y="24" width="524" height="512" />
           </clipPath>
-          <linearGradient id="hero-map-stroke" x1="0" y1="1" x2="1" y2="0">
+          <linearGradient id={auth ? 'auth-map-stroke' : 'hero-map-stroke'} x1="0" y1="1" x2="1" y2="0">
             <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.04" />
             <stop offset="55%" stopColor="#60a5fa" stopOpacity="0.5" />
             <stop offset="100%" stopColor="#93c5fd" stopOpacity="0.95" />
@@ -82,7 +96,7 @@ export default function HeroProcessMap() {
           strokeWidth="1"
         />
 
-        <g clipPath="url(#hero-map-grid-clip)" aria-hidden="true">
+        <g clipPath={`url(#${auth ? 'auth-map-grid-clip' : 'hero-map-grid-clip'})`} aria-hidden="true">
           <rect
             x="18"
             y="24"
@@ -131,7 +145,7 @@ export default function HeroProcessMap() {
               key={`dash-${index}`}
               d={curve.d}
               pathLength="1"
-              stroke="url(#hero-map-stroke)"
+              stroke={`url(#${auth ? 'auth-map-stroke' : 'hero-map-stroke'})`}
               strokeWidth="1.25"
               className="hero-map-path"
               style={{ animationDelay: curve.delay }}
@@ -147,7 +161,7 @@ export default function HeroProcessMap() {
 
         <g>
           {STAGES.map((stage, index) => (
-            <g key={stage.index}>
+            <g key={stage.number}>
               <circle
                 className="hero-map-node-ring"
                 cx={stage.x}
@@ -158,7 +172,7 @@ export default function HeroProcessMap() {
                 strokeWidth="1"
               />
               <circle
-                className="hero-map-node-pulse hero-node-pulse"
+                className="hero-node-pulse hero-map-node-pulse"
                 cx={stage.x}
                 cy={stage.y}
                 r="10"
@@ -183,7 +197,7 @@ export default function HeroProcessMap() {
                 strokeWidth="1"
               />
               <text x={stage.x + 28} y={stage.y - 14} className="hero-map-index">
-                {stage.index}
+                {stage.number}
               </text>
               <text
                 x={stage.labelX ?? stage.x + 28}

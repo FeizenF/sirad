@@ -615,21 +615,23 @@ pasif. Lengkung hero diulang dengan opasitas 6–10 persen tanpa glow. Peran,
 nomor, dan label berukuran minimal 12 px serta lolos AA di atas navy. Tinggi
 section mengikuti isi, kecuali ruang scroll yang disengaja untuk animasi.
 
-Bagian "Keunggulan sistem" dihapus. Kalimat privasi dipindah ke bagian Peran
-persis sebagai: "Dokumen Anda tersimpan privat, dan setiap perubahan status
-diberitahukan lewat notifikasi." Tombol "Daftar sebagai Mahasiswa" berada di
-barisnya sendiri di bawah tiga kolom, rata kiri; kalimat akun kampus dan tautan
-`Masuk` berada di kanan dan bertumpuk di mobile. Tiga kolom Peran memiliki
-tinggi sama pada desktop.
+Bagian "Keunggulan sistem" dihapus. Kalimat privasi tetap berada di bawah tiga
+kolom Peran persis sebagai: "Dokumen Anda tersimpan privat, dan setiap
+perubahan status diberitahukan lewat notifikasi." Bagian "Tahap yang
+dikerjakan" beserta kotak angka 01 sampai 06 dihapus karena sudah dibahas pada
+Alur. Setiap kolom Peran kini memuat ikon, nama peran, deskripsi, dan cara akses
+yang rata bawah. Tidak ada nomor peran, kotak, kartu, shadow, atau garis horizontal
+tambahan; hanya pemisah vertikal tipis antarkolom.
 
-FAQ memakai judul di atas daftar, satu kolom rata kiri dengan lebar maksimal
-720 px. Dua pertanyaan pertama adalah "Apa itu SI RAD?" dan "Siapa yang dapat
-mendaftar?". Judul section memakai keluarga display yang sama dengan hero,
-weight lebih ringan, tracking rapat. Aksen serif miring hanya pada satu kata di
-judul Konteks ("tersebar") dan satu kata di judul CTA ("berikutnya"). CTA
-memakai navy `#0b2148`, sedikit lebih terang daripada footer `#071a38`,
-dipisahkan garis aksen tipis, dan memakai lengkung hero yang sangat redup tanpa
-glow.
+FAQ memakai dua kolom pada desktop: daftar pertanyaan di kiri dan kotak kontak
+Bagian Akademik di kanan yang melekat saat scroll. Di bawah 1024 px, kotak
+kontak berada setelah daftar. Dua pertanyaan pertama adalah "Apa itu SI RAD?"
+dan "Siapa yang dapat mendaftar?". Judul section memakai keluarga display yang
+sama dengan hero, weight lebih ringan, tracking rapat. Aksen serif miring hanya
+pada satu kata di judul Konteks ("tersebar") dan satu kata di judul CTA
+("berikutnya"). CTA memakai navy `#0b2148`, sedikit lebih terang daripada footer
+`#071a38`, dipisahkan garis aksen tipis, dan memakai lengkung hero yang sangat
+redup tanpa glow.
 
 Verifikasi `landingrefine` **247/247** pada 375x667, 768x900, 1024x768,
 1366x768, dan 1440x900. Screenshot tersimpan sebagai `refine-375x667.png`,
@@ -639,6 +641,25 @@ navbar **61/61**, navbar **47/47**, latar section **108/108**, publik
 **66/66**, hero **96/96**, aksesibilitas hero **46/46**, hero fit **62/62**,
 kontras AA **48/48**, palet **12/12**, shell dashboard **85/85**, dashboard
 **89/89**, polling OK, dan `npm run build` berhasil.
+
+Penyempurnaan lanjutan Login dan Register mempertahankan split-screen navy,
+grid tipis, tipografi, dan seluruh field. Panel kiri memakai SVG peta proses
+yang sama dengan hero dalam ukuran lebih besar, enam label minimal 12 px dengan
+opasitas 65–80 persen, animasi sekali jalan, tanpa glow. Panel kanan Login
+memakai bingkai tipis 1 px, latar putih, padding 32–40 px, radius kecil, dua
+ornamen sudut, serta baris bantuan dengan email Bagian Akademik. Register
+memakai nilai awal kosong, contoh sebagai placeholder, Fakultas otomatis setelah
+program studi dipilih, ikon field dihapus kecuali tombol mata password, dan
+spacing kelompok dinaikkan tanpa mengubah payload.
+
+Verifikasi terbaru: `refinecheck` **226/226**, `authcheck` **369/369**,
+`prioritycheck` **135/135**, `landingrefine` **247/247**, `sectionbands`
+**108/108**, `publicaudit` **66/66**, `navbuttons` **61/61**, `contrastcheck`
+**48/48**, `herofit` **62/62**, dan `npm run build` berhasil dengan peringatan
+ukuran chunk yang sudah ada sebelumnya. Screenshot 100 persen zoom tersimpan
+sebagai `refine-login-*.png`, `refine-register-*.png`, dan
+`refine-landing-*.png` untuk 375x667, 768x900, 1024x768, 1366x768, dan
+1440x900.
 
 Jawaban FAQ berikut masih perlu konfirmasi kampus sebelum dipakai sebagai
 informasi final: biaya pendaftaran, dokumen yang wajib disiapkan, waktu

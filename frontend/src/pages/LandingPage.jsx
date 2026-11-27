@@ -4,19 +4,16 @@ import {
   AlertCircle,
   ArrowDown,
   ArrowRight,
-  Award,
   Briefcase,
-  CalendarClock,
   ChevronDown,
-  ClipboardCheck,
-  FileCheck2,
-  FileText,
   LayoutDashboard,
   RotateCw,
   UserCheck,
   Users,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { AKADEMIK_CONTACT } from '../data/contact'
+import { TAHAPAN } from '../data/recruitment'
 import useApi from '../hooks/useApi'
 import useLandingMotion, {
   refreshLandingMotion,
@@ -28,45 +25,6 @@ import JourneyPath from '../components/brand/JourneyPath'
 import { buttonClasses } from '../components/ui/Button'
 import { LowonganStatusBadge } from '../components/ui/Badge'
 import { formatDate } from '../utils/format'
-
-const TAHAPAN = [
-  {
-    title: 'Publikasi lowongan',
-    text: 'Admin membuka posisi beserta periode, kuota, dan persyaratan.',
-    role: 'Admin',
-    icon: Briefcase,
-  },
-  {
-    title: 'Pendaftaran mahasiswa',
-    text: 'Mahasiswa memilih lowongan dan mengunggah dokumen pendukung.',
-    role: 'Mahasiswa',
-    icon: FileText,
-  },
-  {
-    title: 'Verifikasi administrasi',
-    text: 'Admin memeriksa kelengkapan berkas dan status pendaftaran.',
-    role: 'Admin',
-    icon: FileCheck2,
-  },
-  {
-    title: 'Penjadwalan seleksi',
-    text: 'Jadwal dibuat dan dosen penilai ditugaskan pada lowongan.',
-    role: 'Admin',
-    icon: CalendarClock,
-  },
-  {
-    title: 'Penilaian dosen',
-    text: 'Dosen menilai empat kriteria dan memberi rekomendasi.',
-    role: 'Dosen',
-    icon: ClipboardCheck,
-  },
-  {
-    title: 'Pengumuman hasil',
-    text: 'Admin mempublikasikan hasil yang dapat dilihat pendaftar.',
-    role: 'Admin',
-    icon: Award,
-  },
-]
 
 const KONTEKS = [
   {
@@ -480,67 +438,135 @@ export default function LandingPage() {
             title="Satu sistem, tiga cara kerja yang saling terhubung."
             text="Setiap peran melihat informasi sesuai tugasnya, tanpa keluar dari alur rekrutmen."
           />
-          <div className="mt-10 grid border-t border-slate-300/70 lg:grid-cols-3">
-            {PERAN.map((item, index) => (
-              <article
-                key={item.role}
-                data-reveal
-                className={`flex flex-col py-8 lg:py-0 ${
-                  index < PERAN.length - 1
-                    ? 'border-b border-slate-300/70 lg:border-b-0 lg:border-r lg:pr-8'
-                    : ''
-                } ${index > 0 ? 'lg:pl-8' : ''}`}
+          <div className="lg:hidden">
+            <div className="mt-10 grid gap-7">
+              {PERAN.map((item) => (
+                <article
+                  key={`mobile-${item.role}`}
+                  data-reveal
+                  className="peran-mobile-card flex flex-col"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="text-base font-semibold tracking-tight text-slate-900">
+                      {item.role}
+                    </h3>
+                    <item.icon className="h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-700">{item.text}</p>
+                </article>
+              ))}
+            </div>
+            <div data-reveal className="mt-8 flex flex-col gap-4 border-t border-slate-300/70 pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <Link
+                to="/register"
+                className={buttonClasses({ variant: 'secondary', size: 'sm' })}
               >
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-base font-semibold tracking-tight text-slate-900">
-                    {item.role}
-                  </h3>
-                  <item.icon className="h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-slate-700">{item.text}</p>
-              </article>
-            ))}
-          </div>
-          <div data-reveal className="mt-8 flex flex-col gap-4 border-t border-slate-300/70 pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <Link
-              to="/register"
-              className={buttonClasses({ variant: 'secondary', size: 'sm' })}
-            >
-              Daftar sebagai Mahasiswa
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <p className="text-sm text-slate-700">
-              Dosen dan admin masuk dengan akun yang diberikan kampus.{' '}
-              <Link to="/login" className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand-700 hover:text-brand-800">
-                Masuk
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Daftar sebagai Mahasiswa
+                <ArrowRight className="h-4 w-4" />
               </Link>
+              <p className="text-sm text-slate-700">
+                Dosen dan admin masuk dengan akun yang diberikan kampus.{' '}
+                <Link to="/login" className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand-700 hover:text-brand-800">
+                  Masuk
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </p>
+            </div>
+            <p data-reveal className="mt-4 text-sm leading-relaxed text-slate-700">
+              Dokumen Anda tersimpan privat, dan setiap perubahan status diberitahukan lewat notifikasi.
             </p>
           </div>
-          <p data-reveal className="mt-4 text-sm leading-relaxed text-slate-700">
-            Dokumen Anda tersimpan privat, dan setiap perubahan status diberitahukan lewat notifikasi.
-          </p>
+
+          <div className="hidden lg:block">
+            <div className="peran-columns mt-8 grid lg:grid-cols-3">
+              {PERAN.map((item, index) => (
+                <article
+                  key={`desktop-${item.role}`}
+                  data-reveal
+                  className={`peran-card flex flex-col py-2 ${
+                    index < PERAN.length - 1 ? 'border-r border-slate-300/60 pr-8' : ''
+                  } ${index > 0 ? 'pl-8' : ''}`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <item.icon className="h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+                    <span className="eyebrow-mono text-brand-600">{item.role}</span>
+                  </div>
+                  <h3 className="peran-role mt-5">{item.role}</h3>
+                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-700">{item.text}</p>
+                  <div className="peran-access mt-auto pt-10">
+                    <p className="eyebrow-mono text-slate-600">Cara akses</p>
+                    {item.role === 'Mahasiswa' ? (
+                      <Link
+                        to="/register"
+                        className={buttonClasses({ variant: 'secondary', size: 'sm', className: 'mt-2' })}
+                      >
+                        Daftar sebagai Mahasiswa
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    ) : (
+                      <p className="mt-2 flex min-h-11 items-center gap-2 text-sm text-slate-700">
+                        Akun diberikan kampus
+                        <Link to="/login" className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand-700 hover:text-brand-800">
+                          Masuk
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </Link>
+                      </p>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p data-reveal className="peran-privacy-note mt-8 text-sm leading-relaxed text-slate-700">
+              Dokumen Anda tersimpan privat, dan setiap perubahan status diberitahukan lewat notifikasi.
+            </p>
+          </div>
         </div>
       </section>
 
       <section id="faq" data-band="faq" className="border-b border-slate-200 bg-white">
         <div className="page-section">
-          <div className="max-w-[720px]">
-            <SectionIntro
-              eyebrow="Pertanyaan umum"
-              title="Hal yang sering ditanyakan pendaftar."
-            />
-            <div data-reveal className="mt-8 border-t border-slate-300">
-              {FAQ.map((item, index) => (
-                <FaqItem
-                  key={item.question}
-                  item={item}
-                  index={index}
-                  open={openFaq === index}
-                  onToggle={() => setOpenFaq(openFaq === index ? -1 : index)}
-                />
-              ))}
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7">
+              <SectionIntro
+                eyebrow="Pertanyaan umum"
+                title="Hal yang sering ditanyakan pendaftar."
+              />
+              <div data-reveal className="mt-8 border-t border-slate-300">
+                {FAQ.map((item, index) => (
+                  <FaqItem
+                    key={item.question}
+                    item={item}
+                    index={index}
+                    open={openFaq === index}
+                    onToggle={() => setOpenFaq(openFaq === index ? -1 : index)}
+                  />
+                ))}
+              </div>
             </div>
+            <aside className="lg:col-span-5">
+              <div
+                data-reveal
+                className="border border-slate-300 bg-white p-6 lg:sticky lg:top-24"
+              >
+                <p className="eyebrow-mono text-brand-600">Bantuan</p>
+                <h3 className="section-title mt-3 text-xl">Belum menemukan jawaban?</h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-700">
+                  Hubungi {AKADEMIK_CONTACT.unit} untuk informasi pendaftaran dan seleksi.
+                </p>
+                <ul className="mt-4 space-y-1 text-sm text-slate-700">
+                  <li>{AKADEMIK_CONTACT.address}</li>
+                  <li>
+                    <a
+                      href={`mailto:${AKADEMIK_CONTACT.email}`}
+                      className="inline-flex min-h-11 items-center font-semibold text-brand-700 hover:underline"
+                    >
+                      {AKADEMIK_CONTACT.email}
+                    </a>
+                  </li>
+                  <li>{AKADEMIK_CONTACT.phone}</li>
+                </ul>
+              </div>
+            </aside>
           </div>
         </div>
       </section>

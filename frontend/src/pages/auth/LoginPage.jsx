@@ -4,6 +4,7 @@ import { ArrowRight, Lock, Mail, ShieldCheck } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import AuthLayout from '../../layouts/AuthLayout'
+import { AKADEMIK_CONTACT } from '../../data/contact'
 import Button from '../../components/ui/Button'
 import { Input, PasswordInput } from '../../components/ui/Input'
 
@@ -60,7 +61,18 @@ export default function LoginPage() {
 
   return (
     <AuthLayout
-      formClassName="max-w-lg"
+      formClassName="max-w-[420px]"
+      footer={
+        <>
+          Butuh bantuan masuk? Hubungi {AKADEMIK_CONTACT.unit}{' '}
+          <a
+            href={`mailto:${AKADEMIK_CONTACT.email}`}
+            className="inline-flex min-h-11 items-center font-semibold text-brand-700 hover:underline"
+          >
+            {AKADEMIK_CONTACT.email}
+          </a>
+        </>
+      }
       title={
         <>
           Satu ruang untuk seluruh rekrutmen{' '}
@@ -70,7 +82,10 @@ export default function LoginPage() {
       description="Kelola lowongan, pendaftaran, seleksi, dan pengumuman dalam satu sistem."
       note="Dokumen Anda tersimpan privat dan hanya dapat dibuka panitia yang berwenang."
     >
-      <div className="border-b border-slate-200 pb-3">
+      <div className="auth-form-card relative rounded-sm border border-slate-200 bg-white p-8 sm:p-10 lg:flex lg:h-[min(620px,76svh)] lg:min-h-[560px] lg:flex-col lg:justify-between">
+        <span className="pointer-events-none absolute left-3 top-3 h-3 w-3 border-l border-t border-brand-400" aria-hidden="true" />
+        <span className="pointer-events-none absolute bottom-3 right-3 h-3 w-3 border-b border-r border-brand-400" aria-hidden="true" />
+        <div className="border-b border-slate-200 pb-3">
         <div className="flex items-center gap-2">
           <span className="h-3 w-0.5 bg-brand-600" aria-hidden="true" />
           <span className="eyebrow">Akses sistem</span>
@@ -158,6 +173,7 @@ export default function LoginPage() {
           </p>
         </div>
       )}
+      </div>
     </AuthLayout>
   )
 }

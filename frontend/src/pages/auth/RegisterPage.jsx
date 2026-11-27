@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { ArrowRight, CheckCircle2, Lock, Mail, ShieldCheck, UserRound } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import AuthLayout from '../../layouts/AuthLayout'
@@ -148,15 +148,14 @@ export default function RegisterPage() {
         <p className="mt-1 text-sm text-slate-500">Lengkapi data berikut dengan benar.</p>
       </div>
 
-      <form ref={formRef} onSubmit={submit} className="mt-4 space-y-4" noValidate>
+      <form ref={formRef} onSubmit={submit} className="mt-5 space-y-5" noValidate>
         <fieldset>
           <legend className="w-full border-b border-slate-200 pb-2 text-sm font-semibold text-slate-800">
             Akun
           </legend>
-          <div className="grid grid-cols-1 gap-3 pt-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
             <Input
               label="Nama lengkap"
-              icon={UserRound}
               value={form.nama}
               onChange={setField('nama')}
               error={errors.nama}
@@ -166,7 +165,6 @@ export default function RegisterPage() {
             <Input
               label="Email"
               type="email"
-              icon={Mail}
               value={form.email}
               onChange={setField('email')}
               error={errors.email}
@@ -176,7 +174,6 @@ export default function RegisterPage() {
             />
             <PasswordInput
               label="Password"
-              icon={Lock}
               value={form.password}
               onChange={setField('password')}
               error={errors.password}
@@ -186,7 +183,6 @@ export default function RegisterPage() {
             />
             <PasswordInput
               label="Konfirmasi password"
-              icon={Lock}
               value={form.konfirmasi}
               onChange={setField('konfirmasi')}
               error={errors.konfirmasi}
@@ -200,7 +196,7 @@ export default function RegisterPage() {
           <legend className="w-full border-b border-slate-200 pb-2 text-sm font-semibold text-slate-800">
             Data akademik
           </legend>
-          <div className="grid grid-cols-1 gap-3 pt-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
             <Input
               label="NIM"
               value={form.nim}
@@ -224,7 +220,7 @@ export default function RegisterPage() {
               value={form.fakultas}
               onChange={setField('fakultas')}
               error={errors.fakultas}
-              placeholder="Fakultas Teknik"
+              placeholder="Terisi otomatis"
               hint="Diisi otomatis dari program studi dan dapat diubah."
             />
             <Input
@@ -272,7 +268,7 @@ export default function RegisterPage() {
           </div>
         </fieldset>
 
-        <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-slate-600">
             Sudah punya akun?{' '}
             <Link to="/login" className="inline-flex min-h-11 min-w-11 items-center justify-center font-semibold text-brand-600 hover:underline">

@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { AKADEMIK_CONTACT } from '../data/contact'
 import { buttonClasses } from '../components/ui/Button'
 import { scrollToLandingTarget } from '../hooks/useLandingMotion'
 import { cn } from '../utils/format'
@@ -472,10 +473,10 @@ export default function PublicLayout() {
             <div>
               <p className="eyebrow-mono text-white">Kontak akademik</p>
               <ul className="mt-3 space-y-1 text-sm">
-                <li>Bagian Akademik</li>
-                <li>Gedung Rektorat, Lantai 2</li>
-                <li>akademik@kampus.ac.id</li>
-                <li>(022) 123-4567</li>
+                <li>{AKADEMIK_CONTACT.unit}</li>
+                <li>{AKADEMIK_CONTACT.address}</li>
+                <li>{AKADEMIK_CONTACT.email}</li>
+                <li>{AKADEMIK_CONTACT.phone}</li>
               </ul>
             </div>
           </div>

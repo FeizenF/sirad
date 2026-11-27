@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowLeft, GraduationCap } from 'lucide-react'
-import JourneyPath from '../components/brand/JourneyPath'
+import HeroProcessMap from '../components/HeroProcessMap'
 import { scrollToLandingTarget } from '../hooks/useLandingMotion'
 import { cn } from '../utils/format'
 
@@ -88,13 +88,14 @@ export default function AuthLayout({
   description,
   note,
   children,
+  footer,
   className,
   formClassName,
 }) {
   return (
-    <div className={cn('flex min-h-screen bg-[var(--color-paper)]', className)}>
+    <div className={cn('flex min-h-[100svh] bg-[var(--color-paper)]', className)}>
       <aside
-        className="auth-panel relative hidden w-[42%] shrink-0 flex-col justify-between border-r border-white/10 bg-navy-900 px-8 py-8 text-white lg:sticky lg:top-0 lg:flex lg:h-screen xl:px-12"
+        className="auth-panel relative hidden w-[42%] shrink-0 flex-col border-r border-white/10 bg-navy-900 px-8 py-8 text-white lg:sticky lg:top-0 lg:flex lg:h-[100svh] xl:px-12"
         style={{
           backgroundImage:
             'linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px)',
@@ -106,9 +107,9 @@ export default function AuthLayout({
         <span className="auth-panel-ornament pointer-events-none absolute bottom-5 left-5 h-4 w-4 border-b border-l border-white/30" aria-hidden="true" />
         <span className="auth-panel-ornament pointer-events-none absolute bottom-5 right-5 h-4 w-4 border-b border-r border-white/30" aria-hidden="true" />
 
-        <div className="relative flex flex-col gap-6">
+        <div className="relative flex h-full flex-col justify-between gap-3">
           <HomeWordmark light />
-          <div className="max-w-md">
+          <div className="h-[132px] max-w-md">
             <h1 className="text-[1.5rem] font-semibold leading-snug tracking-tight xl:text-[1.75rem]">
               {title}
             </h1>
@@ -118,10 +119,10 @@ export default function AuthLayout({
               </p>
             )}
           </div>
-        </div>
-
-        <div className="relative flex flex-col gap-3">
-          <JourneyPath compact className="auth-journey h-20 w-full opacity-80" />
+          <HeroProcessMap
+            variant="auth"
+            className="auth-journey h-[46svh] min-h-[320px] w-full"
+          />
           {note && (
             <p className="max-w-md border-l border-white/20 pl-3 text-xs leading-relaxed text-slate-300">
               {note}
@@ -133,7 +134,7 @@ export default function AuthLayout({
         </div>
       </aside>
 
-      <div className="flex w-full min-w-0 flex-col px-4 py-6 sm:px-8 lg:w-[58%] lg:min-h-screen lg:px-14 lg:py-8 xl:px-20">
+      <div className="flex min-h-[100svh] w-full min-w-0 flex-col px-4 py-6 sm:px-8 lg:w-[58%] lg:px-14 lg:py-8 xl:px-20">
         <div className={cn('auth-form-column w-full', formClassName)}>
           <div className="auth-mobile-strip -mx-4 mb-6 flex items-center justify-between gap-3 border-b border-slate-200 px-4 pb-3 sm:-mx-8 sm:px-8 lg:hidden">
             <HomeWordmark />
@@ -142,7 +143,18 @@ export default function AuthLayout({
           <div className="auth-back-desktop hidden lg:block">
             <HomeLink />
           </div>
-          <div className="pt-6 lg:pt-8">{children}</div>
+          <div className={cn('auth-form-body', footer && 'flex flex-1 flex-col')}>
+            {footer ? (
+              <>
+                <div className="py-6 lg:my-auto lg:py-8">{children}</div>
+                <div className="auth-help-line pb-2 pt-4 text-xs leading-relaxed text-slate-600">
+                  {footer}
+                </div>
+              </>
+            ) : (
+              <div className="pt-6 lg:pt-8">{children}</div>
+            )}
+          </div>
         </div>
       </div>
     </div>
