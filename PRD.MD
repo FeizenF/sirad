@@ -154,7 +154,7 @@ Setiap perubahan status dicatat pada tabel `riwayat_status`.
 
 - Satu mahasiswa hanya boleh mendaftar satu kali per lowongan. Database memiliki constraint unik `uq_pendaftaran_mahasiswa_lowongan`.
 - Satu dosen hanya memiliki satu penilaian per pendaftaran. Database memiliki constraint unik `uq_penilaian_pendaftaran_dosen`.
-- Fakultas diisi otomatis saat program studi `Informatika`, yaitu `Fakultas Teknik`.
+- Form registrasi mengisi fakultas otomatis dari program studi yang didukung; profil mahasiswa yang dibuat admin harus mengisi fakultas secara eksplisit.
 - Payload registrasi memakai `nama`, `email`, `password`, `nim`, `program_studi`, `fakultas`, `semester`, `ipk`, `no_hp`, dan `alamat`. Field konfirmasi password tidak dikirim ke API.
 - Nilai akhir dan rekomendasi dosen tidak tampil kepada mahasiswa sebelum pengumuman dipublikasikan.
 - Email digunakan sebagai identitas unik akun dan disimpan dalam huruf kecil.
@@ -256,7 +256,7 @@ Semua endpoint diawali `/api`. Autentikasi memakai header `Authorization: Bearer
 | Mahasiswa | `/api/mahasiswa` | `GET /dashboard`, `GET /profil`, `PUT /profil`, `GET /lowongan`, `POST /pendaftaran`, `GET /pendaftaran`, `GET /pendaftaran/<id>`, `POST /pendaftaran/<id>/dokumen`, `DELETE /dokumen/<id>`, `GET /hasil` |
 | Admin | `/api/admin` | `GET /dashboard`, CRUD mahasiswa, dosen, lowongan, persyaratan, seleksi, pengumuman; `PUT /pendaftaran/<id>/verifikasi`, `PUT /pendaftaran/<id>/status`, `GET /users`, `PUT /users/<id>/status`, `PUT /users/<id>/password`, `GET /laporan` |
 | Dosen | `/api/dosen` | `GET /dashboard`, `GET /lowongan`, `GET /lowongan/<id>`, `GET /pendaftaran/<id>`, `POST /penilaian`, `PUT /penilaian/<id>`, `GET /penilaian`, `GET /hasil` |
-| Notifikasi | `/api/notifikasi` | `GET /`, `PUT /<id>/read`, `PUT /read-all`, `DELETE /<id>` |
+| Notifikasi | `/api/notifikasi` | `GET /api/notifikasi`, `PUT /<id>/read`, `PUT /read-all`, `DELETE /<id>` |
 | Berkas privat | `/api/files` | `GET /dokumen/<id>` |
 
 Daftar lengkap endpoint ada pada file `backend/app/routes/`.
