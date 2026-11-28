@@ -677,7 +677,9 @@ def main():
             TOKENS["baru"],
         ),
         lambda body: data(body).get("status") == "dalam_proses_seleksi"
-        and data(body).get("hasil_dipublikasikan") is False,
+        and data(body).get("hasil_dipublikasikan") is False
+        and "penilaian" not in data(body)
+        and data(body).get("rata_rata_nilai") is None,
     )
 
     pengumuman = call(
@@ -716,7 +718,9 @@ def main():
             TOKENS["baru"],
         ),
         lambda body: data(body).get("status") == "lulus"
-        and data(body).get("hasil_dipublikasikan") is True,
+        and data(body).get("hasil_dipublikasikan") is True
+        and len(data(body).get("penilaian") or []) > 0
+        and data(body).get("rata_rata_nilai") is not None,
     )
 
     record(

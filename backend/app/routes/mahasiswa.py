@@ -278,6 +278,9 @@ def detail_pendaftaran(pendaftaran_id):
         return fail("Pendaftaran tidak ditemukan.", 404)
     pengumuman = _pengumuman_published(pendaftaran.lowongan_id)
     data = pendaftaran.to_dict(detail=True, mask_final=pengumuman is None)
+    if pengumuman is None:
+        data.pop("penilaian", None)
+        data["rata_rata_nilai"] = None
     data["hasil_dipublikasikan"] = pengumuman is not None
     data["pengumuman"] = pengumuman.to_dict() if pengumuman else None
     data["bisa_unggah"] = pendaftaran.status in STATUS_EDITABLE
