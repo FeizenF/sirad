@@ -187,7 +187,7 @@ export default function RegisterPage() {
             </li>
           ))}
         </ol>
-        <p className={`mt-3 text-sm text-slate-600 ${step === 2 ? '' : 'invisible'}`}>
+        <p className={`auth-step-intro mt-3 text-sm text-slate-600 ${step === 2 ? '' : 'invisible'}`}>
           Data ini dipakai untuk verifikasi dan seleksi.
         </p>
       </div>
@@ -359,7 +359,7 @@ export default function RegisterPage() {
         </div>
       </form>
 
-      <div className="mt-6 text-center text-sm text-slate-600">
+      <div className="auth-switch-line mt-6 text-center text-sm text-slate-600">
         Sudah punya akun?{' '}
         <Link
           to="/login"

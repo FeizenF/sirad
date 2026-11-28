@@ -117,7 +117,7 @@ export default function LoginPage() {
         </Button>
       </form>
 
-      <div className="mt-6 text-center text-sm text-slate-600">
+      <div className="auth-switch-line mt-6 text-center text-sm text-slate-600">
         Belum punya akun?{' '}
         <Link
           to="/register"
