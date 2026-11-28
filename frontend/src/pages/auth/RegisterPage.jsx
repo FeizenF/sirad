@@ -169,22 +169,9 @@ export default function RegisterPage() {
           <span className="hero-editorial text-[#93c5fd]">seluruh seleksi</span>.
         </>
       }
-      panelDescription="Data Anda dipakai untuk verifikasi dan seleksi."
-      note="Dokumen Anda tersimpan privat dan hanya dapat dibuka panitia yang berwenang."
       formTitle="Buat akun mahasiswa"
-      switchPrompt={
-        <>
-          Sudah punya akun?{' '}
-          <Link
-            to="/login"
-            className="inline-flex min-h-12 items-center font-semibold text-brand-700 hover:underline focus-visible:ring-2 focus-visible:ring-brand-500"
-          >
-            Masuk
-          </Link>
-        </>
-      }
     >
-      <div className="mb-4">
+      <div className="mb-5">
         <div className="flex items-baseline justify-between gap-3">
           <p className="text-[13px] font-medium text-slate-600">Langkah {step} dari 2</p>
           <p className="text-sm font-semibold text-slate-900">{STEP_NAMES[step]}</p>
@@ -200,55 +187,66 @@ export default function RegisterPage() {
             </li>
           ))}
         </ol>
+        <p className={`mt-3 text-sm text-slate-600 ${step === 2 ? '' : 'invisible'}`}>
+          Data ini dipakai untuk verifikasi dan seleksi.
+        </p>
       </div>
 
-      <form ref={formRef} onSubmit={submit} className="space-y-5" noValidate>
-        <div key={step} className="auth-step-panel space-y-3">
-          {step === 1 ? (
-            <div className="space-y-3">
-              <Input
-                className="auth-field"
-                label="Nama lengkap"
-                value={form.nama}
-                onChange={setField('nama')}
-                error={errors.nama}
-                placeholder="Nama sesuai KTM"
-                autoComplete="name"
-                required
-              />
-              <Input
-                className="auth-field"
-                label="Email"
-                type="email"
-                value={form.email}
-                onChange={setField('email')}
-                error={errors.email}
-                placeholder="nama@kampus.ac.id"
-                autoComplete="email"
-                required
-              />
-              <PasswordInput
-                className="auth-field"
-                label="Password"
-                value={form.password}
-                onChange={setField('password')}
-                error={errors.password}
-                hint="Minimal 8 karakter, kombinasi huruf dan angka."
-                autoComplete="new-password"
-                required
-              />
-              <PasswordInput
-                className="auth-field"
-                label="Konfirmasi password"
-                value={form.konfirmasi}
-                onChange={setField('konfirmasi')}
-                error={errors.konfirmasi}
-                autoComplete="new-password"
-                required
-              />
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-2 min-[480px]:grid-cols-2">
+      <form ref={formRef} onSubmit={submit} noValidate>
+        <div className="auth-step-overlay grid">
+          <div
+            className={`auth-step-panel space-y-5 ${step === 1 ? 'visible' : 'invisible'}`}
+            aria-hidden={step !== 1}
+            inert={step !== 1 ? '' : undefined}
+          >
+            <Input
+              className="auth-field"
+              label="Nama lengkap"
+              value={form.nama}
+              onChange={setField('nama')}
+              error={errors.nama}
+              placeholder="Nama sesuai KTM"
+              autoComplete="name"
+              required
+            />
+            <Input
+              className="auth-field"
+              label="Email"
+              type="email"
+              value={form.email}
+              onChange={setField('email')}
+              error={errors.email}
+              placeholder="nama@kampus.ac.id"
+              autoComplete="email"
+              required
+            />
+            <PasswordInput
+              className="auth-field"
+              label="Password"
+              value={form.password}
+              onChange={setField('password')}
+              error={errors.password}
+              hint="Minimal 8 karakter, kombinasi huruf dan angka."
+              autoComplete="new-password"
+              required
+            />
+            <PasswordInput
+              className="auth-field"
+              label="Konfirmasi password"
+              value={form.konfirmasi}
+              onChange={setField('konfirmasi')}
+              error={errors.konfirmasi}
+              autoComplete="new-password"
+              required
+            />
+          </div>
+
+          <div
+            className={`auth-step-panel space-y-5 ${step === 2 ? 'visible' : 'invisible'}`}
+            aria-hidden={step !== 2}
+            inert={step !== 2 ? '' : undefined}
+          >
+            <div className="grid grid-cols-1 gap-5 min-[480px]:grid-cols-2">
               <Input
                 className="auth-field"
                 label="NIM"
@@ -327,44 +325,49 @@ export default function RegisterPage() {
                 wrapperClassName="min-[480px]:col-span-2"
               />
             </div>
-          )}
+          </div>
+        </div>
 
-          <div className="flex flex-col gap-3 border-t border-slate-200 pt-3 lg:flex-row lg:justify-between">
-            {step === 1 ? (
+        <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:justify-between">
+          {step === 1 ? (
+            <Button type="submit" variant="primary" size="lg" className="h-12 w-full">
+              Lanjut
+            </Button>
+          ) : (
+            <>
+              <Button
+                type="button"
+                variant="secondary"
+                size="lg"
+                className="h-12 w-full lg:w-auto"
+                onClick={goBack}
+              >
+                Kembali
+              </Button>
               <Button
                 type="submit"
                 variant="primary"
                 size="lg"
-                className="h-12 w-full"
+                className="h-12 w-full lg:w-auto"
+                loading={submitting}
+                showSpinner={false}
               >
-                Lanjut
+                {submitting ? 'Memproses...' : 'Buat Akun'}
               </Button>
-            ) : (
-              <>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="lg"
-                  className="h-12 w-full lg:w-auto"
-                  onClick={goBack}
-                >
-                  Kembali
-                </Button>
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="lg"
-                  className="h-12 w-full lg:w-auto"
-                  loading={submitting}
-                  showSpinner={false}
-                >
-                  {submitting ? 'Memproses...' : 'Buat Akun'}
-                </Button>
-              </>
-            )}
-          </div>
+            </>
+          )}
         </div>
       </form>
+
+      <div className="mt-6 text-center text-sm text-slate-600">
+        Sudah punya akun?{' '}
+        <Link
+          to="/login"
+          className="inline-flex min-h-12 items-center font-semibold text-brand-700 hover:underline focus-visible:ring-2 focus-visible:ring-brand-500"
+        >
+          Masuk
+        </Link>
+      </div>
     </AuthShell>
   )
 }

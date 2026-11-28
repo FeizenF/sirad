@@ -447,6 +447,10 @@
     @apply border-red-700 focus:border-red-700 focus:ring-red-100;
   }
 
+  .auth-step-overlay > * {
+    grid-area: 1 / 1;
+  }
+
   .auth-step-panel {
     animation: auth-step-fade 150ms ease-out;
   }
