@@ -249,7 +249,7 @@ export default function RegisterPage() {
             </>
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-5 min-[480px]:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2">
                 <Input
                   className="auth-field"
                   label="NIM"
