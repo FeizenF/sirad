@@ -68,98 +68,100 @@ export default function LoginPage() {
       }
       formTitle="Masuk ke akun Anda"
     >
-      {error && (
-        <div
-          role="alert"
-          aria-live="polite"
-          className="mb-5 border-l-2 border-red-500 bg-red-50 px-4 py-3 text-[13px] leading-relaxed text-red-700"
-        >
-          {error}
-        </div>
-      )}
+      <p className="auth-lead">Gunakan email dan password yang terdaftar.</p>
 
-      <form onSubmit={submit} noValidate>
-        <div className="space-y-5">
-          <Input
-            className="auth-field"
-            style={{ height: 52, minHeight: 52 }}
-            label="Email"
-            type="email"
-            placeholder="nama@kampus.ac.id"
-            value={form.email}
-            onChange={(event) =>
-              setForm((current) => ({ ...current, email: event.target.value }))
-            }
-            autoComplete="email"
-            required
-          />
-          <PasswordInput
-            className="auth-field"
-            style={{ height: 52, minHeight: 52 }}
-            label="Password"
-            placeholder="Masukkan password"
-            value={form.password}
-            onChange={(event) =>
-              setForm((current) => ({ ...current, password: event.target.value }))
-            }
-            autoComplete="current-password"
-            required
-          />
-        </div>
-
-        <Button
-          type="submit"
-          variant="primary"
-          size="lg"
-          className="mt-6 w-full"
-          style={{ height: 52 }}
-          loading={submitting}
-          showSpinner={false}
-        >
-          {submitting ? 'Memproses...' : 'Masuk'}
-        </Button>
-      </form>
-
-      <div className="auth-switch-line mt-5 text-center text-sm text-slate-600">
-        Belum punya akun?{' '}
-        <Link
-          to="/register"
-          className="inline-flex min-h-12 items-center font-semibold text-brand-700 hover:underline focus-visible:ring-2 focus-visible:ring-brand-500"
-        >
-          Daftar sebagai mahasiswa
-        </Link>
-      </div>
-      <div className="auth-help mt-5 border-t border-slate-200 pt-5 text-center text-xs leading-snug text-slate-600">
-        Butuh bantuan? Hubungi{' '}
-        <a
-          href={`mailto:${AKADEMIK_CONTACT.email}`}
-          className="inline-flex min-h-12 items-center font-semibold text-brand-700 hover:underline focus-visible:ring-2 focus-visible:ring-brand-500"
-        >
-          {AKADEMIK_CONTACT.email}
-        </a>
-      </div>
-
-      {SHOW_DEMO_ACCOUNTS && (
-        <div className="auth-demo mt-5">
-          <p className="text-[13px] font-medium text-slate-600">Isi dengan akun demo:</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {DEMO_ACCOUNTS.map((account) => (
-              <button
-                key={account.role}
-                type="button"
-                onClick={() => setForm({ email: account.email, password: account.password })}
-                aria-label={`Isi akun ${account.role}`}
-                className="inline-flex h-10 items-center rounded-[5px] border border-slate-300 px-3 text-sm font-medium text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-brand-500"
-              >
-                {account.role}
-              </button>
-            ))}
+      <div className="mt-8">
+        {error && (
+          <div
+            role="alert"
+            aria-live="polite"
+            className="mb-5 border-l-2 border-red-500 bg-red-50 px-4 py-3 text-[13px] leading-relaxed text-red-700"
+          >
+            {error}
           </div>
-          <p className="mt-2 text-[13px] leading-relaxed text-slate-600">
-            Password tidak ditampilkan.
-          </p>
+        )}
+
+        <form onSubmit={submit} noValidate>
+          <div className="space-y-5">
+            <Input
+              className="auth-field"
+              label="Email"
+              type="email"
+              placeholder="nama@kampus.ac.id"
+              value={form.email}
+              onChange={(event) =>
+                setForm((current) => ({ ...current, email: event.target.value }))
+              }
+              autoComplete="email"
+              required
+            />
+            <PasswordInput
+              className="auth-field"
+              label="Password"
+              placeholder="Masukkan password"
+              value={form.password}
+              onChange={(event) =>
+                setForm((current) => ({ ...current, password: event.target.value }))
+              }
+              autoComplete="current-password"
+              required
+            />
+          </div>
+
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            className="mt-7 w-full"
+            style={{ height: 52 }}
+            loading={submitting}
+            showSpinner={false}
+          >
+            {submitting ? 'Memproses...' : 'Masuk'}
+          </Button>
+        </form>
+
+        <div className="auth-switch-line mt-6 text-center text-sm text-slate-600">
+          Belum punya akun?{' '}
+          <Link
+            to="/register"
+            className="inline-flex min-h-12 items-center font-semibold text-brand-700 hover:underline focus-visible:ring-2 focus-visible:ring-brand-500"
+          >
+            Daftar sebagai mahasiswa
+          </Link>
         </div>
-      )}
+        <div className="auth-help mt-6 border-t border-slate-200 pt-6 text-center text-xs leading-snug text-slate-600">
+          Butuh bantuan? Hubungi{' '}
+          <a
+            href={`mailto:${AKADEMIK_CONTACT.email}`}
+            className="inline-flex min-h-12 items-center font-semibold text-brand-700 hover:underline focus-visible:ring-2 focus-visible:ring-brand-500"
+          >
+            {AKADEMIK_CONTACT.email}
+          </a>
+        </div>
+
+        {SHOW_DEMO_ACCOUNTS && (
+          <div className="auth-demo mt-6">
+            <p className="text-[13px] font-medium text-slate-600">Isi dengan akun demo:</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {DEMO_ACCOUNTS.map((account) => (
+                <button
+                  key={account.role}
+                  type="button"
+                  onClick={() => setForm({ email: account.email, password: account.password })}
+                  aria-label={`Isi akun ${account.role}`}
+                  className="inline-flex h-10 items-center rounded-[5px] border border-slate-300 px-3 text-sm font-medium text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-brand-500"
+                >
+                  {account.role}
+                </button>
+              ))}
+            </div>
+            <p className="mt-2 text-[13px] leading-relaxed text-slate-600">
+              Password tidak ditampilkan.
+            </p>
+          </div>
+        )}
+      </div>
     </AuthShell>
   )
 }

@@ -419,15 +419,31 @@
 
   .auth-form-title {
     font-family: var(--font-display);
-    font-size: clamp(28px, 2.6vw, 36px);
+    font-size: clamp(28px, 2.4vw, 34px);
     font-weight: 600;
-    line-height: 1.1;
+    line-height: 1.15;
     letter-spacing: -0.035em;
     color: #0f172a;
   }
 
+  .auth-lead {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #475569;
+  }
+
+  .auth-lead-step {
+    min-height: 1.5em;
+  }
+
+  @media (max-width: 480px) {
+    .auth-lead-step {
+      min-height: 3em;
+    }
+  }
+
   .auth-field {
-    @apply h-12 min-h-12 rounded-[5px] border border-slate-500 bg-[var(--color-paper)] px-3 py-0 text-base leading-6 text-slate-800 outline-none transition placeholder:text-slate-600 focus:border-brand-600 focus:ring-2 focus:ring-brand-200;
+    @apply h-[52px] min-h-[52px] rounded-[5px] border border-slate-500 bg-[var(--color-paper)] px-3 py-0 text-base leading-6 text-slate-800 outline-none transition placeholder:text-slate-600 focus:border-brand-600 focus:ring-2 focus:ring-brand-200;
   }
 
   .auth-field.auth-textarea {
