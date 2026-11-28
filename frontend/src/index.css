@@ -352,25 +352,9 @@
     display: block;
   }
 
-  .auth-home-long {
-    display: inline;
-  }
-
-  .auth-home-short {
-    display: none;
-  }
-
   @container (max-width: 479px) {
     .auth-logo-subtitle {
       display: none;
-    }
-
-    .auth-home-long {
-      display: none;
-    }
-
-    .auth-home-short {
-      display: inline;
     }
   }
 
@@ -399,14 +383,6 @@
   @media (max-width: 1023px) {
     .auth-logo-subtitle {
       display: none;
-    }
-
-    .auth-home-long {
-      display: none;
-    }
-
-    .auth-home-short {
-      display: block;
     }
   }
 

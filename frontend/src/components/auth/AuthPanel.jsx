@@ -13,16 +13,16 @@ function useHomeClick() {
 }
 
 /** Shared left panel for Login and Register. */
-export default function AuthPanel({ title, description, note }) {
+export default function AuthPanel({ title }) {
   const handleHomeClick = useHomeClick()
 
   return (
     <aside
-      className="auth-panel flex h-[72px] flex-col justify-center bg-navy-900 px-4 py-3 text-white lg:h-auto lg:justify-between lg:rounded-[5px] lg:px-8 lg:py-8 xl:px-10 xl:py-10"
+      className="auth-panel flex h-[72px] flex-col justify-center bg-navy-900 px-4 py-3 text-white lg:h-auto lg:justify-start lg:px-8 lg:py-8 xl:px-10 xl:py-10"
       style={{
         backgroundImage:
-          'linear-gradient(135deg, rgba(147,197,253,0.06), rgba(147,197,253,0) 58%), linear-gradient(to right, rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.04) 1px, transparent 1px)',
-        backgroundSize: 'auto, 40px 40px, 40px 40px',
+          'linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px)',
+        backgroundSize: '40px 40px',
       }}
     >
       <div className="flex items-center justify-between gap-3">
@@ -51,23 +51,12 @@ export default function AuthPanel({ title, description, note }) {
           className="auth-home inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-sm border border-white/25 bg-white/[0.12] px-3 text-sm font-medium text-white transition-colors duration-150 hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900"
         >
           <ArrowLeft className="auth-home-icon h-4 w-4 shrink-0" aria-hidden="true" />
-          <span className="auth-home-long">Kembali ke Beranda</span>
-          <span className="auth-home-short">Beranda</span>
+          <span>Beranda</span>
         </Link>
       </div>
 
-      <div className="hidden lg:mt-auto lg:block">
+      <div className="hidden flex-1 items-center lg:flex">
         <h2 className="auth-panel-title max-w-[320px]">{title}</h2>
-        {description && (
-          <p className="mt-4 max-w-[320px] text-[15px] leading-relaxed text-white/80 xl:text-base">
-            {description}
-          </p>
-        )}
-        {note && (
-          <p className="mt-6 max-w-[320px] border-l border-white/20 pl-3 text-xs leading-relaxed text-slate-300">
-            {note}
-          </p>
-        )}
       </div>
     </aside>
   )
