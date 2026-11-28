@@ -642,64 +642,54 @@ navbar **61/61**, navbar **47/47**, latar section **108/108**, publik
 kontras AA **48/48**, palet **12/12**, shell dashboard **85/85**, dashboard
 **89/89**, polling OK, dan `npm run build` berhasil.
 
-Perapian akhir auth memakai `AuthShell` dengan latar biru pucat polos dari token
-warna auth, warna sama dengan section biru pucat di landing. Tidak ada grid,
-gradien, atau bayangan pada latar halaman. Kartu putih terpusat maksimal 1040 px
-memakai border 1 px `rgba(15, 31, 74, 0.10)`, sudut 8 px, bayangan
-`0 8px 24px rgba(10, 22, 52, 0.08)`, dan `overflow: hidden`. Empat ornamen siku
-serta padding putih di sekeliling panel dihapus; panel navy menempel penuh ke sisi
-kiri, atas, dan bawah kartu. Kartu memakai grid 5/7 dengan tinggi minimal 560 px.
-Hak cipta di bawah kartu memakai `text-slate-700` sehingga lolos AA di atas biru
-pucat.
+Perapian lanjutan auth tetap memakai latar biru pucat polos, kartu putih dengan
+border 1 px `rgba(15, 31, 74, 0.10)`, sudut 8 px, bayangan
+`0 8px 24px rgba(10, 22, 52, 0.08)`, dan tanpa ornamen. Teknik tinggi konstan
+dihapus: hanya langkah aktif yang dirender, tanpa `inert` atau `aria-hidden`
+pada form. Kartu menempel di atas memakai `align-self: start` dan jarak atas
+`clamp(24px, 5svh, 48px)`, sehingga posisi atas kartu sama pada Login, Register
+langkah 1, dan Register langkah 2. Lebar kartu maksimal 1000 px dengan grid
+`minmax(0, 4fr) minmax(0, 6fr)`, padding sisi form 48 px, dan padding bawah 40 px.
+Hak cipta tetap memakai `text-slate-700` dan lolos AA.
 
-Panel kiri hanya memuat baris atas dan satu blok judul. Baris atas berisi logo
-SIRAD di kiri dan pill “Beranda” dengan ikon panah kiri di kanan, tinggi 44 px,
-sudut mengikuti kolom form, dan `white-space: nowrap`. Subtitle logo tetap
-disembunyikan pada panel sempit dan mobile. Judul 30 sampai 34 px berada di tengah
-vertikal sisa ruang di bawah baris atas, rata kiri, dengan satu frasa serif miring
-beraksen biru muda. Judul Login “Satu ruang untuk seluruh rekrutmen asisten
-dosen.” dan Register “Daftar sekali, pantau seluruh seleksi.” Deskripsi panel,
-catatan privasi, daftar langkah, teks absolut bertumpuk, dan path SVG dihapus.
+Kolom isian memakai tinggi 48 px, teks 16 px, label 14 px, jarak label ke kolom
+8 px, jarak antar blok kolom 20 px, jarak horizontal pasangan 16 px, dan teks
+bantu 6 px di bawah kolom. Placeholder memakai `slate-600`, lebih terang daripada
+teks `slate-800`, serta kontras di atas 4,5:1 terhadap latar kolom. Panel kiri,
+pill “Beranda”, dan judul 30 sampai 34 px tidak berubah dari perapian sebelumnya.
 
-Kolom form mempertahankan satu `h1` berukuran `clamp(28px, 2.6vw, 36px)` dengan
-jarak seperti sebelumnya. Baris pindah halaman tidak lagi berada di bawah judul.
-Login menaruh “Belum punya akun? Daftar sebagai mahasiswa” di bawah tombol “Masuk”,
-lalu garis tipis dan satu baris rapat “Butuh bantuan? Hubungi
-akademik@kampus.ac.id” dengan tautan `mailto:` dari data kontak footer. Register
-menaruh “Sudah punya akun? Masuk” di bawah tombol “Lanjut” pada langkah 1 dan di
-bawah baris “Kembali” serta “Buat Akun” pada langkah 2. Garis pemisah di atas
-tombol dihapus; jarak kolom terakhir ke tombol 24 px, label ke kolom 8 px, teks
-bantu 6 px di bawah kolom, dan antar kolom 20 px.
+Register memakai satu baris pengantar 14 px pada posisi yang sama di kedua
+langkah, tepat 12 px di bawah indikator dan 20 px di atas kolom pertama. Langkah
+1 memakai “Buat email dan password untuk masuk ke SIRAD.” dan langkah 2 memakai
+“Data ini dipakai untuk verifikasi dan seleksi.” Tombol mengikuti blok terakhir
+dengan jarak 24 px, dan tautan “Sudah punya akun? Masuk” berada 20 px di bawah
+tombol. Langkah 2 menyusun NIM dan Program studi dalam satu baris, Semester dan
+IPK dalam satu baris dengan hint “Skala 4,00”, Fakultas selebar penuh dengan hint
+“Terisi otomatis dari program studi dan dapat diubah”, lalu `<details>` tertutup
+“Data tambahan (opsional)” berisi Nomor HP dan Alamat textarea dua baris. Blok
+ini terbuka otomatis saat salah satu kolom terisi atau error, termasuk saat
+kembali ke langkah 2. Kolom tetap berada di form dan ikut terkirim, sehingga
+payload tidak berubah. Baris “Kembali” dan “Buat Akun” berada dalam satu baris.
+Tombol “Kembali” memanggil `preventDefault` agar aksi bawaan klik tidak
+mengaktifkan submit. Tinggi kartu desktop langkah 1 dan langkah 2 berturut
+sekitar 734 px dan 730 px; pada viewport pendek halaman boleh bergulir tanpa
+memotong kartu atau menutup tombol.
 
-Register tetap memakai satu state form dan dua langkah dengan payload serta alur
-API yang sama. Langkah 2 menambah baris pengantar 14 px tepat di bawah indikator:
-“Data ini dipakai untuk verifikasi dan seleksi.” Kedua langkah form dan kedua baris
-tombol dirender di area grid yang sama memakai `grid-area: 1 / 1`; yang tidak aktif
-mendapat `visibility: hidden`, `inert`, dan `aria-hidden="true"`. Dengan begitu
-tinggi kartu langkah 1 dan langkah 2 identik, minimal 560 px, dan halaman boleh
-sedikit bergulir pada viewport pendek tanpa memotong kartu atau tombol. Tombol
-“Kembali” memanggil `preventDefault` agar aksi bawaan klik tidak mengaktifkan
-tombol submit yang muncul setelah perubahan langkah. “Kembali”
-tetap menjaga semua nilai, Fakultas otomatis tidak berubah, dan error field akun
-dari server kembali ke langkah 1 dengan fokus ke field itu.
+Login mempertahankan blok akun demo dan baris bantuan “Butuh bantuan? Hubungi
+akademik@kampus.ac.id” dengan tautan `mailto:`, serta ukuran dan jarak kolom yang
+sama. Di bawah 1024 px kartu penuh lebar, panel menjadi strip navy sekitar 72 px,
+form satu kolom, dan pasangan langkah 2 bertumpuk dengan jarak 16 px.
 
-Di bawah 1024 px, kartu penuh lebar dengan latar biru pucat yang sama, tanpa
-ornamen; panel menjadi strip navy sekitar 72 px berisi logo dan pill “Beranda”,
-tanpa judul panel. Form satu kolom dan tombol penuh lebar; pasangan langkah 2
-bertumpuk di bawah 480 px. Tidak ada overflow horizontal pada 320 px. Label
-terhubung, autocomplete sesuai field, urutan Tab logis, target sentuh minimal 48 px
-kecuali pill 44 px, dan status tidak hanya ditandai warna. Transisi hanya hover,
-focus, dan fade langkah 150 ms, dimatikan pada `prefers-reduced-motion: reduce`.
-
-Verifikasi akhir `authpolishcheck` **627/627** pada zoom 100% untuk 1440x900,
-1366x768, 1024x768, 768x900, 375x667, dan 320x640. Pemeriksaan mencakup latar
-polos, kartu dan border, tidak ada ornamen atau bingkai putih, panel menempel dan
-judul terpusat, jarak field dan tombol, tinggi kartu Register identik di kedua
-langkah, tidak ada teks bertumpuk atau overflow, kontras AA, alur daftar, alur
-masuk, dan redirect peran. Screenshot tersimpan sebagai `authpolish-login-*.png`,
-`authpolish-register-step1-*.png`, dan `authpolish-register-step2-*.png` untuk
-keenam viewport. Audit `refinecheck`, `authcheck`, `authshellcheck`, dan
-`authfinalcheck` sudah tidak relevan karena menguji tata letak auth sebelumnya.
+Verifikasi akhir `authrefinecheck` **412/412** pada zoom 100% untuk 1440x900,
+1366x768, dan 375x667. Pemeriksaan mencakup posisi atas kartu dan kolom pertama
+yang sama antar langkah, tidak ada ruang kosong besar, tautan penuh terlihat,
+tinggi kartu desktop 700 sampai 740 px, jarak field dan tombol, kontras AA, alur
+daftar termasuk error email sudah terdaftar yang kembali ke langkah 1, alur
+masuk, dan redirect peran. Screenshot tersimpan sebagai
+`authrefine-login-*.png`, `authrefine-register-step1-*.png`, dan
+`authrefine-register-step2-*.png` untuk ketiga viewport. Audit
+`refinecheck`, `authcheck`, `authshellcheck`, `authfinalcheck`, dan
+`authpolishcheck` sudah tidak relevan karena menguji tata letak auth sebelumnya.
 Audit lain tetap lolos: `prioritycheck` **135/135**, `landingrefine`
 **247/247**, `sectionbands` **108/108**, `publicaudit` **66/66**, `navbuttons`
 **61/61**, `contrastcheck` **48/48**, `dashboardcheck` **89/89**, `layoutcheck`
@@ -707,9 +697,8 @@ Audit lain tetap lolos: `prioritycheck` **135/135**, `landingrefine`
 berhasil dengan peringatan ukuran chunk yang sudah ada sebelumnya.
 
 File yang berubah pada perapian ini: `frontend/src/index.css`,
-`frontend/src/layouts/AuthShell.jsx`, `frontend/src/components/auth/AuthPanel.jsx`,
-`frontend/src/pages/auth/LoginPage.jsx`, `frontend/src/pages/auth/RegisterPage.jsx`,
-dan `docs/PENGUJIAN.md`.
+`frontend/src/layouts/AuthShell.jsx`, `frontend/src/pages/auth/LoginPage.jsx`,
+`frontend/src/pages/auth/RegisterPage.jsx`, dan `docs/PENGUJIAN.md`.
 
 Jawaban FAQ berikut masih perlu konfirmasi kampus sebelum dipakai sebagai
 informasi final: biaya pendaftaran, dokumen yang wajib disiapkan, waktu
