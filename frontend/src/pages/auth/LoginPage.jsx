@@ -66,78 +66,75 @@ export default function LoginPage() {
           <span className="hero-editorial text-[#93c5fd]">asisten dosen</span>.
         </>
       }
-      panelDescription="Kelola lowongan, pendaftaran, seleksi, dan pengumuman dalam satu sistem."
-      note="Dokumen Anda tersimpan privat dan hanya dapat dibuka panitia yang berwenang."
       formTitle="Masuk ke akun Anda"
-      switchPrompt={
-        <>
-          Belum punya akun?{' '}
-          <Link
-            to="/register"
-            className="inline-flex min-h-12 items-center font-semibold text-brand-700 hover:underline focus-visible:ring-2 focus-visible:ring-brand-500"
-          >
-            Daftar sebagai mahasiswa
-          </Link>
-        </>
-      }
-      help={
-        <>
-          Butuh bantuan masuk? Hubungi {AKADEMIK_CONTACT.unit}{' '}
-          <a
-            href={`mailto:${AKADEMIK_CONTACT.email}`}
-            className="inline-flex min-h-12 items-center font-semibold text-brand-700 hover:underline focus-visible:ring-2 focus-visible:ring-brand-500"
-          >
-            {AKADEMIK_CONTACT.email}
-          </a>
-        </>
-      }
     >
       {error && (
         <div
           role="alert"
           aria-live="polite"
-          className="border-l-2 border-red-500 bg-red-50 px-4 py-3 text-[13px] leading-relaxed text-red-700"
+          className="mb-5 border-l-2 border-red-500 bg-red-50 px-4 py-3 text-[13px] leading-relaxed text-red-700"
         >
           {error}
         </div>
       )}
 
-      <form onSubmit={submit} className="space-y-5" noValidate>
-        <Input
-          className="auth-field"
-          label="Email"
-          type="email"
-          placeholder="nama@kampus.ac.id"
-          value={form.email}
-          onChange={(event) =>
-            setForm((current) => ({ ...current, email: event.target.value }))
-          }
-          autoComplete="email"
-          required
-        />
-        <PasswordInput
-          className="auth-field"
-          label="Password"
-          placeholder="Masukkan password"
-          value={form.password}
-          onChange={(event) =>
-            setForm((current) => ({ ...current, password: event.target.value }))
-          }
-          autoComplete="current-password"
-          required
-        />
+      <form onSubmit={submit} noValidate>
+        <div className="space-y-5">
+          <Input
+            className="auth-field"
+            label="Email"
+            type="email"
+            placeholder="nama@kampus.ac.id"
+            value={form.email}
+            onChange={(event) =>
+              setForm((current) => ({ ...current, email: event.target.value }))
+            }
+            autoComplete="email"
+            required
+          />
+          <PasswordInput
+            className="auth-field"
+            label="Password"
+            placeholder="Masukkan password"
+            value={form.password}
+            onChange={(event) =>
+              setForm((current) => ({ ...current, password: event.target.value }))
+            }
+            autoComplete="current-password"
+            required
+          />
+        </div>
 
         <Button
           type="submit"
           variant="primary"
           size="lg"
-          className="h-12 w-full"
+          className="mt-6 h-12 w-full"
           loading={submitting}
           showSpinner={false}
         >
           {submitting ? 'Memproses...' : 'Masuk'}
         </Button>
       </form>
+
+      <div className="mt-6 text-center text-sm text-slate-600">
+        Belum punya akun?{' '}
+        <Link
+          to="/register"
+          className="inline-flex min-h-12 items-center font-semibold text-brand-700 hover:underline focus-visible:ring-2 focus-visible:ring-brand-500"
+        >
+          Daftar sebagai mahasiswa
+        </Link>
+      </div>
+      <div className="auth-help mt-3 border-t border-slate-200 pt-3 text-center text-xs leading-snug text-slate-600">
+        Butuh bantuan? Hubungi{' '}
+        <a
+          href={`mailto:${AKADEMIK_CONTACT.email}`}
+          className="inline-flex min-h-12 items-center font-semibold text-brand-700 hover:underline focus-visible:ring-2 focus-visible:ring-brand-500"
+        >
+          {AKADEMIK_CONTACT.email}
+        </a>
+      </div>
 
       {SHOW_DEMO_ACCOUNTS && (
         <div className="mt-6 border-t border-slate-200 pt-4">

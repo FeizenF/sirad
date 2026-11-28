@@ -435,12 +435,12 @@
   }
 
   .auth-form-side .field-label {
-    @apply mb-1;
+    @apply mb-2;
   }
 
   .auth-form-side .field-hint,
   .auth-form-side .field-error {
-    @apply mt-1 leading-snug;
+    @apply mt-1.5 leading-snug;
   }
 
   .auth-field[aria-invalid='true'] {
