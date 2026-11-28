@@ -154,7 +154,7 @@ Setiap perubahan status dicatat pada tabel `riwayat_status`.
 
 - Satu mahasiswa hanya boleh mendaftar satu kali per lowongan. Database memiliki constraint unik `uq_pendaftaran_mahasiswa_lowongan`.
 - Satu dosen hanya memiliki satu penilaian per pendaftaran. Database memiliki constraint unik `uq_penilaian_pendaftaran_dosen`.
-- Form registrasi mengisi fakultas otomatis dari program studi yang didukung; profil mahasiswa yang dibuat admin harus mengisi fakultas secara eksplisit.
+- Form registrasi mengisi fakultas otomatis dari program studi yang didukung; pada pembuatan profil mahasiswa oleh admin, fakultas dapat diisi manual, tidak diisi otomatis, dan tidak wajib sehingga boleh kosong.
 - Payload registrasi memakai `nama`, `email`, `password`, `nim`, `program_studi`, `fakultas`, `semester`, `ipk`, `no_hp`, dan `alamat`. Field konfirmasi password tidak dikirim ke API.
 - Nilai akhir dan rekomendasi dosen tidak tampil kepada mahasiswa sebelum pengumuman dipublikasikan.
 - Email digunakan sebagai identitas unik akun dan disimpan dalam huruf kecil.
