@@ -447,13 +447,24 @@
     @apply border-red-700 focus:border-red-700 focus:ring-red-100;
   }
 
-  .auth-step-overlay > *,
-  .auth-actions > * {
-    grid-area: 1 / 1;
-  }
-
   .auth-step-panel {
     animation: auth-step-fade 150ms ease-out;
+  }
+
+  .auth-extra-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .auth-extra-summary::after {
+    content: '+';
+    margin-left: auto;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .auth-extra[open] .auth-extra-summary::after {
+    content: '\00d7';
   }
 
   .flow-path {

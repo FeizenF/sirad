@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
@@ -49,6 +49,10 @@ const initialForm = {
 
 const ACCOUNT_FIELDS = ['nama', 'email', 'password', 'konfirmasi']
 const STEP_NAMES = { 1: 'Akun', 2: 'Data akademik' }
+const STEP_INTRO = {
+  1: 'Buat email dan password untuk masuk ke SIRAD.',
+  2: 'Data ini dipakai untuk verifikasi dan seleksi.',
+}
 
 export default function RegisterPage() {
   const { user, loading, register } = useAuth()
@@ -59,6 +63,13 @@ export default function RegisterPage() {
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
+  const [extraOpen, setExtraOpen] = useState(false)
+
+  const extraNeedsOpen = Boolean(form.no_hp || form.alamat || errors.no_hp || errors.alamat)
+
+  useEffect(() => {
+    if (extraNeedsOpen) setExtraOpen(true)
+  }, [extraNeedsOpen])
 
   if (!loading && user) return <Navigate to={`/${user.role}`} replace />
 
@@ -172,7 +183,7 @@ export default function RegisterPage() {
       }
       formTitle="Buat akun mahasiswa"
     >
-      <div className="mb-5">
+      <div>
         <div className="flex items-baseline justify-between gap-3">
           <p className="text-[13px] font-medium text-slate-600">Langkah {step} dari 2</p>
           <p className="text-sm font-semibold text-slate-900">{STEP_NAMES[step]}</p>
@@ -188,86 +199,108 @@ export default function RegisterPage() {
             </li>
           ))}
         </ol>
-        <p className={`auth-step-intro mt-3 text-sm text-slate-600 ${step === 2 ? '' : 'invisible'}`}>
-          Data ini dipakai untuk verifikasi dan seleksi.
-        </p>
+        <p className="auth-step-intro mt-3 text-sm text-slate-600">{STEP_INTRO[step]}</p>
       </div>
 
-      <form ref={formRef} onSubmit={submit} noValidate>
-        <div className="auth-step-overlay grid">
-          <div
-            className={`auth-step-panel space-y-5 ${step === 1 ? 'visible' : 'invisible'}`}
-            aria-hidden={step !== 1}
-            inert={step !== 1 ? '' : undefined}
-          >
-            <Input
-              className="auth-field"
-              label="Nama lengkap"
-              value={form.nama}
-              onChange={setField('nama')}
-              error={errors.nama}
-              placeholder="Nama sesuai KTM"
-              autoComplete="name"
-              required
-            />
-            <Input
-              className="auth-field"
-              label="Email"
-              type="email"
-              value={form.email}
-              onChange={setField('email')}
-              error={errors.email}
-              placeholder="nama@kampus.ac.id"
-              autoComplete="email"
-              required
-            />
-            <PasswordInput
-              className="auth-field"
-              label="Password"
-              value={form.password}
-              onChange={setField('password')}
-              error={errors.password}
-              hint="Minimal 8 karakter, kombinasi huruf dan angka."
-              autoComplete="new-password"
-              required
-            />
-            <PasswordInput
-              className="auth-field"
-              label="Konfirmasi password"
-              value={form.konfirmasi}
-              onChange={setField('konfirmasi')}
-              error={errors.konfirmasi}
-              autoComplete="new-password"
-              required
-            />
-          </div>
-
-          <div
-            className={`auth-step-panel space-y-5 ${step === 2 ? 'visible' : 'invisible'}`}
-            aria-hidden={step !== 2}
-            inert={step !== 2 ? '' : undefined}
-          >
-            <div className="grid grid-cols-1 gap-5 min-[480px]:grid-cols-2">
+      <form ref={formRef} onSubmit={submit} noValidate className="mt-5">
+        <div className="auth-step-panel space-y-5">
+          {step === 1 ? (
+            <>
               <Input
                 className="auth-field"
-                label="NIM"
-                value={form.nim}
-                onChange={setField('nim')}
-                error={errors.nim}
-                placeholder="20210001"
-                autoComplete="off"
+                label="Nama lengkap"
+                value={form.nama}
+                onChange={setField('nama')}
+                error={errors.nama}
+                placeholder="Nama sesuai KTM"
+                autoComplete="name"
                 required
               />
-              <Select
+              <Input
                 className="auth-field"
-                label="Program studi"
-                value={form.program_studi}
-                onChange={setField('program_studi')}
-                error={errors.program_studi}
-                placeholder="Pilih program studi"
-                options={PROGRAM_STUDI.map((prodi) => ({ value: prodi, label: prodi }))}
+                label="Email"
+                type="email"
+                value={form.email}
+                onChange={setField('email')}
+                error={errors.email}
+                placeholder="nama@kampus.ac.id"
+                autoComplete="email"
                 required
               />
+              <PasswordInput
+                className="auth-field"
+                label="Password"
+                value={form.password}
+                onChange={setField('password')}
+                error={errors.password}
+                hint="Minimal 8 karakter, kombinasi huruf dan angka."
+                autoComplete="new-password"
+                required
+              />
+              <PasswordInput
+                className="auth-field"
+                label="Konfirmasi password"
+                value={form.konfirmasi}
+                onChange={setField('konfirmasi')}
+                error={errors.konfirmasi}
+                autoComplete="new-password"
+                required
+              />
+            </>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 gap-5 min-[480px]:grid-cols-2">
+                <Input
+                  className="auth-field"
+                  label="NIM"
+                  value={form.nim}
+                  onChange={setField('nim')}
+                  error={errors.nim}
+                  placeholder="20210001"
+                  autoComplete="off"
+                  required
+                />
+                <Select
+                  className="auth-field"
+                  label="Program studi"
+                  value={form.program_studi}
+                  onChange={setField('program_studi')}
+                  error={errors.program_studi}
+                  placeholder="Pilih program studi"
+                  options={PROGRAM_STUDI.map((prodi) => ({ value: prodi, label: prodi }))}
+                  required
+                />
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2">
+                <Input
+                  className="auth-field"
+                  label="Semester"
+                  type="number"
+                  min="1"
+                  max="14"
+                  value={form.semester}
+                  onChange={setField('semester')}
+                  error={errors.semester}
+                  placeholder="6"
+                  required
+                />
+                <Input
+                  className="auth-field"
+                  label="IPK"
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  max="4"
+                  value={form.ipk}
+                  onChange={setField('ipk')}
+                  error={errors.ipk}
+                  placeholder="3.50"
+                  hint="Skala 4,00"
+                  required
+                />
+              </div>
+
               <Input
                 className="auth-field"
                 label="Fakultas"
@@ -278,96 +311,74 @@ export default function RegisterPage() {
                 placeholder="Terisi otomatis"
                 hint="Terisi otomatis dari program studi dan dapat diubah"
               />
-              <Input
-                className="auth-field"
-                label="Semester"
-                type="number"
-                min="1"
-                max="14"
-                value={form.semester}
-                onChange={setField('semester')}
-                error={errors.semester}
-                placeholder="6"
-                required
-              />
-              <Input
-                className="auth-field"
-                label="IPK"
-                type="number"
-                step="0.01"
-                min="0"
-                max="4"
-                value={form.ipk}
-                onChange={setField('ipk')}
-                error={errors.ipk}
-                placeholder="3.50"
-                hint="Skala 4,00"
-                required
-              />
-              <Input
-                className="auth-field"
-                label="Nomor HP"
-                optional
-                value={form.no_hp}
-                onChange={setField('no_hp')}
-                error={errors.no_hp}
-                placeholder="08xxxxxxxxxx"
-                autoComplete="tel"
-              />
-              <Textarea
-                className="auth-field auth-textarea"
-                label="Alamat"
-                optional
-                value={form.alamat}
-                onChange={setField('alamat')}
-                error={errors.alamat}
-                rows={2}
-                placeholder="Alamat tempat tinggal saat ini"
-                wrapperClassName="min-[480px]:col-span-2"
-              />
-            </div>
-          </div>
+
+              <details
+                className="auth-extra"
+                open={extraOpen}
+                onToggle={(event) => setExtraOpen(event.currentTarget.open)}
+              >
+                <summary className="auth-extra-summary flex min-h-12 cursor-pointer list-none items-center text-sm font-semibold text-slate-700 hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-brand-500">
+                  Data tambahan (opsional)
+                </summary>
+                <div className="mt-5 grid grid-cols-1 gap-4 min-[480px]:grid-cols-2">
+                  <Input
+                    className="auth-field"
+                    label="Nomor HP"
+                    optional
+                    value={form.no_hp}
+                    onChange={setField('no_hp')}
+                    error={errors.no_hp}
+                    placeholder="08xxxxxxxxxx"
+                    autoComplete="tel"
+                  />
+                  <Textarea
+                    className="auth-field auth-textarea"
+                    label="Alamat"
+                    optional
+                    value={form.alamat}
+                    onChange={setField('alamat')}
+                    error={errors.alamat}
+                    rows={2}
+                    placeholder="Alamat tempat tinggal saat ini"
+                  />
+                </div>
+              </details>
+            </>
+          )}
         </div>
 
-        <div className="auth-actions mt-6 grid">
-          <div
-            className={`flex flex-col gap-3 lg:flex-row lg:justify-between ${step === 1 ? 'visible' : 'invisible'}`}
-            aria-hidden={step !== 1}
-            inert={step !== 1 ? '' : undefined}
-          >
-            <Button type="submit" variant="primary" size="lg" className="h-12 w-full">
+        <div className="mt-6 grid grid-cols-2 gap-3">
+          {step === 1 ? (
+            <Button type="submit" variant="primary" size="lg" className="h-12 w-full col-span-2">
               Lanjut
             </Button>
-          </div>
-          <div
-            className={`flex flex-col gap-3 lg:flex-row lg:justify-between ${step === 2 ? 'visible' : 'invisible'}`}
-            aria-hidden={step !== 2}
-            inert={step !== 2 ? '' : undefined}
-          >
-            <Button
-              type="button"
-              variant="secondary"
-              size="lg"
-              className="h-12 w-full lg:w-auto"
-              onClick={goBack}
-            >
-              Kembali
-            </Button>
-            <Button
-              type="submit"
-              variant="primary"
-              size="lg"
-              className="h-12 w-full lg:w-auto"
-              loading={submitting}
-              showSpinner={false}
-            >
-              {submitting ? 'Memproses...' : 'Buat Akun'}
-            </Button>
-          </div>
+          ) : (
+            <>
+              <Button
+                type="button"
+                variant="secondary"
+                size="lg"
+                className="h-12 w-full"
+                onClick={goBack}
+              >
+                Kembali
+              </Button>
+              <Button
+                type="submit"
+                variant="primary"
+                size="lg"
+                className="h-12 w-full"
+                loading={submitting}
+                showSpinner={false}
+              >
+                {submitting ? 'Memproses...' : 'Buat Akun'}
+              </Button>
+            </>
+          )}
         </div>
       </form>
 
-      <div className="auth-switch-line mt-6 text-center text-sm text-slate-600">
+      <div className="auth-switch-line mt-5 text-center text-sm text-slate-600">
         Sudah punya akun?{' '}
         <Link
           to="/login"
