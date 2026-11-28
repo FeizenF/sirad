@@ -82,6 +82,7 @@ export default function LoginPage() {
         <div className="space-y-5">
           <Input
             className="auth-field"
+            style={{ height: 52, minHeight: 52 }}
             label="Email"
             type="email"
             placeholder="nama@kampus.ac.id"
@@ -94,6 +95,7 @@ export default function LoginPage() {
           />
           <PasswordInput
             className="auth-field"
+            style={{ height: 52, minHeight: 52 }}
             label="Password"
             placeholder="Masukkan password"
             value={form.password}
@@ -109,7 +111,8 @@ export default function LoginPage() {
           type="submit"
           variant="primary"
           size="lg"
-          className="mt-6 h-12 w-full"
+          className="mt-6 w-full"
+          style={{ height: 52 }}
           loading={submitting}
           showSpinner={false}
         >
@@ -126,7 +129,7 @@ export default function LoginPage() {
           Daftar sebagai mahasiswa
         </Link>
       </div>
-      <div className="auth-help mt-3 border-t border-slate-200 pt-3 text-center text-xs leading-snug text-slate-600">
+      <div className="auth-help mt-5 border-t border-slate-200 pt-5 text-center text-xs leading-snug text-slate-600">
         Butuh bantuan? Hubungi{' '}
         <a
           href={`mailto:${AKADEMIK_CONTACT.email}`}
@@ -137,8 +140,8 @@ export default function LoginPage() {
       </div>
 
       {SHOW_DEMO_ACCOUNTS && (
-        <div className="mt-6 border-t border-slate-200 pt-4">
-          <p className="text-[13px] font-medium text-slate-600">Akun demo pengujian</p>
+        <div className="auth-demo mt-5">
+          <p className="text-[13px] font-medium text-slate-600">Isi dengan akun demo:</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {DEMO_ACCOUNTS.map((account) => (
               <button
@@ -146,14 +149,14 @@ export default function LoginPage() {
                 type="button"
                 onClick={() => setForm({ email: account.email, password: account.password })}
                 aria-label={`Isi akun ${account.role}`}
-                className="inline-flex min-h-12 items-center rounded-[5px] border border-slate-400 px-3 text-[13px] font-medium text-slate-700 transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-brand-500"
+                className="inline-flex h-10 items-center rounded-[5px] border border-slate-300 px-3 text-sm font-medium text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-brand-500"
               >
                 {account.role}
               </button>
             ))}
           </div>
           <p className="mt-2 text-[13px] leading-relaxed text-slate-600">
-            Klik untuk mengisi form. Password tidak ditampilkan.
+            Password tidak ditampilkan.
           </p>
         </div>
       )}
