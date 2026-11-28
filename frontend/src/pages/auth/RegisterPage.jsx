@@ -123,7 +123,8 @@ export default function RegisterPage() {
     setStep(2)
   }
 
-  const goBack = () => {
+  const goBack = (event) => {
+    event.preventDefault()
     setErrors({})
     setStep(1)
   }
