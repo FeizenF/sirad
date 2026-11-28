@@ -447,7 +447,8 @@
     @apply border-red-700 focus:border-red-700 focus:ring-red-100;
   }
 
-  .auth-step-overlay > * {
+  .auth-step-overlay > *,
+  .auth-actions > * {
     grid-area: 1 / 1;
   }
 

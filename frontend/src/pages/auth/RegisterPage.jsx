@@ -329,34 +329,41 @@ export default function RegisterPage() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:justify-between">
-          {step === 1 ? (
+        <div className="auth-actions mt-6 grid">
+          <div
+            className={`flex flex-col gap-3 lg:flex-row lg:justify-between ${step === 1 ? 'visible' : 'invisible'}`}
+            aria-hidden={step !== 1}
+            inert={step !== 1 ? '' : undefined}
+          >
             <Button type="submit" variant="primary" size="lg" className="h-12 w-full">
               Lanjut
             </Button>
-          ) : (
-            <>
-              <Button
-                type="button"
-                variant="secondary"
-                size="lg"
-                className="h-12 w-full lg:w-auto"
-                onClick={goBack}
-              >
-                Kembali
-              </Button>
-              <Button
-                type="submit"
-                variant="primary"
-                size="lg"
-                className="h-12 w-full lg:w-auto"
-                loading={submitting}
-                showSpinner={false}
-              >
-                {submitting ? 'Memproses...' : 'Buat Akun'}
-              </Button>
-            </>
-          )}
+          </div>
+          <div
+            className={`flex flex-col gap-3 lg:flex-row lg:justify-between ${step === 2 ? 'visible' : 'invisible'}`}
+            aria-hidden={step !== 2}
+            inert={step !== 2 ? '' : undefined}
+          >
+            <Button
+              type="button"
+              variant="secondary"
+              size="lg"
+              className="h-12 w-full lg:w-auto"
+              onClick={goBack}
+            >
+              Kembali
+            </Button>
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              className="h-12 w-full lg:w-auto"
+              loading={submitting}
+              showSpinner={false}
+            >
+              {submitting ? 'Memproses...' : 'Buat Akun'}
+            </Button>
+          </div>
         </div>
       </form>
 
