@@ -27,6 +27,12 @@ STATUS_LABELS = {
 }
 
 
+def status_tampil(status, mask_final=False):
+    if mask_final and status in (STATUS_LULUS, STATUS_TIDAK_LULUS):
+        status = STATUS_DALAM_PROSES_SELEKSI
+    return status, STATUS_LABELS.get(status, status)
+
+
 class Pendaftaran(TimestampMixin, db.Model):
     __tablename__ = "pendaftaran"
     __table_args__ = (
@@ -97,20 +103,19 @@ class Pendaftaran(TimestampMixin, db.Model):
         return round(sum(nilai) / len(nilai), 2) if nilai else None
 
     def to_dict(self, detail=False, mask_final=False):
-        status = self.status
-        if mask_final and status in (STATUS_LULUS, STATUS_TIDAK_LULUS):
-            status = STATUS_DALAM_PROSES_SELEKSI
+        status, status_label = status_tampil(self.status, mask_final)
+        final_status = (STATUS_LULUS, STATUS_TIDAK_LULUS)
         data = {
             "id": self.id,
             "mahasiswa_id": self.mahasiswa_id,
             "lowongan_id": self.lowongan_id,
             "status": status,
-            "status_label": STATUS_LABELS.get(status, status),
-            "catatan_admin": self.catatan_admin,
+            "status_label": status_label,
+            "catatan_admin": None if mask_final else self.catatan_admin,
             "tanggal_daftar": iso(self.tanggal_daftar),
             "verified_at": iso(self.verified_at),
             "dokumen_lengkap": self.dokumen_lengkap,
-            "rata_rata_nilai": self.rata_rata_nilai,
+            "rata_rata_nilai": None if mask_final else self.rata_rata_nilai,
             "mahasiswa": self.mahasiswa.to_dict() if self.mahasiswa else None,
             "lowongan": {
                 "id": self.lowongan.id,
@@ -131,9 +136,23 @@ class Pendaftaran(TimestampMixin, db.Model):
         }
         if detail:
             data["dokumen"] = [d.to_dict() for d in self.dokumen]
-            data["penilaian"] = [p.to_dict() for p in self.penilaian]
+            if not mask_final:
+                data["penilaian"] = [p.to_dict() for p in self.penilaian]
             data["seleksi"] = self.seleksi.to_dict() if self.seleksi else None
-            data["riwayat"] = [r.to_dict() for r in self.riwayat]
+            if mask_final and data["seleksi"]:
+                data["seleksi"]["catatan"] = None
+            riwayat = self.riwayat
+            if mask_final:
+                riwayat = [
+                    r
+                    for r in riwayat
+                    if r.status_baru not in final_status
+                    and r.status_lama not in final_status
+                ]
+            data["riwayat"] = [
+                {**r.to_dict(), "keterangan": None} if mask_final else r.to_dict()
+                for r in riwayat
+            ]
         return data
 
     def __repr__(self):

@@ -179,6 +179,7 @@ CREATE TABLE `pengumuman` (
   `lowongan_id` int(11) NOT NULL,
   `judul` varchar(180) NOT NULL,
   `isi` text NOT NULL,
+  `is_hasil` tinyint(1) NOT NULL DEFAULT '0',
   `is_published` tinyint(1) NOT NULL,
   `published_at` datetime DEFAULT NULL,
   `created_by` int(11) DEFAULT NULL,

@@ -15,9 +15,34 @@ logging.basicConfig(
 )
 
 
+def _validate_security_config(app):
+    if app.config.get("ENV") != "production":
+        return
+    if app.config.get("DEBUG"):
+        raise RuntimeError("Debug mode tidak boleh aktif di produksi.")
+    placeholders = {
+        "dev-secret-key-change-me",
+        "ganti-dengan-string-acak-panjang",
+        "ganti-dengan-string-acak-panjang-berbeda",
+    }
+    if not app.config.get("JWT_SECRET_KEY_CONFIGURED"):
+        raise RuntimeError("JWT_SECRET_KEY wajib ditentukan secara eksplisit di produksi.")
+    values = {}
+    for key in ("SECRET_KEY", "JWT_SECRET_KEY"):
+        value = (app.config.get(key) or "").strip()
+        if not value or value.lower() in placeholders:
+            raise RuntimeError(f"{key} wajib memakai nilai kuat di produksi.")
+        if len(value) < 32:
+            raise RuntimeError(f"{key} wajib minimal 32 karakter di produksi.")
+        values[key] = value
+    if values["SECRET_KEY"] == values["JWT_SECRET_KEY"]:
+        raise RuntimeError("SECRET_KEY dan JWT_SECRET_KEY wajib berbeda di produksi.")
+
+
 def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
+    _validate_security_config(app)
     os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 
     db.init_app(app)

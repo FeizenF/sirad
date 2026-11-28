@@ -3,20 +3,24 @@ from datetime import timedelta
 from pathlib import Path
 
 from dotenv import load_dotenv
+from flask.helpers import get_debug_flag
 
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
 
-def _bool(value, default=False):
-    if value is None:
-        return default
-    return str(value).strip().lower() in {"1", "true", "yes", "on"}
-
-
 class Config:
+    ENV = (
+        os.getenv("APP_ENV", "").strip()
+        or os.getenv("FLASK_ENV", "").strip()
+        or "development"
+    ).lower()
+    DEBUG = get_debug_flag()
+    HOST = os.getenv("SERVER_HOST", "127.0.0.1")
+    PORT = int(os.getenv("SERVER_PORT", "5000"))
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key-change-me")
     JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY", SECRET_KEY)
+    JWT_SECRET_KEY_CONFIGURED = bool(os.getenv("JWT_SECRET_KEY"))
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(
         hours=int(os.getenv("JWT_ACCESS_TOKEN_HOURS", "8"))
     )

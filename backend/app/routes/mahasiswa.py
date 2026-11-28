@@ -2,10 +2,12 @@ import os
 
 from flask import Blueprint, current_app, request
 from sqlalchemy import or_
+from sqlalchemy.orm import selectinload
 
 from app.models import (
     Dokumen,
     Lowongan,
+    LowonganDosen,
     Pendaftaran,
     Pengumuman,
     Persyaratan,
@@ -17,6 +19,7 @@ from app.models import (
     STATUS_LABELS,
     STATUS_MENUNGGU_VERIFIKASI,
     STATUS_TIDAK_LULUS,
+    status_tampil,
     utcnow,
 )
 from app.services.notifikasi import notifikasi_semua_admin
@@ -42,13 +45,19 @@ def _profil():
 
 
 def _published_lowongan_ids():
-    rows = db.session.query(Pengumuman.lowongan_id).filter_by(is_published=True).all()
+    rows = (
+        db.session.query(Pengumuman.lowongan_id)
+        .filter_by(is_published=True, is_hasil=True)
+        .all()
+    )
     return {row[0] for row in rows}
 
 
 def _pengumuman_published(lowongan_id):
     return (
-        Pengumuman.query.filter_by(lowongan_id=lowongan_id, is_published=True)
+        Pengumuman.query.filter_by(
+            lowongan_id=lowongan_id, is_published=True, is_hasil=True
+        )
         .order_by(Pengumuman.published_at.desc())
         .first()
     )
@@ -62,6 +71,19 @@ def dashboard():
         return fail("Profil mahasiswa tidak ditemukan.", 404)
     data = mahasiswa_dashboard(profil)
     published = _published_lowongan_ids()
+    final_status = (STATUS_LULUS, STATUS_TIDAK_LULUS)
+    data["ringkasan"]["lulus"] = sum(
+        1
+        for p in profil.pendaftaran
+        if p.status == STATUS_LULUS and p.lowongan_id in published
+    )
+    for item in data.get("status_distribution", []):
+        if item.get("status") in final_status:
+            item["jumlah"] = sum(
+                1
+                for p in profil.pendaftaran
+                if p.status == item["status"] and p.lowongan_id in published
+            )
     data["pendaftaran_terbaru"] = [
         p.to_dict(mask_final=p.lowongan_id not in published)
         for p in profil.pendaftaran[:5]
@@ -133,7 +155,10 @@ def daftar_lowongan():
     search = (request.args.get("search") or "").strip()
     prodi = (request.args.get("program_studi") or "").strip()
 
-    query = Lowongan.query.filter(
+    page = request.args.get("page", 1, type=int)
+    per_page = min(request.args.get("per_page", 9, type=int), 50)
+
+    query = Lowongan.query.options(selectinload(Lowongan.persyaratan)).filter(
         Lowongan.status == STATUS_AKTIF,
         Lowongan.periode_mulai <= today,
         Lowongan.periode_selesai >= today,
@@ -151,47 +176,74 @@ def daftar_lowongan():
         query = query.filter(Lowongan.program_studi == prodi)
     query = query.order_by(Lowongan.periode_selesai.asc())
 
-    applied = {p.lowongan_id: p for p in profil.pendaftaran}
-    page = request.args.get("page", 1, type=int)
-    per_page = min(request.args.get("per_page", 9, type=int), 50)
+    pagination = paginate(query, page, per_page)
+    lowongan_ids = [lowongan.id for lowongan in pagination.items]
+    applied = {
+        p.lowongan_id: p
+        for p in Pendaftaran.query.options(selectinload(Pendaftaran.dokumen))
+        .filter(
+            Pendaftaran.mahasiswa_id == profil.id,
+            Pendaftaran.lowongan_id.in_(lowongan_ids),
+        )
+        .all()
+    }
+    published = _published_lowongan_ids()
 
     def serializer(lowongan):
         item = lowongan.to_dict()
         pendaftaran = applied.get(lowongan.id)
         item["sudah_mendaftar"] = pendaftaran is not None
         item["pendaftaran_id"] = pendaftaran.id if pendaftaran else None
-        item["status_pendaftaran"] = pendaftaran.status if pendaftaran else None
-        item["status_pendaftaran_label"] = (
-            STATUS_LABELS.get(pendaftaran.status) if pendaftaran else None
-        )
+        if pendaftaran:
+            status, label = status_tampil(
+                pendaftaran.status, mask_final=lowongan.id not in published
+            )
+            item["status_pendaftaran"] = status
+            item["status_pendaftaran_label"] = label
+        else:
+            item["status_pendaftaran"] = None
+            item["status_pendaftaran_label"] = None
         item["jumlah_persyaratan"] = len(lowongan.persyaratan)
         return item
 
-    return paginated(
-        paginate(query, page, per_page), serializer
-    )
+    return paginated(pagination, serializer)
 
 
 @mahasiswa_bp.get("/lowongan/<int:lowongan_id>")
 @mahasiswa_required
 def detail_lowongan(lowongan_id):
     profil = _profil()
-    lowongan = Lowongan.query.filter(
-        Lowongan.id == lowongan_id,
-        Lowongan.status.in_([STATUS_AKTIF, STATUS_DITUTUP]),
-    ).first()
+    lowongan = (
+        Lowongan.query.options(
+            selectinload(Lowongan.persyaratan),
+            selectinload(Lowongan.penugasan).selectinload(LowonganDosen.dosen),
+        )
+        .filter(
+            Lowongan.id == lowongan_id,
+            Lowongan.status.in_([STATUS_AKTIF, STATUS_DITUTUP]),
+        )
+        .first()
+    )
     if not lowongan:
         return fail("Lowongan tidak ditemukan.", 404)
-    pendaftaran = Pendaftaran.query.filter_by(
-        mahasiswa_id=profil.id, lowongan_id=lowongan.id
-    ).first()
+    pendaftaran = (
+        Pendaftaran.query.options(selectinload(Pendaftaran.dokumen))
+        .filter_by(mahasiswa_id=profil.id, lowongan_id=lowongan.id)
+        .first()
+    )
+    published = _published_lowongan_ids()
     data = lowongan.to_dict(detail=True)
     data["sudah_mendaftar"] = pendaftaran is not None
     data["pendaftaran_id"] = pendaftaran.id if pendaftaran else None
-    data["status_pendaftaran"] = pendaftaran.status if pendaftaran else None
-    data["status_pendaftaran_label"] = (
-        STATUS_LABELS.get(pendaftaran.status) if pendaftaran else None
-    )
+    if pendaftaran:
+        status, label = status_tampil(
+            pendaftaran.status, mask_final=lowongan.id not in published
+        )
+        data["status_pendaftaran"] = status
+        data["status_pendaftaran_label"] = label
+    else:
+        data["status_pendaftaran"] = None
+        data["status_pendaftaran_label"] = None
     data["bisa_mendaftar"] = (
         lowongan.berjalan and pendaftaran is None and profil is not None
     )
@@ -278,9 +330,6 @@ def detail_pendaftaran(pendaftaran_id):
         return fail("Pendaftaran tidak ditemukan.", 404)
     pengumuman = _pengumuman_published(pendaftaran.lowongan_id)
     data = pendaftaran.to_dict(detail=True, mask_final=pengumuman is None)
-    if pengumuman is None:
-        data.pop("penilaian", None)
-        data["rata_rata_nilai"] = None
     data["hasil_dipublikasikan"] = pengumuman is not None
     data["pengumuman"] = pengumuman.to_dict() if pengumuman else None
     data["bisa_unggah"] = pendaftaran.status in STATUS_EDITABLE
@@ -407,6 +456,7 @@ def hasil_seleksi():
         .filter(
             Pendaftaran.mahasiswa_id == profil.id,
             Pengumuman.is_published.is_(True),
+            Pengumuman.is_hasil.is_(True),
         )
         .order_by(Pendaftaran.tanggal_daftar.desc())
         .all()

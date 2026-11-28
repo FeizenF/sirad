@@ -74,7 +74,9 @@ def _get_pendaftaran(pendaftaran_id):
 
 def _pengumuman_published(lowongan_id):
     return (
-        Pengumuman.query.filter_by(lowongan_id=lowongan_id, is_published=True)
+        Pengumuman.query.filter_by(
+            lowongan_id=lowongan_id, is_published=True, is_hasil=True
+        )
         .order_by(Pengumuman.published_at.desc())
         .first()
     )
@@ -961,6 +963,8 @@ def list_pengumuman():
 def create_pengumuman():
     data = get_json(request.get_json(silent=True))
     wajib_isi(data, {"lowongan_id": "Lowongan", "judul": "Judul", "isi": "Isi"})
+    if "is_hasil" in data and not isinstance(data["is_hasil"], bool):
+        raise ValidationError({"is_hasil": "Jenis pengumuman harus berupa boolean."})
     lowongan = _get_lowongan(validasi_int(data, "lowongan_id", "Lowongan"))
     if not lowongan:
         return fail("Lowongan tidak ditemukan.", 404)
@@ -968,6 +972,7 @@ def create_pengumuman():
         lowongan_id=lowongan.id,
         judul=data["judul"].strip(),
         isi=data["isi"].strip(),
+        is_hasil=data.get("is_hasil") is True,
         created_by=current_user().id,
     )
     db.session.add(pengumuman)
@@ -982,6 +987,8 @@ def update_pengumuman(pengumuman_id):
     if not pengumuman:
         return fail("Pengumuman tidak ditemukan.", 404)
     data = get_json(request.get_json(silent=True))
+    if "is_hasil" in data and not isinstance(data["is_hasil"], bool):
+        raise ValidationError({"is_hasil": "Jenis pengumuman harus berupa boolean."})
     if "judul" in data:
         if not (data.get("judul") or "").strip():
             raise ValidationError({"judul": "Judul wajib diisi."})
@@ -990,6 +997,14 @@ def update_pengumuman(pengumuman_id):
         if not (data.get("isi") or "").strip():
             raise ValidationError({"isi": "Isi pengumuman wajib diisi."})
         pengumuman.isi = data["isi"].strip()
+    if "is_hasil" in data:
+        is_hasil = data.get("is_hasil") is True
+        if pengumuman.is_published and is_hasil != pengumuman.is_hasil:
+            return fail(
+                "Batalkan publikasi pengumuman sebelum mengubah jenis pengumuman.",
+                409,
+            )
+        pengumuman.is_hasil = is_hasil
     db.session.commit()
     return ok(pengumuman.to_dict(), "Pengumuman berhasil diperbarui.")
 
@@ -1006,24 +1021,38 @@ def publish_pengumuman(pengumuman_id):
     pengumuman.published_at = utcnow() if publish else None
 
     if publish:
-        for pendaftaran in pengumuman.lowongan.pendaftaran:
-            status_label = STATUS_LABELS.get(pendaftaran.status, pendaftaran.status)
-            buat_notifikasi(
-                pendaftaran.mahasiswa.user_id,
-                "Hasil seleksi dipublikasikan",
-                f"Pengumuman hasil seleksi untuk {pengumuman.lowongan.judul} telah dipublikasikan. Status Anda: {status_label}.",
-                "success" if pendaftaran.status == STATUS_LULUS else "info",
-                link="/mahasiswa/hasil",
-            )
         dosen_ids = [p.dosen for p in pengumuman.lowongan.penugasan if p.dosen]
+        for pendaftaran in pengumuman.lowongan.pendaftaran:
+            if pengumuman.is_hasil:
+                status_label = STATUS_LABELS.get(pendaftaran.status, pendaftaran.status)
+                buat_notifikasi(
+                    pendaftaran.mahasiswa.user_id,
+                    "Hasil seleksi dipublikasikan",
+                    f"Pengumuman hasil seleksi untuk {pengumuman.lowongan.judul} telah dipublikasikan. Status Anda: {status_label}.",
+                    "success" if pendaftaran.status == STATUS_LULUS else "info",
+                    link="/mahasiswa/hasil",
+                )
+            else:
+                buat_notifikasi(
+                    pendaftaran.mahasiswa.user_id,
+                    "Pengumuman baru",
+                    f"Pengumuman baru untuk {pengumuman.lowongan.judul} telah dipublikasikan.",
+                )
         for dosen in dosen_ids:
-            buat_notifikasi(
-                dosen.user_id,
-                "Hasil seleksi dipublikasikan",
-                f"Hasil seleksi lowongan {pengumuman.lowongan.judul} telah dipublikasikan.",
-                "info",
-                link="/dosen/hasil",
-            )
+            if pengumuman.is_hasil:
+                buat_notifikasi(
+                    dosen.user_id,
+                    "Hasil seleksi dipublikasikan",
+                    f"Hasil seleksi lowongan {pengumuman.lowongan.judul} telah dipublikasikan.",
+                    "info",
+                    link="/dosen/hasil",
+                )
+            else:
+                buat_notifikasi(
+                    dosen.user_id,
+                    "Pengumuman baru",
+                    f"Pengumuman baru lowongan {pengumuman.lowongan.judul} telah dipublikasikan.",
+                )
     db.session.commit()
     return ok(
         pengumuman.to_dict(),

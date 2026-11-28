@@ -139,6 +139,26 @@ def data(body):
     return (body or {}).get("data")
 
 
+def hasil_tersembunyi(body):
+    detail = data(body) or {}
+    final = {"lulus", "tidak_lulus"}
+    riwayat = detail.get("riwayat") or []
+    return (
+        detail.get("status") == "dalam_proses_seleksi"
+        and detail.get("hasil_dipublikasikan") is False
+        and "penilaian" not in detail
+        and detail.get("rata_rata_nilai") is None
+        and detail.get("catatan_admin") is None
+        and (detail.get("seleksi") or {}).get("catatan") is None
+        and all(
+            row.get("status_baru") not in final
+            and row.get("status_lama") not in final
+            and row.get("keterangan") is None
+            for row in riwayat
+        )
+    )
+
+
 def login(email, password):
     return call("POST", "/auth/login", json_body={"email": email, "password": password})
 
@@ -644,6 +664,19 @@ def main():
         lambda body: data(body).get("nilai_akademik") == 91,
     )
 
+    record(
+        "T36a",
+        "Catatan seleksi berisi hasil akhir",
+        200,
+        call(
+            "PUT",
+            f"/admin/seleksi/{seleksi_id}",
+            TOKENS["admin"],
+            json_body={"catatan": "Lulus seleksi."},
+        ),
+        lambda body: data(body).get("catatan") == "Lulus seleksi.",
+    )
+
     _, seeded_lowongan, _ = call("GET", "/admin/lowongan?search=AD-2026-002", TOKENS["admin"])
     seeded_id = (items(seeded_lowongan) or [{}])[0].get("id")
     record(
@@ -676,10 +709,211 @@ def main():
             f"/mahasiswa/pendaftaran/{pendaftaran_id}",
             TOKENS["baru"],
         ),
-        lambda body: data(body).get("status") == "dalam_proses_seleksi"
-        and data(body).get("hasil_dipublikasikan") is False
-        and "penilaian" not in data(body)
-        and data(body).get("rata_rata_nilai") is None,
+        hasil_tersembunyi,
+    )
+
+    record(
+        "T39a",
+        "Dashboard tidak membocorkan nilai dan jumlah kelulusan",
+        200,
+        call("GET", "/mahasiswa/dashboard", TOKENS["baru"]),
+        lambda body: (data(body) or {}).get("ringkasan", {}).get("lulus") == 0
+        and all(
+            item.get("jumlah") == 0
+            for item in (data(body) or {}).get("status_distribution", [])
+            if item.get("status") in {"lulus", "tidak_lulus"}
+        )
+        and all(
+            item.get("rata_rata_nilai") is None
+            for item in (data(body) or {}).get("pendaftaran_terbaru", [])
+        ),
+    )
+
+    record(
+        "T39b",
+        "Daftar pendaftaran tidak membocorkan nilai rata-rata",
+        200,
+        call("GET", "/mahasiswa/pendaftaran", TOKENS["baru"]),
+        lambda body: all(item.get("rata_rata_nilai") is None for item in items(body)),
+    )
+
+    jadwal = call(
+        "POST",
+        "/admin/pengumuman",
+        TOKENS["admin"],
+        json_body={
+            "lowongan_id": lowongan_id,
+            "judul": "Jadwal Seleksi Pengujian",
+            "isi": "Jadwal wawancara pengujian diumumkan.",
+            "is_hasil": False,
+        },
+    )
+    body = record("T39c", "Admin membuat pengumuman jadwal", 201, jadwal)
+    jadwal_id = (data(body) or {}).get("id")
+
+    _, pengumuman_sebelum, _ = call(
+        "GET", "/admin/pengumuman?per_page=100", TOKENS["admin"]
+    )
+    jumlah_sebelum = (data(pengumuman_sebelum) or {}).get("pagination", {}).get("total")
+
+    invalid = call(
+        "POST",
+        "/admin/pengumuman",
+        TOKENS["admin"],
+        json_body={
+            "lowongan_id": lowongan_id,
+            "judul": "Jadwal Seleksi Invalid",
+            "isi": "Pengujian validasi boolean.",
+            "is_hasil": "true",
+        },
+    )
+
+    _, pengumuman_sesudah, _ = call(
+        "GET", "/admin/pengumuman?per_page=100", TOKENS["admin"]
+    )
+    jumlah_sesudah = (data(pengumuman_sesudah) or {}).get("pagination", {}).get("total")
+
+    record(
+        "T39c1",
+        "Jenis pengumuman non-boolean ditolak saat dibuat",
+        422,
+        invalid,
+        lambda body: jumlah_sesudah == jumlah_sebelum,
+    )
+
+    _, sebelum_update, _ = call(
+        "GET", "/admin/pengumuman?per_page=100", TOKENS["admin"]
+    )
+    jadwal_sebelum = next(
+        (item for item in items(sebelum_update) if item.get("id") == jadwal_id),
+        None,
+    )
+
+    invalid_update = call(
+        "PUT",
+        f"/admin/pengumuman/{jadwal_id}",
+        TOKENS["admin"],
+        json_body={"is_hasil": 1},
+    )
+
+    _, sesudah_update, _ = call(
+        "GET", "/admin/pengumuman?per_page=100", TOKENS["admin"]
+    )
+    jadwal_sesudah = next(
+        (item for item in items(sesudah_update) if item.get("id") == jadwal_id),
+        None,
+    )
+
+    record(
+        "T39c2",
+        "Jenis pengumuman non-boolean ditolak saat diubah",
+        422,
+        invalid_update,
+        lambda body: jadwal_sesudah is not None
+        and jadwal_sesudah == jadwal_sebelum
+        and jadwal_sesudah.get("is_hasil") is False,
+    )
+
+    record(
+        "T39d",
+        "Publikasi pengumuman jadwal tidak membuka hasil akhir",
+        200,
+        call(
+            "PUT",
+            f"/admin/pengumuman/{jadwal_id}/publish",
+            TOKENS["admin"],
+            json_body={"is_published": True},
+        ),
+        lambda body: data(body).get("is_published") is True
+        and data(body).get("is_hasil") is False,
+    )
+
+    record(
+        "T39d1",
+        "Edit pengumuman jadwal tidak mengubah penanda hasil",
+        200,
+        call(
+            "PUT",
+            f"/admin/pengumuman/{jadwal_id}",
+            TOKENS["admin"],
+            json_body={"judul": "Jadwal Seleksi Pengujian (Diperbarui)"},
+        ),
+        lambda body: data(body).get("is_hasil") is False,
+    )
+
+    record(
+        "T39d2",
+        "Republikasi pengumuman jadwal tidak membuka hasil akhir",
+        200,
+        call(
+            "PUT",
+            f"/admin/pengumuman/{jadwal_id}/publish",
+            TOKENS["admin"],
+            json_body={"is_published": True},
+        ),
+        lambda body: data(body).get("is_published") is True
+        and data(body).get("is_hasil") is False,
+    )
+
+    record(
+        "T39d3",
+        "Jenis pengumuman tidak dapat diubah saat dipublikasikan",
+        409,
+        call(
+            "PUT",
+            f"/admin/pengumuman/{jadwal_id}",
+            TOKENS["admin"],
+            json_body={"is_hasil": True},
+        ),
+    )
+
+    record(
+        "T39e",
+        "Hasil tetap tersembunyi setelah pengumuman jadwal dipublikasikan",
+        200,
+        call(
+            "GET",
+            f"/mahasiswa/pendaftaran/{pendaftaran_id}",
+            TOKENS["baru"],
+        ),
+        hasil_tersembunyi,
+    )
+
+    record(
+        "T39f",
+        "Daftar lowongan tidak membocorkan status final",
+        200,
+        call("GET", "/mahasiswa/lowongan?per_page=50", TOKENS["baru"]),
+        lambda body: any(
+            item.get("id") == lowongan_id
+            and item.get("status_pendaftaran") == "dalam_proses_seleksi"
+            and item.get("status_pendaftaran_label") == "Dalam Proses Seleksi"
+            for item in items(body)
+        ),
+    )
+
+    record(
+        "T39g",
+        "Detail lowongan tidak membocorkan status final",
+        200,
+        call("GET", f"/mahasiswa/lowongan/{lowongan_id}", TOKENS["baru"]),
+        lambda body: data(body).get("status_pendaftaran") == "dalam_proses_seleksi"
+        and data(body).get("status_pendaftaran_label") == "Dalam Proses Seleksi",
+    )
+
+    record(
+        "T39h",
+        "Publikasi jadwal tidak mengirim notifikasi hasil",
+        200,
+        call("GET", "/notifikasi?limit=100", TOKENS["baru"]),
+        lambda body: not any(
+            item.get("judul") == "Hasil seleksi dipublikasikan"
+            for item in items(body)
+        )
+        and any(
+            item.get("judul") == "Pengumuman baru"
+            for item in items(body)
+        ),
     )
 
     pengumuman = call(
@@ -690,6 +924,7 @@ def main():
             "lowongan_id": lowongan_id,
             "judul": "Pengumuman Hasil Seleksi Pengujian",
             "isi": "Hasil seleksi asisten dosen pengujian telah ditetapkan.",
+            "is_hasil": True,
         },
     )
     body = record("T40", "Admin membuat pengumuman hasil", 201, pengumuman)
@@ -697,7 +932,7 @@ def main():
 
     record(
         "T41",
-        "Admin mempublikasikan pengumuman",
+        "Admin mempublikasikan pengumuman hasil",
         200,
         call(
             "PUT",
@@ -705,12 +940,25 @@ def main():
             TOKENS["admin"],
             json_body={"is_published": True},
         ),
-        lambda body: data(body).get("is_published") is True,
+        lambda body: data(body).get("is_published") is True
+        and data(body).get("is_hasil") is True,
+    )
+
+    record(
+        "T41a",
+        "Publikasi hasil mengirim notifikasi hasil",
+        200,
+        call("GET", "/notifikasi?limit=100", TOKENS["baru"]),
+        lambda body: any(
+            item.get("judul") == "Hasil seleksi dipublikasikan"
+            and "Lulus" in (item.get("pesan") or "")
+            for item in items(body)
+        ),
     )
 
     record(
         "T42",
-        "Mahasiswa melihat hasil final setelah publikasi",
+        "Mahasiswa melihat hasil final setelah publikasi hasil",
         200,
         call(
             "GET",
@@ -720,7 +968,35 @@ def main():
         lambda body: data(body).get("status") == "lulus"
         and data(body).get("hasil_dipublikasikan") is True
         and len(data(body).get("penilaian") or []) > 0
-        and data(body).get("rata_rata_nilai") is not None,
+        and data(body).get("rata_rata_nilai") is not None
+        and data(body).get("catatan_admin") is not None
+        and (data(body).get("seleksi") or {}).get("catatan") == "Lulus seleksi."
+        and any(
+            row.get("status_baru") == "lulus"
+            for row in (data(body).get("riwayat") or [])
+        ),
+    )
+
+    record(
+        "T42a",
+        "Daftar lowongan menampilkan status final setelah publikasi",
+        200,
+        call("GET", "/mahasiswa/lowongan?per_page=50", TOKENS["baru"]),
+        lambda body: any(
+            item.get("id") == lowongan_id
+            and item.get("status_pendaftaran") == "lulus"
+            and item.get("status_pendaftaran_label") == "Lulus"
+            for item in items(body)
+        ),
+    )
+
+    record(
+        "T42b",
+        "Detail lowongan menampilkan status final setelah publikasi",
+        200,
+        call("GET", f"/mahasiswa/lowongan/{lowongan_id}", TOKENS["baru"]),
+        lambda body: data(body).get("status_pendaftaran") == "lulus"
+        and data(body).get("status_pendaftaran_label") == "Lulus",
     )
 
     record(
@@ -730,6 +1006,17 @@ def main():
         call("GET", "/mahasiswa/hasil", TOKENS["baru"]),
         lambda body: any(
             entry["pendaftaran"]["id"] == pendaftaran_id for entry in (data(body) or [])
+        ),
+    )
+
+    record(
+        "T43a",
+        "Pengumuman jadwal tidak tampil sebagai hasil seleksi",
+        200,
+        call("GET", "/mahasiswa/hasil", TOKENS["baru"]),
+        lambda body: not any(
+            (entry.get("pengumuman") or {}).get("id") == jadwal_id
+            for entry in (data(body) or [])
         ),
     )
 

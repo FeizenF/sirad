@@ -146,6 +146,7 @@ class Pengumuman(TimestampMixin, db.Model):
     )
     judul = db.Column(db.String(180), nullable=False)
     isi = db.Column(db.Text, nullable=False)
+    is_hasil = db.Column(db.Boolean, nullable=False, default=False)
     is_published = db.Column(db.Boolean, nullable=False, default=False)
     published_at = db.Column(db.DateTime, nullable=True)
     created_by = db.Column(
@@ -162,6 +163,7 @@ class Pengumuman(TimestampMixin, db.Model):
             "lowongan_judul": self.lowongan.judul if self.lowongan else None,
             "judul": self.judul,
             "isi": self.isi,
+            "is_hasil": self.is_hasil,
             "is_published": self.is_published,
             "published_at": iso(self.published_at),
             "created_at": iso(self.created_at),

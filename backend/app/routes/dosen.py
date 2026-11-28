@@ -315,6 +315,7 @@ def hasil_seleksi():
     pengumuman = (
         Pengumuman.query.filter(
             Pengumuman.is_published.is_(True),
+            Pengumuman.is_hasil.is_(True),
             Pengumuman.lowongan_id.in_(lowongan_ids or [0]),
         )
         .order_by(Pengumuman.published_at.desc())

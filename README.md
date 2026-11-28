@@ -137,7 +137,9 @@ Konfigurasi penting di `backend/.env`:
 
 | Variabel | Keterangan |
 | --- | --- |
-| `SECRET_KEY`, `JWT_SECRET_KEY` | Kunci rahasia; wajib diganti di produksi |
+| `APP_ENV`, `FLASK_DEBUG` | `APP_ENV=production` memblokir startup dengan kunci placeholder; debug default mati dan hanya aktif dengan `FLASK_DEBUG=1` |
+| `SERVER_HOST`, `SERVER_PORT` | Host dan port saat menjalankan `python run.py` |
+| `SECRET_KEY`, `JWT_SECRET_KEY` | Kunci rahasia; di produksi keduanya wajib kuat dan `JWT_SECRET_KEY` wajib ditentukan eksplisit |
 | `JWT_ACCESS_TOKEN_HOURS` | Masa berlaku token (default 8 jam) |
 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | Koneksi database |
 | `CORS_ORIGINS` | Origin frontend yang diizinkan |

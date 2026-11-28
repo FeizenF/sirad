@@ -163,7 +163,6 @@ def mahasiswa_dashboard(mahasiswa):
             }
             for status in STATUS_LABELS
         ],
-        "pendaftaran_terbaru": [p.to_dict() for p in pendaftaran[:5]],
         "pengumuman_terbaru": [p.to_dict() for p in pengumuman],
     }
 

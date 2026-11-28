@@ -18,14 +18,14 @@ import Button from '../../components/ui/Button'
 import Badge from '../../components/ui/Badge'
 import Modal from '../../components/ui/Modal'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
-import { Input, Select, Textarea } from '../../components/ui/Input'
+import { Checkbox, Input, Select, Textarea } from '../../components/ui/Input'
 import Pagination from '../../components/ui/Pagination'
 import EmptyState from '../../components/ui/EmptyState'
 import ErrorState from '../../components/ui/ErrorState'
 import { TableSkeleton } from '../../components/ui/Loading'
 import { extractFieldErrors, formatDateTime } from '../../utils/format'
 
-const emptyForm = { lowongan_id: '', judul: '', isi: '' }
+const emptyForm = { lowongan_id: '', judul: '', isi: '', is_hasil: false }
 
 export default function PengumumanPage() {
   const toast = useToast()
@@ -65,6 +65,7 @@ export default function PengumumanPage() {
       lowongan_id: lowonganOptions[0] ? String(lowonganOptions[0].id) : '',
       judul: '',
       isi: '',
+      is_hasil: false,
     })
     setErrors({})
     setModalOpen(true)
@@ -76,6 +77,7 @@ export default function PengumumanPage() {
       lowongan_id: String(item.lowongan_id),
       judul: item.judul || '',
       isi: item.isi || '',
+      is_hasil: Boolean(item.is_hasil),
     })
     setErrors({})
     setModalOpen(true)
@@ -98,6 +100,7 @@ export default function PengumumanPage() {
         await adminService.updatePengumuman(editing.id, {
           judul: form.judul,
           isi: form.isi,
+          is_hasil: form.is_hasil,
         })
         toast.success('Pengumuman berhasil diperbarui.')
       } else {
@@ -105,8 +108,9 @@ export default function PengumumanPage() {
           lowongan_id: Number(form.lowongan_id),
           judul: form.judul,
           isi: form.isi,
+          is_hasil: form.is_hasil,
         })
-        toast.success('Pengumuman berhasil dibuat. Publikasikan untuk menampilkan hasil.')
+        toast.success('Pengumuman berhasil dibuat.')
       }
       setModalOpen(false)
       reload()
@@ -152,7 +156,7 @@ export default function PengumumanPage() {
     <div>
       <PageHeader
         title="Manajemen Pengumuman"
-        description="Buat dan publikasikan pengumuman hasil seleksi. Hasil akhir hanya terlihat mahasiswa setelah pengumuman dipublikasikan."
+        description="Buat dan publikasikan pengumuman. Centang pengumuman hasil seleksi agar status akhir dibuka setelah publikasi."
         breadcrumb={[{ label: 'Beranda', to: '/admin' }, { label: 'Pengumuman' }]}
         actions={
           <Button icon={Plus} onClick={openCreate} disabled={lowonganOptions.length === 0}>
@@ -191,6 +195,9 @@ export default function PengumumanPage() {
                       <TD>
                         <div>
                           <p className="font-semibold text-slate-800">{item.judul}</p>
+                          <Badge tone={item.is_hasil ? 'danger' : 'info'} dot className="mt-1">
+                            {item.is_hasil ? 'Hasil Seleksi' : 'Jadwal'}
+                          </Badge>
                           <p className="mt-0.5 line-clamp-1 text-xs text-slate-500">
                             {item.isi}
                           </p>
@@ -335,6 +342,15 @@ export default function PengumumanPage() {
             placeholder="Tuliskan hasil seleksi, daftar nama yang lulus, dan informasi penting lainnya."
             required
           />
+          <Checkbox
+            label="Pengumuman hasil seleksi"
+            description="Centang jika pengumuman ini membuka status akhir Lulus/Tidak Lulus kepada mahasiswa."
+            checked={form.is_hasil}
+            onChange={(event) =>
+              setForm((current) => ({ ...current, is_hasil: event.target.checked }))
+            }
+            disabled={Boolean(editing?.is_published)}
+          />
         </form>
       </Modal>
 
@@ -353,6 +369,9 @@ export default function PengumumanPage() {
         <div className="flex items-center gap-2">
           <Badge tone={viewing?.is_published ? 'success' : 'warning'} dot>
             {viewing?.is_published ? 'Dipublikasikan' : 'Draft'}
+          </Badge>
+          <Badge tone={viewing?.is_hasil ? 'danger' : 'info'} dot>
+            {viewing?.is_hasil ? 'Hasil Seleksi' : 'Jadwal'}
           </Badge>
           {viewing?.published_at && (
             <span className="text-xs text-slate-500">
