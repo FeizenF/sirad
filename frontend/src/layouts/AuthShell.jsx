@@ -11,7 +11,7 @@ export default function AuthShell({ panelTitle, formTitle, children }) {
         <div className="auth-card-grid grid minmax(0, 1fr) grid-cols-1 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)]">
           <AuthPanel title={panelTitle} />
 
-          <section className="auth-form-side flex min-w-0 flex-col bg-white px-6 py-8 sm:px-8 lg:px-12 lg:pb-10 lg:pt-6">
+          <section className="auth-form-side flex min-w-0 flex-col bg-white px-6 pb-10 pt-8 sm:px-8 lg:px-12 lg:pb-10 lg:pt-6">
             <div className="w-full max-w-[440px]">
               <h1 className="auth-form-title">{formTitle}</h1>
               <div className="mt-4">{children}</div>
