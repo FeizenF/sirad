@@ -675,46 +675,15 @@ mengaktifkan submit. Tinggi kartu desktop langkah 1 dan langkah 2 berturut
 sekitar 734 px dan 730 px; pada viewport pendek halaman boleh bergulir tanpa
 memotong kartu atau menutup tombol.
 
-Perapian kecil Login menaikkan tinggi kolom isian dan tombol “Masuk” menjadi 52 px,
-dengan teks isi tetap 16 px. Di bawah tombol tetap ada tautan “Belum punya akun?
-Daftar sebagai mahasiswa” dengan jarak 20 px, lalu satu garis tipis dengan jarak
-20 px di atas dan di bawahnya, lalu baris bantuan “Butuh bantuan? Hubungi
-akademik@kampus.ac.id” dengan tautan `mailto:`. Garis kedua antara baris bantuan
-dan blok demo dihapus. Saat flag demo aktif, blok memakai jarak atas 20 px tanpa
-garis, label “Isi dengan akun demo:”, tiga tombol setinggi 40 px tanpa latar,
-border 1 px `slate-300`, teks 14 px, serta keterangan “Password tidak
-ditampilkan.” berukuran 13 px. Tombol demo tetap mengisi form dan sengaja kalah
-mencolok daripada tombol “Masuk”. Ukuran Register tidak berubah. Di bawah
-1024 px kartu penuh lebar, panel menjadi strip navy sekitar 72 px, form satu
-kolom, dan pasangan langkah 2 bertumpuk dengan jarak 16 px.
+Perapian tata letak sisi form menyatukan judul dan form dalam satu blok.\nLebar maksimal blok Login 420 px dan Register 520 px. Blok berada di tengah\nhorizontal dan vertikal kolom form dengan `margin: auto`, sementara kolom form\nmemiliki padding atas dan bawah 56 px. Isi blok rata kiri sehingga judul, label,\ndan kolom sejajar di tepi kiri yang sama. Kolom isian dan tombol utama selebar\nblok, tinggi 52 px, dan teks 16 px. Panel kiri tidak diubah.
 
-Verifikasi akhir `authrefinecheck` **412/412** pada zoom 100% untuk 1440x900,
-1366x768, dan 375x667. Pemeriksaan mencakup posisi atas kartu dan kolom pertama
-yang sama antar langkah, tidak ada ruang kosong besar, tautan penuh terlihat,
-tinggi kartu desktop 700 sampai 740 px, jarak field dan tombol, kontras AA, alur
-daftar termasuk error email sudah terdaftar yang kembali ke langkah 1, alur
-masuk, dan redirect peran. Screenshot tersimpan sebagai
-`authrefine-login-*.png`, `authrefine-register-step1-*.png`, dan
-`authrefine-register-step2-*.png` untuk ketiga viewport. Audit
-`refinecheck`, `authcheck`, `authshellcheck`, `authfinalcheck`, dan
-`authpolishcheck` sudah tidak relevan karena menguji tata letak auth sebelumnya.
-Verifikasi perapian kecil `logintweakcheck` lolos **32/32** tanpa flag demo dan
-**56/56** dengan flag demo, keduanya zoom 100% pada 1440x900 dan 1366x768.
-Screenshot tersimpan sebagai `logintweak-plain-*.png` dan
-`logintweak-demo-*.png`. Pemeriksaan mencakup tinggi kolom dan tombol 52 px,
-satu garis dengan jarak 20 px, tidak ada garis kedua, isi blok demo, dan fungsi
-tombol demo. `authrefinecheck` tetap **412/412** setelah disesuaikan dengan tinggi
-Login 52 px. Audit lain tetap lolos: `prioritycheck` **135/135**, `landingrefine`
-**247/247**, `sectionbands` **108/108**, `publicaudit` **66/66**, `navbuttons`
-**61/61**, `contrastcheck` **48/48**, `dashboardcheck` **89/89**, `layoutcheck`
-**85/85**, `herocheck` **96/96**, `heroa11y` **46/46**, dan `npm run build`
-berhasil dengan peringatan ukuran chunk yang sudah ada sebelumnya.
+Judul memakai `clamp(28px, 2.4vw, 34px)`, `line-height: 1.15`, dan font display\nsebelumnya. tepat di bawah judul ada satu baris pengantar 15 px berwarna\n`slate-600` dengan kontras di atas 4,5:1. Login memakai “Gunakan email dan\npassword yang terdaftar.” Register memakai teks langkah yang sudah ada. Jarak\njudul ke pengantar 8 px dan pengantar ke elemen pertama form 32 px. Sesuai\nkeputusan tata letak, pengantar Register berada di bawah `h1`, lalu indikator\nlangkah mengikuti setelah 32 px; pengantar lama di bawah indikator dihapus.\nPosisi judul dan indikator sama di kedua langkah, termasuk pada 375 px dengan\nmin-height pengantar Register dua baris di layar sempit.
 
-File yang berubah pada perapian Register dan Login sebelumnya:
-`frontend/src/index.css`, `frontend/src/layouts/AuthShell.jsx`,
-`frontend/src/pages/auth/LoginPage.jsx`, `frontend/src/pages/auth/RegisterPage.jsx`,
-dan `docs/PENGUJIAN.md`. Perapian kecil Login hanya mengubah
-`frontend/src/pages/auth/LoginPage.jsx` dan `docs/PENGUJIAN.md`.
+Irama jarak kelipatan 4 px: label ke kolom 8 px, antar blok kolom 20 px, teks\nbantu 6 px di bawah kolom, kolom terakhir ke tombol 28 px, tombol ke tautan\n“Belum punya akun? / Sudah punya akun?” 24 px, satu garis tipis dengan jarak\n24 px di atas dan bawah sebelum baris bantuan, dan blok demo berjarak 24 px dari\nbaris bantuan tanpa garis tambahan. Blok demo tetap memakai label “Isi dengan\nakun demo:”, tiga tombol 40 px tanpa latar, border 1 px, teks 14 px, dan\nketerangan “Password tidak ditampilkan.” berukuran 13 px. Register tetap\nmemakai indikator ke kolom pertama 20 px, pasangan kolom 16 px, dan tombol\n“Kembali” serta “Buat Akun” dalam satu baris. Di bawah 1024 px pasangan\nbertumpuk dengan jarak 16 px.
+
+Verifikasi `formblockcheck` lolos **267/267** tanpa flag demo dan **24/24**\ndengan flag demo, zoom 100% pada 1440x900, 1366x768, dan 375x667. Screenshot\ntersimpan sebagai `formblock-login-plain-*.png`,\n`formblock-login-demo-*.png`, `formblock-register-step1-*.png`, dan\n`formblock-register-step2-*.png`. Pemeriksaan mencakup lebar dan posisi blok,\npadding 56 px, jarak judul, pengantar, field, tombol, tautan, garis, dan blok\ndemo, kontras AA, serta tidak ada teks terpotong atau overflow. `authrefinecheck`\ntetap **412/412** setelah disesuaikan dengan tata letak baru, termasuk alur\ndaftar, error email sudah terdaftar yang kembali ke langkah 1, alur masuk, dan\nredirect peran. Audit `logintweakcheck`, `authpolishcheck`, `authfinalcheck`,\n`authshellcheck`, `authcheck`, dan `refinecheck` sudah tidak relevan karena\nmenguji jarak atau tata letak auth sebelumnya. Audit lain tetap lolos:\n`prioritycheck` **135/135**, `landingrefine` **247/247**, `sectionbands`\n**108/108**, `publicaudit` **66/66**, `navbuttons` **61/61**, `contrastcheck`\n**48/48**, `dashboardcheck` **89/89**, `layoutcheck` **85/85**, `herocheck`\n**96/96**, `heroa11y` **46/46**, dan `npm run build` berhasil dengan peringatan\nukuran chunk yang sudah ada sebelumnya.
+
+File yang berubah pada perapian ini: `frontend/src/index.css`,\n`frontend/src/layouts/AuthShell.jsx`, `frontend/src/pages/auth/LoginPage.jsx`,\n`frontend/src/pages/auth/RegisterPage.jsx`, dan `docs/PENGUJIAN.md`.
 
 Jawaban FAQ berikut masih perlu konfirmasi kampus sebelum dipakai sebagai
 informasi final: biaya pendaftaran, dokumen yang wajib disiapkan, waktu
