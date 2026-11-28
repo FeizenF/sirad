@@ -68,8 +68,8 @@ export default function RegisterPage() {
   const extraNeedsOpen = Boolean(form.no_hp || form.alamat || errors.no_hp || errors.alamat)
 
   useEffect(() => {
-    if (extraNeedsOpen) setExtraOpen(true)
-  }, [extraNeedsOpen])
+    if (step === 2 && extraNeedsOpen) setExtraOpen(true)
+  }, [step, extraNeedsOpen])
 
   if (!loading && user) return <Navigate to={`/${user.role}`} replace />
 
