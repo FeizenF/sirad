@@ -675,10 +675,18 @@ mengaktifkan submit. Tinggi kartu desktop langkah 1 dan langkah 2 berturut
 sekitar 734 px dan 730 px; pada viewport pendek halaman boleh bergulir tanpa
 memotong kartu atau menutup tombol.
 
-Login mempertahankan blok akun demo dan baris bantuan “Butuh bantuan? Hubungi
-akademik@kampus.ac.id” dengan tautan `mailto:`, serta ukuran dan jarak kolom yang
-sama. Di bawah 1024 px kartu penuh lebar, panel menjadi strip navy sekitar 72 px,
-form satu kolom, dan pasangan langkah 2 bertumpuk dengan jarak 16 px.
+Perapian kecil Login menaikkan tinggi kolom isian dan tombol “Masuk” menjadi 52 px,
+dengan teks isi tetap 16 px. Di bawah tombol tetap ada tautan “Belum punya akun?
+Daftar sebagai mahasiswa” dengan jarak 20 px, lalu satu garis tipis dengan jarak
+20 px di atas dan di bawahnya, lalu baris bantuan “Butuh bantuan? Hubungi
+akademik@kampus.ac.id” dengan tautan `mailto:`. Garis kedua antara baris bantuan
+dan blok demo dihapus. Saat flag demo aktif, blok memakai jarak atas 20 px tanpa
+garis, label “Isi dengan akun demo:”, tiga tombol setinggi 40 px tanpa latar,
+border 1 px `slate-300`, teks 14 px, serta keterangan “Password tidak
+ditampilkan.” berukuran 13 px. Tombol demo tetap mengisi form dan sengaja kalah
+mencolok daripada tombol “Masuk”. Ukuran Register tidak berubah. Di bawah
+1024 px kartu penuh lebar, panel menjadi strip navy sekitar 72 px, form satu
+kolom, dan pasangan langkah 2 bertumpuk dengan jarak 16 px.
 
 Verifikasi akhir `authrefinecheck` **412/412** pada zoom 100% untuk 1440x900,
 1366x768, dan 375x667. Pemeriksaan mencakup posisi atas kartu dan kolom pertama
@@ -690,15 +698,23 @@ masuk, dan redirect peran. Screenshot tersimpan sebagai
 `authrefine-register-step2-*.png` untuk ketiga viewport. Audit
 `refinecheck`, `authcheck`, `authshellcheck`, `authfinalcheck`, dan
 `authpolishcheck` sudah tidak relevan karena menguji tata letak auth sebelumnya.
-Audit lain tetap lolos: `prioritycheck` **135/135**, `landingrefine`
+Verifikasi perapian kecil `logintweakcheck` lolos **32/32** tanpa flag demo dan
+**56/56** dengan flag demo, keduanya zoom 100% pada 1440x900 dan 1366x768.
+Screenshot tersimpan sebagai `logintweak-plain-*.png` dan
+`logintweak-demo-*.png`. Pemeriksaan mencakup tinggi kolom dan tombol 52 px,
+satu garis dengan jarak 20 px, tidak ada garis kedua, isi blok demo, dan fungsi
+tombol demo. `authrefinecheck` tetap **412/412** setelah disesuaikan dengan tinggi
+Login 52 px. Audit lain tetap lolos: `prioritycheck` **135/135**, `landingrefine`
 **247/247**, `sectionbands` **108/108**, `publicaudit` **66/66**, `navbuttons`
 **61/61**, `contrastcheck` **48/48**, `dashboardcheck` **89/89**, `layoutcheck`
 **85/85**, `herocheck` **96/96**, `heroa11y` **46/46**, dan `npm run build`
 berhasil dengan peringatan ukuran chunk yang sudah ada sebelumnya.
 
-File yang berubah pada perapian ini: `frontend/src/index.css`,
-`frontend/src/layouts/AuthShell.jsx`, `frontend/src/pages/auth/LoginPage.jsx`,
-`frontend/src/pages/auth/RegisterPage.jsx`, dan `docs/PENGUJIAN.md`.
+File yang berubah pada perapian Register dan Login sebelumnya:
+`frontend/src/index.css`, `frontend/src/layouts/AuthShell.jsx`,
+`frontend/src/pages/auth/LoginPage.jsx`, `frontend/src/pages/auth/RegisterPage.jsx`,
+dan `docs/PENGUJIAN.md`. Perapian kecil Login hanya mengubah
+`frontend/src/pages/auth/LoginPage.jsx` dan `docs/PENGUJIAN.md`.
 
 Jawaban FAQ berikut masih perlu konfirmasi kampus sebelum dipakai sebagai
 informasi final: biaya pendaftaran, dokumen yang wajib disiapkan, waktu
