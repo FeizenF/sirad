@@ -213,8 +213,8 @@ Verifikasi antarmuka bersifat berbasis DOM, metrik layout, dan interaksi
 browser. Screenshot dihasilkan sebagai artefak pendamping, tetapi tidak
 dijadikan klaim inspeksi visual manual.
 
-Regresi API dijalankan ulang setelah perubahan UI: **54/54 skenario PASS**.
-`npm run build` berhasil (hanya peringatan ukuran chunk yang sudah ada).
+Regresi API dijalankan ulang setelah perubahan UI: **54/54 skenario PASS** (sesi sebelumnya).
+Verifikasi final readiness (sesi ini): blackbox **72/72 PASS** pada MySQL test DB fresh + migrate + seed, unit backend **41/41 PASS**, frontend `npm run build` PASS, `npm audit` 0 vulnerabilities.
 
 ### 6.1 Catatan Redesain Antarmuka
 

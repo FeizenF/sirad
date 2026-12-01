@@ -16,6 +16,10 @@ backend/uploads/
 backend/uploads_test/
 !backend/uploads/.gitkeep
 
+# DB backups (may contain data)
+backend/backups/
+backend/backups_tmp_test/
+
 # Logs & runtime
 *.log
 *.pid

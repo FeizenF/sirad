@@ -48,7 +48,7 @@ terhubung ke **MySQL/MariaDB**, dengan tiga peran pengguna: **Mahasiswa**,
 
 | Lapisan | Teknologi |
 | --- | --- |
-| Frontend | React 18, Vite 6, Tailwind CSS 3, React Router 6, Axios, Lucide React |
+| Frontend | React 18, Vite 6, Tailwind CSS 3, React Router 7, Axios, Lucide React |
 | Backend | Python 3.14, Flask 3.1, Flask-SQLAlchemy, Flask-Migrate, Flask-JWT-Extended, Flask-CORS |
 | Database | MySQL / MariaDB (InnoDB, utf8mb4) |
 | Autentikasi | JWT (Bearer token) + blocklist token saat logout |
@@ -86,7 +86,9 @@ terhubung ke **MySQL/MariaDB**, dengan tiga peran pengguna: **Mahasiswa**,
 ├── database/
 │   └── schema.sql         # Skema database (struktur tabel)
 ├── docs/
-│   └── PENGUJIAN.md       # Dokumentasi pengujian black box
+│   ├── PENGUJIAN.md                  # Dokumentasi pengujian black box
+│   ├── DEPLOYMENT.md                 # Panduan deployment portfolio
+│   └── LEGACY-ANNOUNCEMENT-TRIAGE.md # Triage manual migration is_hasil lama
 └── README.md
 ```
 
@@ -145,6 +147,8 @@ Konfigurasi penting di `backend/.env`:
 | `CORS_ORIGINS` | Origin frontend yang diizinkan |
 | `MAX_CONTENT_LENGTH_MB` | Batas ukuran unggahan (default 5 MB) |
 | `UPLOAD_FOLDER` | Folder penyimpanan dokumen privat |
+| `CSP_HEADER` | CSP header API (default aman untuk API); CSP HTML SPA diset di reverse proxy |
+| `ENABLE_HSTS` | Set `true` setelah HTTPS aktif |
 
 ### 3. Frontend
 
@@ -219,40 +223,22 @@ Authorization: Bearer <access_token>
 ## Keamanan
 
 - Password disimpan sebagai hash bcrypt.
-- JWT memiliki masa berlaku dan token yang logout masuk blocklist database.
+- JWT memiliki masa berlaku, token logout masuk blocklist database, dan `token_version` memvalidasi token lama setelah reset password/deaktivasi.
 - Otorisasi berbasis peran diterapkan di setiap endpoint (RBAC).
 - Validasi input dilakukan di server, bukan hanya di frontend.
-- Dokumen disimpan di luar folder publik dan hanya dapat diunduh melalui
-  endpoint yang memeriksa kepemilikan/peran.
-- Unggahan dibatasi tipe file (PDF/JPG/JPEG/PNG) dan ukuran (5 MB).
+- Dokumen disimpan di luar folder publik dan hanya dapat diunduh melalui endpoint yang memeriksa kepemilikan/peran.
+- Unggahan dibatasi tipe file (PDF/JPG/JPEG/PNG), validasi signature konten, dan ukuran (5 MB).
 - Rahasia disimpan di `.env` dan tidak dimasukkan ke repositori.
-- Respons error tidak membocorkan detail internal; header keamanan
-  (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`) dikirim.
+- Respons error tidak membocorkan detail internal; header keamanan (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, CSP API) dikirim.
+- Rate limiter auth in-memory, single-process; cukup untuk 1 instance portfolio (lihat `docs/DEPLOYMENT.md`).
 
 ## Pengujian
 
-Pengujian black box end-to-end tersedia di `backend/tests/blackbox_test.py`
-(54 pemeriksaan melalui HTTP API). Ringkasan hasil dan langkah lengkap ada di
-[`docs/PENGUJIAN.md`](docs/PENGUJIAN.md).
+- **Black box E2E**: `backend/tests/blackbox_test.py` (72 skenario HTTP API). Langkah lengkap: [`docs/PENGUJIAN.md`](docs/PENGUJIAN.md).
+- **Unit/integration backend**: `python -m unittest discover -s tests -p "test_*.py" -v` (41 test, SQLite in-memory).
+- **Frontend build**: `cd frontend && npm run build`.
 
-```powershell
-cd backend
-
-# Siapkan database uji terpisah
-$env:DB_NAME = "rekrutmen_asisten_dosen_test"
-$env:UPLOAD_FOLDER = "uploads_test"
-.\.venv\Scripts\flask.exe db upgrade
-.\.venv\Scripts\flask.exe seed
-
-# Jalankan backend uji pada port 5001 (terminal terpisah)
-.\.venv\Scripts\python.exe -m flask --app run.py run --port 5001
-
-# Jalankan skenario
-.\.venv\Scripts\python.exe tests\blackbox_test.py
-```
-
-Status terakhir: **54/54 PASS**. Hasil pengujian antarmuka juga dicatat pada
-dokumen tersebut.
+Status verifikasi terakhir yang dijalankan pada sesi ini: **blackbox 72/72 PASS** (MySQL test DB) dan **unit backend 41/41 PASS**.
 
 ## Lisensi
 
