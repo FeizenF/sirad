@@ -8,6 +8,7 @@ from werkzeug.exceptions import HTTPException
 from config import Config
 from extensions import cors, db, jwt, migrate
 from app.utils.validators import ValidationError
+from app.services.pendaftaran_service import TransitionError
 
 logging.basicConfig(
     level=logging.INFO,
@@ -56,7 +57,7 @@ def create_app(config_class=Config):
 
     # Import models so that metadata is registered for migrations.
     from app import models  # noqa: F401
-    from app.models import TokenBlocklist
+    from app.models import TokenBlocklist, User
 
     from app.routes.admin import admin_bp
     from app.routes.auth import auth_bp
@@ -77,10 +78,24 @@ def create_app(config_class=Config):
     @jwt.token_in_blocklist_loader
     def token_in_blocklist(jwt_header, jwt_payload):
         jti = jwt_payload.get("jti")
-        return (
-            db.session.query(TokenBlocklist.id).filter_by(jti=jti).first()
-            is not None
-        )
+        if jti and (
+            db.session.query(TokenBlocklist.id).filter_by(jti=jti).first() is not None
+        ):
+            return True
+        identity = jwt_payload.get("sub")
+        try:
+            user_id = int(identity)
+        except (TypeError, ValueError):
+            return True
+        user = db.session.query(User.is_active, User.token_version).filter_by(id=user_id).first()
+        if not user or not user.is_active:
+            return True
+        claim_ver = jwt_payload.get("ver", 0)
+        try:
+            claim_ver = int(claim_ver)
+        except (TypeError, ValueError):
+            return True
+        return claim_ver != int(user.token_version or 0)
 
     @jwt.expired_token_loader
     def expired_token(jwt_header, jwt_payload):
@@ -126,6 +141,10 @@ def create_app(config_class=Config):
             jsonify({"message": error.message, "errors": error.errors}),
             422,
         )
+
+    @app.errorhandler(TransitionError)
+    def handle_transition_error(error):
+        return jsonify({"message": error.message}), 409
 
     @app.errorhandler(IntegrityError)
     def handle_integrity_error(error):
@@ -187,6 +206,14 @@ def create_app(config_class=Config):
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("X-Frame-Options", "DENY")
         response.headers.setdefault("Referrer-Policy", "no-referrer")
+        response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        csp = app.config.get("CSP_HEADER", "").strip()
+        if csp:
+            response.headers.setdefault("Content-Security-Policy", csp)
+        if app.config.get("ENABLE_HSTS"):
+            response.headers.setdefault(
+                "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
+            )
         if request.path.startswith("/api/"):
             response.headers.setdefault("Cache-Control", "no-store")
         return response

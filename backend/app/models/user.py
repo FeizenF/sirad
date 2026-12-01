@@ -21,6 +21,7 @@ class User(TimestampMixin, db.Model):
         index=True,
     )
     is_active = db.Column(db.Boolean, nullable=False, default=True)
+    token_version = db.Column(db.Integer, nullable=False, default=0)
 
     mahasiswa = db.relationship(
         "Mahasiswa",

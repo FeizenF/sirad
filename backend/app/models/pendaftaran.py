@@ -58,7 +58,6 @@ class Pendaftaran(TimestampMixin, db.Model):
         db.Enum(*PENDAFTARAN_STATUS, name="status_pendaftaran_enum"),
         nullable=False,
         default=STATUS_MENUNGGU_VERIFIKASI,
-        index=True,
     )
     catatan_admin = db.Column(db.Text, nullable=True)
     tanggal_daftar = db.Column(db.DateTime, nullable=False, default=utcnow)

@@ -7,6 +7,7 @@ from app.models import Dokumen, LowonganDosen
 from app.utils.files import path_aman
 from app.utils.responses import fail
 from app.utils.security import current_user
+from extensions import db
 
 files_bp = Blueprint("files", __name__, url_prefix="/api/files")
 
@@ -39,7 +40,7 @@ def unduh_dokumen(dokumen_id):
     user = current_user()
     if not user:
         return fail("Akun tidak ditemukan.", 401)
-    dokumen = Dokumen.query.get(dokumen_id)
+    dokumen = db.session.get(Dokumen, dokumen_id)
     if not dokumen:
         return fail("Dokumen tidak ditemukan.", 404)
     if not _boleh_akses(user, dokumen):

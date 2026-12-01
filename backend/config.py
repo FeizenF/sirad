@@ -49,6 +49,7 @@ class Config:
         "pool_recycle": 280,
     }
 
+    # Keep in sync with reverse proxy/client_max_body_size.
     MAX_CONTENT_LENGTH = int(os.getenv("MAX_CONTENT_LENGTH_MB", "5")) * 1024 * 1024
     UPLOAD_FOLDER = str(BASE_DIR / os.getenv("UPLOAD_FOLDER", "uploads"))
     ALLOWED_EXTENSIONS = {"pdf", "jpg", "jpeg", "png"}
@@ -57,4 +58,10 @@ class Config:
         for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
         if origin.strip()
     ]
+    # API-safe default; override for frontend-serving responses at reverse proxy.
+    CSP_HEADER = os.getenv(
+        "CSP_HEADER",
+        "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+    )
+    ENABLE_HSTS = os.getenv("ENABLE_HSTS", "false").lower() == "true"
     JSON_SORT_KEYS = False

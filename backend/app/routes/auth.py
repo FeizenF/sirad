@@ -1,3 +1,8 @@
+import time
+from collections import deque
+from datetime import datetime, timedelta, timezone
+from threading import Lock
+
 from flask import Blueprint, request
 from flask_jwt_extended import (
     create_access_token,
@@ -30,11 +35,49 @@ from extensions import db
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/api/auth")
 
+# shortcut: in-memory single-process limiter, resets on restart; upgrade to shared store for multi-worker.
+_RATE_LIMITS = {}
+_RATE_LOCK = Lock()
+
+
+def _rate_limit(key, limit, window_sec):
+    now = time.time()
+    with _RATE_LOCK:
+        bucket, _ = _RATE_LIMITS.get(key, (None, window_sec))
+        if bucket is None:
+            bucket = deque()
+        cutoff = now - window_sec
+        while bucket and bucket[0] <= cutoff:
+            bucket.popleft()
+        if not bucket:
+            _RATE_LIMITS.pop(key, None)
+        if len(bucket) >= limit:
+            _RATE_LIMITS[key] = (bucket, window_sec)
+            retry_after = max(1, int(window_sec - (now - bucket[0])))
+            return False, retry_after
+        bucket.append(now)
+        _RATE_LIMITS[key] = (bucket, window_sec)
+        if len(_RATE_LIMITS) > 10000:
+            stale = []
+            for k, (v, win) in _RATE_LIMITS.items():
+                v_cutoff = now - win
+                while v and v[0] <= v_cutoff:
+                    v.popleft()
+                if not v:
+                    stale.append(k)
+            for k in stale:
+                _RATE_LIMITS.pop(k, None)
+        return True, 0
+
 
 def _token_for(user):
     return create_access_token(
         identity=str(user.id),
-        additional_claims={"role": user.role, "nama": user.nama},
+        additional_claims={
+            "role": user.role,
+            "nama": user.nama,
+            "ver": int(getattr(user, "token_version", 0) or 0),
+        },
     )
 
 
@@ -48,6 +91,13 @@ def _auth_payload(user):
 
 @auth_bp.post("/register")
 def register():
+    ip = request.remote_addr or "unknown"
+    allowed, retry_after = _rate_limit(f"register:{ip}", 5, 3600)
+    if not allowed:
+        return fail(
+            f"Terlalu banyak percobaan registrasi. Coba lagi dalam {retry_after} detik.",
+            429,
+        )
     data = get_json(request.get_json(silent=True))
     wajib_isi(
         data,
@@ -107,9 +157,22 @@ def register():
 
 @auth_bp.post("/login")
 def login():
+    ip = request.remote_addr or "unknown"
+    allowed, retry_after = _rate_limit(f"login:ip:{ip}", 10, 60)
+    if not allowed:
+        return fail(
+            f"Terlalu banyak percobaan login. Coba lagi dalam {retry_after} detik.",
+            429,
+        )
     data = get_json(request.get_json(silent=True))
     wajib_isi(data, {"email": "Email", "password": "Password"})
     email = data["email"].strip().lower()
+    allowed, retry_after = _rate_limit(f"login:email:{email}", 5, 300)
+    if not allowed:
+        return fail(
+            f"Terlalu banyak percobaan login. Coba lagi dalam {retry_after} detik.",
+            429,
+        )
     user = User.query.filter_by(email=email).first()
     if not user or not user.check_password(data["password"]):
         return fail("Email atau password salah.", 401)
@@ -118,14 +181,33 @@ def login():
     return ok(_auth_payload(user), "Login berhasil.")
 
 
+def _cleanup_token_blocklist():
+    now = datetime.now(timezone.utc)
+    TokenBlocklist.query.filter(
+        TokenBlocklist.expires_at.isnot(None),
+        TokenBlocklist.expires_at <= now,
+    ).delete(synchronize_session=False)
+    # Legacy rows without expires_at: remove after 30 days (tokens are <=8h by default).
+    legacy_cutoff = now - timedelta(days=30)
+    TokenBlocklist.query.filter(
+        TokenBlocklist.expires_at.is_(None),
+        TokenBlocklist.created_at <= legacy_cutoff,
+    ).delete(synchronize_session=False)
+
+
 @auth_bp.post("/logout")
 @jwt_required()
 def logout():
     claims = get_jwt()
     jti = claims.get("jti")
     if jti and not TokenBlocklist.query.filter_by(jti=jti).first():
-        db.session.add(TokenBlocklist(jti=jti))
-        db.session.commit()
+        exp = claims.get("exp")
+        expires_at = (
+            datetime.fromtimestamp(exp, tz=timezone.utc) if exp is not None else None
+        )
+        db.session.add(TokenBlocklist(jti=jti, expires_at=expires_at))
+    _cleanup_token_blocklist()
+    db.session.commit()
     return ok(None, "Logout berhasil.")
 
 
@@ -220,5 +302,6 @@ def change_password():
             {"password_baru": "Password baru harus berbeda dari password lama."}
         )
     user.set_password(password_baru)
+    user.token_version = int(user.token_version or 0) + 1
     db.session.commit()
-    return ok(None, "Password berhasil diubah.")
+    return ok(None, "Password berhasil diubah. Silakan login kembali.")
