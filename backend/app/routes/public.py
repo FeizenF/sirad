@@ -5,8 +5,6 @@ from sqlalchemy import or_
 
 from app.models import (
     Lowongan,
-    Mahasiswa,
-    Pendaftaran,
     Pengumuman,
     STATUS_AKTIF,
     STATUS_DITUTUP,
@@ -61,7 +59,17 @@ def detail_lowongan(lowongan_id):
     ).first()
     if not lowongan:
         return fail("Lowongan tidak ditemukan.", 404)
-    return ok(lowongan.to_dict(detail=True))
+    data = lowongan.to_dict(detail=True)
+    data["dosen"] = [
+        {
+            "id": d.get("id"),
+            "nama": d.get("nama"),
+            "program_studi": d.get("program_studi"),
+            "jabatan_fungsional": d.get("jabatan_fungsional"),
+        }
+        for d in data.get("dosen", [])
+    ]
+    return ok(data)
 
 
 @public_bp.get("/pengumuman")
@@ -85,8 +93,6 @@ def statistik_publik():
     return ok(
         {
             "lowongan_aktif": lowongan_aktif,
-            "total_pendaftar": Pendaftaran.query.count(),
-            "total_mahasiswa": Mahasiswa.query.count(),
             "total_program_studi": db.session.query(Lowongan.program_studi)
             .distinct()
             .count(),

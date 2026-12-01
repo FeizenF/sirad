@@ -806,16 +806,27 @@ def ubah_status_pendaftaran(pendaftaran_id):
     if status == STATUS_LOLOS_ADMINISTRASI and not pendaftaran.dokumen_lengkap:
         return fail("Berkas wajib belum lengkap untuk meloloskan administrasi.", 400)
     if status == STATUS_LULUS:
-        lain_lulus = Pendaftaran.query.filter(
-            Pendaftaran.lowongan_id == pendaftaran.lowongan_id,
+        bind = db.session.get_bind()
+        lowongan_query = Lowongan.query.filter_by(id=pendaftaran.lowongan_id)
+        if bind.dialect.name != "sqlite":
+            lowongan_query = lowongan_query.with_for_update()
+        lowongan = lowongan_query.first()
+        if not lowongan:
+            return fail("Lowongan tidak ditemukan.", 404)
+        lain_lulus_query = Pendaftaran.query.filter(
+            Pendaftaran.lowongan_id == lowongan.id,
             Pendaftaran.status == STATUS_LULUS,
             Pendaftaran.id != pendaftaran.id,
-        ).count()
-        if lain_lulus >= pendaftaran.lowongan.kuota:
+        )
+        if bind.dialect.name != "sqlite":
+            lain_lulus_query = lain_lulus_query.with_for_update()
+        lain_lulus = lain_lulus_query.count()
+        if lain_lulus >= lowongan.kuota:
             return fail(
-                f"Kuota lowongan sudah terpenuhi ({pendaftaran.lowongan.kuota} orang).",
+                f"Kuota lowongan sudah terpenuhi ({lowongan.kuota} orang).",
                 409,
             )
+        pendaftaran.lowongan = lowongan
     pendaftaran.catatan_admin = catatan
     published = _pengumuman_published(pendaftaran.lowongan_id) is not None
     notify = not (status in {STATUS_LULUS, STATUS_TIDAK_LULUS} and not published)
@@ -1111,6 +1122,8 @@ def update_user_status(user_id):
     if "is_active" not in data:
         raise ValidationError({"is_active": "Status akun wajib diisi."})
     user.is_active = bool(data["is_active"])
+    if not user.is_active:
+        user.token_version = int(user.token_version or 0) + 1
     buat_notifikasi(
         user.id,
         "Status akun diperbarui",
@@ -1132,6 +1145,7 @@ def reset_password(user_id):
     data = get_json(request.get_json(silent=True))
     wajib_isi(data, {"password": "Password baru"})
     user.set_password(validasi_password(data["password"]))
+    user.token_version = int(user.token_version or 0) + 1
     buat_notifikasi(
         user.id,
         "Password direset",

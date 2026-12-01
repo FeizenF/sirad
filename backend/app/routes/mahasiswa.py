@@ -382,6 +382,7 @@ def unggah_dokumen(pendaftaran_id):
             file_storage,
             current_app.config["UPLOAD_FOLDER"],
             f"dokumen/{pendaftaran.id}",
+            max_bytes=current_app.config["MAX_CONTENT_LENGTH"],
         )
     except FileValidationError as exc:
         return fail(exc.message, 400, {"file": exc.message})
@@ -462,12 +463,31 @@ def hasil_seleksi():
         .all()
     )
     seen = set()
+    lowongan_ids = []
+    for pendaftaran in rows:
+        if pendaftaran.id in seen:
+            continue
+        seen.add(pendaftaran.id)
+        lowongan_ids.append(pendaftaran.lowongan_id)
+    pengumuman_map = {}
+    if lowongan_ids:
+        for item in (
+            Pengumuman.query.filter(
+                Pengumuman.lowongan_id.in_(lowongan_ids),
+                Pengumuman.is_published.is_(True),
+                Pengumuman.is_hasil.is_(True),
+            )
+            .order_by(Pengumuman.published_at.desc(), Pengumuman.id.desc())
+            .all()
+        ):
+            pengumuman_map.setdefault(item.lowongan_id, item)
+    seen.clear()
     data = []
     for pendaftaran in rows:
         if pendaftaran.id in seen:
             continue
         seen.add(pendaftaran.id)
-        pengumuman = _pengumuman_published(pendaftaran.lowongan_id)
+        pengumuman = pengumuman_map.get(pendaftaran.lowongan_id)
         data.append(
             {
                 "pendaftaran": pendaftaran.to_dict(),

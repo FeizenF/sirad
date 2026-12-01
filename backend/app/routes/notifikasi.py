@@ -17,7 +17,8 @@ def list_notifikasi():
     if not user:
         return fail("Akun tidak ditemukan.", 401)
     only_unread = request.args.get("only_unread", "false").lower() == "true"
-    limit = request.args.get("limit", type=int)
+    limit_raw = request.args.get("limit", type=int)
+    limit = 100 if limit_raw is None else max(1, min(limit_raw, 100))
     items = daftar_notifikasi(user.id, limit=limit, only_unread=only_unread)
     return ok(
         {

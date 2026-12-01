@@ -1,10 +1,12 @@
 from flask import Blueprint, request
 from sqlalchemy import or_
+from sqlalchemy.orm import selectinload
 
 from app.models import (
     Dosen,
     Lowongan,
     LowonganDosen,
+    Mahasiswa,
     Pendaftaran,
     Pengumuman,
     Penilaian,
@@ -13,6 +15,7 @@ from app.models import (
     STATUS_DALAM_PROSES_SELEKSI,
     STATUS_LULUS,
     STATUS_TIDAK_LULUS,
+    User,
 )
 from app.services.notifikasi import buat_notifikasi
 from app.services.pendaftaran_service import status_boleh_dinilai
@@ -313,7 +316,13 @@ def hasil_seleksi():
         .all()
     ]
     pengumuman = (
-        Pengumuman.query.filter(
+        Pengumuman.query.options(
+            selectinload(Pengumuman.lowongan)
+            .selectinload(Lowongan.pendaftaran)
+            .selectinload(Pendaftaran.mahasiswa)
+            .selectinload(Mahasiswa.user)
+        )
+        .filter(
             Pengumuman.is_published.is_(True),
             Pengumuman.is_hasil.is_(True),
             Pengumuman.lowongan_id.in_(lowongan_ids or [0]),

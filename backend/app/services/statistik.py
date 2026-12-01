@@ -26,14 +26,14 @@ from app.models import (
 from extensions import db
 
 
-def status_distribution(items):
-    counts = {status: 0 for status in STATUS_LABELS}
-    for status in items:
-        if status in counts:
-            counts[status] += 1
+def status_distribution(status_counts):
     return [
-        {"status": status, "label": STATUS_LABELS[status], "jumlah": jumlah}
-        for status, jumlah in counts.items()
+        {
+            "status": status,
+            "label": STATUS_LABELS[status],
+            "jumlah": status_counts.get(status, 0),
+        }
+        for status in STATUS_LABELS
     ]
 
 
@@ -103,13 +103,7 @@ def admin_dashboard():
             "total_lulus": lulus,
             "pendaftar_bulan_ini": pendaftar_bulan_ini,
         },
-        "status_distribution": status_distribution(
-            [
-                s
-                for s, j in status_counts.items()
-                for _ in range(j)
-            ]
-        ),
+        "status_distribution": status_distribution(status_counts),
         "recent_pendaftaran": [p.to_dict() for p in recent],
         "lowongan_terbaru": [l.to_dict(with_stats=True) for l in lowongan],
         "pendaftar_bulanan": bulanan,
@@ -200,6 +194,15 @@ def dosen_dashboard(dosen):
         else None
     )
 
+    jumlah_calon_map = {}
+    if lowongan_ids:
+        jumlah_calon_map = dict(
+            db.session.query(Pendaftaran.lowongan_id, func.count(Pendaftaran.id))
+            .filter(Pendaftaran.lowongan_id.in_(lowongan_ids))
+            .group_by(Pendaftaran.lowongan_id)
+            .all()
+        )
+
     return {
         "ringkasan": {
             "lowongan_ditugaskan": len(penugasan),
@@ -214,9 +217,7 @@ def dosen_dashboard(dosen):
         "penugasan": [
             {
                 **p.lowongan.to_dict(with_stats=True),
-                "jumlah_calon": Pendaftaran.query.filter_by(
-                    lowongan_id=p.lowongan_id
-                ).count(),
+                "jumlah_calon": jumlah_calon_map.get(p.lowongan_id, 0),
             }
             for p in penugasan
             if p.lowongan

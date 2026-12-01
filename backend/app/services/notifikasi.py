@@ -32,7 +32,11 @@ def daftar_notifikasi(user_id, limit=None, only_unread=False):
     if only_unread:
         query = query.filter_by(is_read=False)
     query = query.order_by(Notifikasi.created_at.desc())
-    if limit:
+    if limit is not None:
+        try:
+            limit = max(1, min(int(limit), 100))
+        except (TypeError, ValueError):
+            limit = 100
         query = query.limit(limit)
     return [n.to_dict() for n in query.all()]
 
