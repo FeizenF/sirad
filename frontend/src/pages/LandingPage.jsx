@@ -225,7 +225,7 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div data-reveal className="relative mx-auto w-full max-w-[14rem] sm:max-w-[20rem] lg:max-w-none">
+          <div data-reveal className="relative mx-auto w-full max-w-[18rem] sm:max-w-[20rem] lg:max-w-none">
             <HeroProcessMap />
           </div>
         </div>
@@ -234,7 +234,7 @@ export default function LandingPage() {
           type="button"
           data-hero-fade
           onClick={() => scrollToLandingTarget('alur')}
-          className="group absolute bottom-10 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-2 text-xs font-medium text-white/70 transition-colors hover:text-white"
+          className="group absolute bottom-10 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-2 text-xs font-medium text-white/70 transition-colors hover:text-white sm:inline-flex"
         >
           Gulir ke bawah
           <ChevronDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />

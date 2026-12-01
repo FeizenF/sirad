@@ -767,6 +767,11 @@
     fill: rgb(248 251 255 / 0.9);
   }
 
+  /* Keep the last label inside the 560-unit viewBox. */
+  .hero-map-stage-last {
+    transform: translateX(-12px);
+  }
+
   .hero-map-index {
     font-family: var(--font-mono);
     font-size: 13px;
@@ -787,7 +792,12 @@
     }
 
     .hero-map-label {
-      font-size: 30px;
+      font-size: 20px;
+    }
+
+    /* Shift the last node+label together so the label stays right of its dot. */
+    .hero-map-stage-last {
+      transform: translateX(-30px);
     }
 
     .hero-node-pulse {
@@ -801,19 +811,19 @@
     }
 
     .hero-map-index {
-      font-size: 30px;
+      font-size: 20px;
     }
 
     .hero-map-node-ring {
-      r: 19px;
+      r: 16px;
     }
 
     .hero-map-node-pulse {
-      r: 12px;
+      r: 10px;
     }
 
     .hero-map-node-dot {
-      r: 6px;
+      r: 5px;
     }
 
     .hero-map-base {
@@ -826,6 +836,10 @@
       font-size: 24px;
     }
 
+    .hero-map-stage-last {
+      transform: translateX(-54px);
+    }
+
     .hero-map-index {
       font-size: 22px;
     }
@@ -834,6 +848,10 @@
   @media (min-width: 1024px) and (max-width: 1279px) {
     .hero-map-label {
       font-size: 18px;
+    }
+
+    .hero-map-stage-last {
+      transform: translateX(-18px);
     }
 
     .hero-map-index {
@@ -1644,6 +1662,147 @@
   a.min-h-8,
   button.min-h-8 {
     min-height: var(--touch-min);
+  }
+}
+
+/* Dashboard pages reuse light-only Tailwind utilities and component classes.
+   Remap them inside .dash-app so dark mode does not leave dark text on dark
+   surfaces. Scoped to screen so printed reports keep their light palette. */
+@media screen {
+  [data-theme='dark'] .dash-app .text-slate-900,
+  [data-theme='dark'] .dash-app .text-slate-800 {
+    color: var(--dash-ink) !important;
+  }
+
+  [data-theme='dark'] .dash-app .text-slate-700,
+  [data-theme='dark'] .dash-app .text-slate-600 {
+    color: var(--dash-ink-soft) !important;
+  }
+
+  [data-theme='dark'] .dash-app .text-slate-500,
+  [data-theme='dark'] .dash-app .text-slate-400 {
+    color: var(--dash-ink-muted) !important;
+  }
+
+  /* Colored text on a dark surface needs a light tone. Chips keep their
+     own light fill, so text with a bg- class is left alone. */
+  [data-theme='dark'] .dash-app .text-brand-600:not([class*='bg-']),
+  [data-theme='dark'] .dash-app .text-brand-700:not([class*='bg-']),
+  [data-theme='dark'] .dash-app .text-navy-700:not([class*='bg-']),
+  [data-theme='dark'] .dash-app .text-sky-600:not([class*='bg-']),
+  [data-theme='dark'] .dash-app .text-emerald-600:not([class*='bg-']),
+  [data-theme='dark'] .dash-app .text-amber-600:not([class*='bg-']),
+  [data-theme='dark'] .dash-app .text-red-600:not([class*='bg-']) {
+    color: var(--dash-accent) !important;
+  }
+
+  [data-theme='dark'] .dash-app .error-state {
+    background-color: rgb(69 10 10 / 0.55) !important;
+    border-color: rgb(248 113 113 / 0.3) !important;
+    color: #fecaca !important;
+  }
+
+  /* chart-3 is light in dark mode; the done marker still had white text. */
+  [data-theme='dark'] .dash-app .stage-step-done .stage-step-marker {
+    color: var(--dash-accent-ink) !important;
+  }
+
+  /* Disabled buttons keep a light fill, so their label must stay dark. */
+  [data-theme='dark'] .dash-app button[class*='disabled:bg-']:disabled {
+    color: var(--dash-accent-ink) !important;
+  }
+
+  [data-theme='dark'] .dash-app .bg-white,
+  [data-theme='dark'] .dash-app [class*='bg-white/'],
+  [data-theme='dark'] .dash-app [class*='bg-slate-50/'],
+  [data-theme='dark'] .dash-app [class*='bg-slate-100/'],
+  [data-theme='dark'] .dash-app [class*='bg-slate-200/'],
+  [data-theme='dark'] .dash-app [class*='bg-brand-50/'] {
+    background-color: var(--dash-solid) !important;
+  }
+
+  [data-theme='dark'] .dash-app .bg-slate-50,
+  [data-theme='dark'] .dash-app .bg-slate-100 {
+    background-color: var(--dash-accent-soft) !important;
+  }
+
+  [data-theme='dark'] .dash-app .bg-slate-200,
+  [data-theme='dark'] .dash-app .bg-slate-300,
+  [data-theme='dark'] .dash-app .bg-slate-400 {
+    background-color: var(--dash-ink-muted) !important;
+  }
+
+  [data-theme='dark'] .dash-app .border-slate-200,
+  [data-theme='dark'] .dash-app .border-slate-300,
+  [data-theme='dark'] .dash-app .border-slate-400,
+  [data-theme='dark'] .dash-app .divide-slate-100,
+  [data-theme='dark'] .dash-app .divide-slate-200 {
+    border-color: var(--dash-line) !important;
+  }
+
+  [data-theme='dark'] .dash-app ::placeholder {
+    color: var(--dash-ink-muted) !important;
+  }
+
+  [data-theme='dark'] .dash-app .surface,
+  [data-theme='dark'] .dash-app .metric-strip {
+    background-color: var(--dash-solid) !important;
+    border-color: var(--dash-line) !important;
+  }
+
+  [data-theme='dark'] .dash-app .field-input {
+    background-color: var(--dash-solid) !important;
+    border-color: var(--dash-line) !important;
+    color: var(--dash-ink) !important;
+  }
+
+  [data-theme='dark'] .dash-app .field-label,
+  [data-theme='dark'] .dash-app .metric-label {
+    color: var(--dash-ink-muted) !important;
+  }
+
+  [data-theme='dark'] .dash-app .metric-value,
+  [data-theme='dark'] .dash-app .page-title {
+    color: var(--dash-ink) !important;
+  }
+
+  [data-theme='dark'] .dash-app .table-head {
+    background-color: var(--dash-accent-soft) !important;
+    border-color: var(--dash-line) !important;
+    color: var(--dash-ink-muted) !important;
+  }
+
+  [data-theme='dark'] .dash-app .table-row {
+    border-color: var(--dash-line) !important;
+  }
+
+  [data-theme='dark'] .dash-app .table-row:hover,
+  [data-theme='dark'] .dash-app .data-row:hover {
+    background-color: var(--dash-accent-soft) !important;
+  }
+
+  [data-theme='dark'] .dash-app .stepper-item {
+    border-color: var(--dash-line) !important;
+  }
+
+  [data-theme='dark'] .dash-app .stepper-marker {
+    background-color: var(--dash-solid) !important;
+    border-color: var(--dash-line) !important;
+    color: var(--dash-ink-muted) !important;
+  }
+
+  [data-theme='dark'] .dash-app .stepper-label {
+    color: var(--dash-ink-soft) !important;
+  }
+
+  [data-theme='dark'] .dash-app .status-neutral {
+    background-color: var(--dash-accent-soft) !important;
+    border-color: var(--dash-line) !important;
+    color: var(--dash-ink-soft) !important;
+  }
+
+  [data-theme='dark'] .dash-app .skeleton {
+    background-color: var(--dash-line) !important;
   }
 }
 

@@ -7,7 +7,7 @@ const POSITIONS = [
   { x: 216, y: 348 },
   { x: 286, y: 290 },
   { x: 356, y: 232 },
-  { x: 430, y: 172, labelX: 542, labelAnchor: 'end' },
+  { x: 430, y: 172 },
 ]
 
 const STAGES = TAHAPAN.map((stage, index) => ({ ...stage, ...POSITIONS[index] }))
@@ -161,7 +161,10 @@ export default function HeroProcessMap({ variant = 'hero', className = '' }) {
 
         <g>
           {STAGES.map((stage, index) => (
-            <g key={stage.number}>
+            <g
+              key={stage.number}
+              className={index === STAGES.length - 1 ? 'hero-map-stage-last' : undefined}
+            >
               <circle
                 className="hero-map-node-ring"
                 cx={stage.x}

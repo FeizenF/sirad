@@ -156,7 +156,12 @@ function Sidebar({ menu, open, onClose, user, collapsed, onToggleCollapse, drawe
           open ? 'translate-x-0' : '-translate-x-full',
         )}
       >
-        <div className="flex h-16 items-center justify-between gap-3 border-b border-white/10 px-5">
+        <div
+          className={cn(
+            'flex h-16 items-center justify-between gap-3 border-b border-white/10 px-5',
+            collapsed && 'lg:h-24 lg:flex-col lg:justify-center lg:gap-1 lg:px-2',
+          )}
+        >
           <Link to={`/${user?.role || 'mahasiswa'}`} className="flex min-h-11 min-w-0 items-center gap-3">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] border border-[var(--sidebar-line)] text-[var(--sidebar-ink-strong)]">
               <GraduationCap className="h-4.5 w-4.5" />
@@ -180,7 +185,10 @@ function Sidebar({ menu, open, onClose, user, collapsed, onToggleCollapse, drawe
           </button>
           <button
             type="button"
-            className="hidden h-11 w-11 items-center justify-center text-[var(--sidebar-ink)] hover:bg-[var(--sidebar-active)] lg:inline-flex"
+            className={cn(
+              'hidden h-11 w-11 items-center justify-center text-[var(--sidebar-ink)] hover:bg-[var(--sidebar-active)] lg:inline-flex',
+              collapsed && 'lg:h-8 lg:w-8',
+            )}
             onClick={onToggleCollapse}
             aria-label={collapsed ? 'Perluas sidebar' : 'Perkecil sidebar'}
             aria-expanded={!collapsed}
