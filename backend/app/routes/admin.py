@@ -568,6 +568,11 @@ def delete_lowongan(lowongan_id):
             "Lowongan tidak dapat dihapus karena sudah memiliki pendaftar. Tutup lowongan sebagai gantinya.",
             409,
         )
+    if PengajuanLowongan.query.filter_by(lowongan_id=lowongan.id).first():
+        return fail(
+            "Lowongan tidak dapat dihapus karena berasal dari pengajuan dosen. Tutup lowongan sebagai gantinya.",
+            409,
+        )
     db.session.delete(lowongan)
     db.session.commit()
     return ok(None, "Lowongan berhasil dihapus.")

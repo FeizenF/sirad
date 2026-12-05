@@ -192,6 +192,24 @@ class PengajuanLowonganTests(unittest.TestCase):
         self.assertEqual(rejected.status_code, 409)
         self.assertEqual(Lowongan.query.count(), 1)
 
+    def test_approved_lowongan_cannot_be_deleted(self):
+        data = self.submit()
+        res = self.call(
+            "put",
+            f"/api/admin/pengajuan/{data['id']}/setujui",
+            headers=self.auth(self.admin_token),
+        )
+        self.assertEqual(res.status_code, 200, res.get_json())
+        lowongan_id = res.get_json()["data"]["lowongan_id"]
+
+        res = self.call(
+            "delete",
+            f"/api/admin/lowongan/{lowongan_id}",
+            headers=self.auth(self.admin_token),
+        )
+        self.assertEqual(res.status_code, 409, res.get_json())
+        self.assertIsNotNone(db.session.get(Lowongan, lowongan_id))
+
     def test_role_guards(self):
         res = self.call("get", 
             "/api/dosen/pengajuan", headers=self.auth(self.mhs_token)
