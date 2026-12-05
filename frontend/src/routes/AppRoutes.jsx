@@ -25,6 +25,7 @@ import MahasiswaPage from '../pages/admin/MahasiswaPage'
 import DosenPage from '../pages/admin/DosenPage'
 import AdminLowonganPage from '../pages/admin/LowonganPage'
 import AdminLowonganDetailPage from '../pages/admin/LowonganDetailPage'
+import AdminPengajuanPage from '../pages/admin/PengajuanPage'
 import AdminPendaftaranPage from '../pages/admin/PendaftaranPage'
 import AdminPendaftaranDetailPage from '../pages/admin/PendaftaranDetailPage'
 import AdminSeleksiPage from '../pages/admin/SeleksiPage'
@@ -34,6 +35,7 @@ import UsersPage from '../pages/admin/UsersPage'
 
 import DosenDashboard from '../pages/dosen/Dashboard'
 import TugasPage from '../pages/dosen/TugasPage'
+import DosenPengajuanPage from '../pages/dosen/PengajuanPage'
 import DosenLowonganDetailPage from '../pages/dosen/LowonganDetailPage'
 import DosenPendaftaranDetailPage from '../pages/dosen/PendaftaranDetailPage'
 import PenilaianPage from '../pages/dosen/PenilaianPage'
@@ -85,6 +87,7 @@ export default function AppRoutes() {
           <Route path="dosen" element={<DosenPage />} />
           <Route path="lowongan" element={<AdminLowonganPage />} />
           <Route path="lowongan/:id" element={<AdminLowonganDetailPage />} />
+          <Route path="pengajuan" element={<AdminPengajuanPage />} />
           <Route path="pendaftaran" element={<AdminPendaftaranPage />} />
           <Route path="pendaftaran/:id" element={<AdminPendaftaranDetailPage />} />
           <Route path="seleksi" element={<AdminSeleksiPage />} />
@@ -104,6 +107,7 @@ export default function AppRoutes() {
           }
         >
           <Route index element={<DosenDashboard />} />
+          <Route path="pengajuan" element={<DosenPengajuanPage />} />
           <Route path="tugas" element={<TugasPage />} />
           <Route path="lowongan/:id" element={<DosenLowonganDetailPage />} />
           <Route path="pendaftaran/:id" element={<DosenPendaftaranDetailPage />} />

@@ -8,8 +8,11 @@ from app.models import (
     LowonganDosen,
     Mahasiswa,
     Pendaftaran,
+    PengajuanLowongan,
     Pengumuman,
     Penilaian,
+    PENGAJUAN_STATUS,
+    STATUS_DIAJUKAN,
     STATUS_LABELS,
     STATUS_LOLOS_ADMINISTRASI,
     STATUS_DALAM_PROSES_SELEKSI,
@@ -17,7 +20,7 @@ from app.models import (
     STATUS_TIDAK_LULUS,
     User,
 )
-from app.services.notifikasi import buat_notifikasi
+from app.services.notifikasi import buat_notifikasi, notifikasi_semua_admin
 from app.services.pendaftaran_service import status_boleh_dinilai
 from app.services.statistik import dosen_dashboard
 from app.utils.responses import created, fail, ok, paginate, paginated
@@ -28,6 +31,7 @@ from app.utils.validators import (
     validasi_float,
     validasi_int,
     validasi_pilihan,
+    validasi_tanggal,
     wajib_isi,
 )
 from extensions import db
@@ -65,6 +69,91 @@ def dashboard():
     if not dosen:
         return fail("Profil dosen tidak ditemukan.", 404)
     return ok(dosen_dashboard(dosen))
+
+
+@dosen_bp.get("/pengajuan")
+@dosen_required
+def daftar_pengajuan():
+    dosen = _dosen()
+    if not dosen:
+        return fail("Profil dosen tidak ditemukan.", 404)
+    status = (request.args.get("status") or "").strip()
+    query = PengajuanLowongan.query.filter_by(dosen_id=dosen.id)
+    if status in PENGAJUAN_STATUS:
+        query = query.filter(PengajuanLowongan.status == status)
+    query = query.order_by(PengajuanLowongan.created_at.desc())
+    page = request.args.get("page", 1, type=int)
+    per_page = min(request.args.get("per_page", 10, type=int), 50)
+    return paginated(paginate(query, page, per_page), lambda p: p.to_dict())
+
+
+@dosen_bp.post("/pengajuan")
+@dosen_required
+def create_pengajuan():
+    dosen = _dosen()
+    if not dosen:
+        return fail("Profil dosen tidak ditemukan.", 404)
+    data = get_json(request.get_json(silent=True))
+    wajib_isi(
+        data,
+        {
+            "judul": "Judul",
+            "deskripsi": "Deskripsi",
+            "program_studi": "Program studi",
+            "kuota": "Kuota",
+            "periode_mulai": "Periode mulai",
+            "periode_selesai": "Periode selesai",
+        },
+    )
+    judul = (data.get("judul") or "").strip()
+    if len(judul) < 5:
+        raise ValidationError({"judul": "Judul minimal 5 karakter."})
+    deskripsi = (data.get("deskripsi") or "").strip()
+    if len(deskripsi) < 20:
+        raise ValidationError({"deskripsi": "Deskripsi minimal 20 karakter."})
+    periode_mulai = validasi_tanggal(
+        data["periode_mulai"], "periode_mulai", "Periode mulai"
+    )
+    periode_selesai = validasi_tanggal(
+        data["periode_selesai"], "periode_selesai", "Periode selesai"
+    )
+    if periode_mulai > periode_selesai:
+        raise ValidationError(
+            {"periode_selesai": "Periode selesai tidak boleh sebelum periode mulai."}
+        )
+    pengajuan = PengajuanLowongan(
+        dosen_id=dosen.id,
+        judul=judul,
+        deskripsi=deskripsi,
+        program_studi=(data.get("program_studi") or "").strip(),
+        kuota=validasi_int(data, "kuota", "Kuota", 1, 100),
+        periode_mulai=periode_mulai,
+        periode_selesai=periode_selesai,
+        status=STATUS_DIAJUKAN,
+    )
+    db.session.add(pengajuan)
+    notifikasi_semua_admin(
+        "Pengajuan lowongan baru",
+        f"{dosen.user.nama} mengajukan lowongan \"{judul}\". Tinjau pengajuan untuk menyetujui atau menolak.",
+        "info",
+        link="/admin/pengajuan",
+    )
+    db.session.commit()
+    return created(pengajuan.to_dict(), "Pengajuan lowongan berhasil dikirim.")
+
+
+@dosen_bp.get("/pengajuan/<int:pengajuan_id>")
+@dosen_required
+def detail_pengajuan(pengajuan_id):
+    dosen = _dosen()
+    if not dosen:
+        return fail("Profil dosen tidak ditemukan.", 404)
+    pengajuan = db.session.get(PengajuanLowongan, pengajuan_id)
+    if not pengajuan:
+        return fail("Pengajuan tidak ditemukan.", 404)
+    if pengajuan.dosen_id != dosen.id:
+        return fail("Anda tidak berhak mengakses pengajuan ini.", 403)
+    return ok(pengajuan.to_dict(detail=True))
 
 
 @dosen_bp.get("/lowongan")

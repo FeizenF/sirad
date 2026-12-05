@@ -13,6 +13,12 @@ export const LOWONGAN_STATUS_META = {
   ditutup: { label: 'Ditutup', tone: 'danger' },
 }
 
+export const PENGAJUAN_STATUS_META = {
+  diajukan: { label: 'Menunggu Tinjauan', tone: 'warning' },
+  disetujui: { label: 'Disetujui', tone: 'success' },
+  ditolak: { label: 'Ditolak', tone: 'danger' },
+}
+
 export const REKOMENDASI_META = {
   direkomendasikan: { label: 'Direkomendasikan', tone: 'success' },
   dipertimbangkan: { label: 'Dipertimbangkan', tone: 'warning' },

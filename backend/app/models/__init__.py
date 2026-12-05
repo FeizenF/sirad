@@ -22,6 +22,13 @@ from app.models.pendaftaran import (
     STATUS_LULUS,
     STATUS_TIDAK_LULUS,
 )
+from app.models.pengajuan import (
+    PengajuanLowongan,
+    PENGAJUAN_STATUS,
+    STATUS_DIAJUKAN,
+    STATUS_DISETUJUI,
+    STATUS_DITOLAK,
+)
 from app.models.penilaian import (
     Penilaian,
     Seleksi,
@@ -71,6 +78,11 @@ __all__ = [
     "STATUS_DALAM_PROSES_SELEKSI",
     "STATUS_LULUS",
     "STATUS_TIDAK_LULUS",
+    "PengajuanLowongan",
+    "PENGAJUAN_STATUS",
+    "STATUS_DIAJUKAN",
+    "STATUS_DISETUJUI",
+    "STATUS_DITOLAK",
     "Penilaian",
     "Seleksi",
     "Pengumuman",

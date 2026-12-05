@@ -10,6 +10,7 @@ import {
   ChevronsLeft,
   ChevronsRight,
   ClipboardCheck,
+  ClipboardList,
   FileSearch,
   FileText,
   GraduationCap,
@@ -48,6 +49,7 @@ const ICONS = {
   akun: Settings,
   tugas: FileSearch,
   penilaian: ClipboardCheck,
+  pengajuan: ClipboardList,
 }
 
 const MENUS = {
@@ -67,6 +69,7 @@ const MENUS = {
     { section: 'Menu Utama', items: [
       { label: 'Beranda', to: '/admin', end: true, icon: 'dashboard' },
       { label: 'Lowongan', to: '/admin/lowongan', icon: 'lowongan' },
+      { label: 'Pengajuan', to: '/admin/pengajuan', icon: 'pengajuan' },
       { label: 'Pendaftaran', to: '/admin/pendaftaran', icon: 'pendaftaran' },
       { label: 'Seleksi', to: '/admin/seleksi', icon: 'seleksi' },
       { label: 'Pengumuman', to: '/admin/pengumuman', icon: 'pengumuman' },
@@ -85,6 +88,7 @@ const MENUS = {
   dosen: [
     { section: 'Menu Utama', items: [
       { label: 'Beranda', to: '/dosen', end: true, icon: 'dashboard' },
+      { label: 'Pengajuan Lowongan', to: '/dosen/pengajuan', icon: 'pengajuan' },
       { label: 'Tugas Seleksi', to: '/dosen/tugas', icon: 'tugas' },
       { label: 'Riwayat Penilaian', to: '/dosen/penilaian', icon: 'penilaian' },
       { label: 'Hasil Seleksi', to: '/dosen/hasil', icon: 'hasil' },

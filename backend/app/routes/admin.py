@@ -8,13 +8,18 @@ from app.models import (
     LowonganDosen,
     Mahasiswa,
     Pendaftaran,
+    PengajuanLowongan,
     Pengumuman,
     Penilaian,
     Persyaratan,
     Seleksi,
+    PENGAJUAN_STATUS,
     STATUS_AKTIF,
     STATUS_BERKAS_TIDAK_LENGKAP,
     STATUS_DALAM_PROSES_SELEKSI,
+    STATUS_DIAJUKAN,
+    STATUS_DISETUJUI,
+    STATUS_DITOLAK,
     STATUS_DITUTUP,
     STATUS_DRAFT,
     STATUS_LABELS,
@@ -681,6 +686,118 @@ def assign_dosen(lowongan_id):
     return ok(
         [d.to_dict() for d in dosen_list], "Penugasan dosen berhasil diperbarui."
     )
+
+
+# ---------------------------------------------------------------------------
+# Pengajuan lowongan dosen
+# ---------------------------------------------------------------------------
+
+
+@admin_bp.get("/pengajuan")
+@admin_required
+def list_pengajuan():
+    search = (request.args.get("search") or "").strip()
+    status = (request.args.get("status") or "").strip()
+    query = PengajuanLowongan.query.join(Dosen).join(User)
+    if search:
+        pola = f"%{search}%"
+        query = query.filter(
+            or_(
+                PengajuanLowongan.judul.ilike(pola),
+                PengajuanLowongan.program_studi.ilike(pola),
+                User.nama.ilike(pola),
+            )
+        )
+    if status in PENGAJUAN_STATUS:
+        query = query.filter(PengajuanLowongan.status == status)
+    query = query.order_by(PengajuanLowongan.created_at.desc())
+    page = request.args.get("page", 1, type=int)
+    per_page = min(request.args.get("per_page", 10, type=int), 100)
+    return paginated(paginate(query, page, per_page), lambda p: p.to_dict())
+
+
+@admin_bp.get("/pengajuan/<int:pengajuan_id>")
+@admin_required
+def detail_pengajuan(pengajuan_id):
+    pengajuan = db.session.get(PengajuanLowongan, pengajuan_id)
+    if not pengajuan:
+        return fail("Pengajuan tidak ditemukan.", 404)
+    return ok(pengajuan.to_dict(detail=True))
+
+
+def _kunci_pengajuan(pengajuan_id):
+    query = PengajuanLowongan.query.filter_by(id=pengajuan_id)
+    if db.session.get_bind().dialect.name != "sqlite":
+        query = query.with_for_update()
+    return query.first()
+
+
+@admin_bp.put("/pengajuan/<int:pengajuan_id>/setujui")
+@admin_required
+def setujui_pengajuan(pengajuan_id):
+    pengajuan = _kunci_pengajuan(pengajuan_id)
+    if not pengajuan:
+        return fail("Pengajuan tidak ditemukan.", 404)
+    if pengajuan.status != STATUS_DIAJUKAN:
+        return fail("Pengajuan ini sudah diproses.", 409)
+    if pengajuan.periode_mulai > pengajuan.periode_selesai:
+        return fail("Periode pengajuan tidak valid.", 409)
+    lowongan = Lowongan(
+        kode_lowongan=_generate_kode(),
+        judul=pengajuan.judul,
+        deskripsi=pengajuan.deskripsi,
+        program_studi=pengajuan.program_studi,
+        kuota=pengajuan.kuota,
+        periode_mulai=pengajuan.periode_mulai,
+        periode_selesai=pengajuan.periode_selesai,
+        status=STATUS_AKTIF,
+        created_by=current_user().id,
+    )
+    db.session.add(lowongan)
+    db.session.flush()
+    pengajuan.status = STATUS_DISETUJUI
+    pengajuan.lowongan_id = lowongan.id
+    pengajuan.reviewed_by = current_user().id
+    pengajuan.reviewed_at = utcnow()
+    buat_notifikasi(
+        pengajuan.dosen.user_id,
+        "Pengajuan lowongan disetujui",
+        f"Pengajuan \"{pengajuan.judul}\" disetujui dan dipublikasikan sebagai lowongan {lowongan.kode_lowongan}.",
+        "success",
+        link="/dosen/pengajuan",
+    )
+    db.session.commit()
+    return ok(
+        pengajuan.to_dict(detail=True),
+        "Pengajuan disetujui dan lowongan berhasil dipublikasikan.",
+    )
+
+
+@admin_bp.put("/pengajuan/<int:pengajuan_id>/tolak")
+@admin_required
+def tolak_pengajuan(pengajuan_id):
+    data = get_json(request.get_json(silent=True))
+    alasan = (data.get("alasan_penolakan") or "").strip()
+    if not alasan:
+        raise ValidationError({"alasan_penolakan": "Alasan penolakan wajib diisi."})
+    pengajuan = _kunci_pengajuan(pengajuan_id)
+    if not pengajuan:
+        return fail("Pengajuan tidak ditemukan.", 404)
+    if pengajuan.status != STATUS_DIAJUKAN:
+        return fail("Pengajuan ini sudah diproses.", 409)
+    pengajuan.status = STATUS_DITOLAK
+    pengajuan.alasan_penolakan = alasan
+    pengajuan.reviewed_by = current_user().id
+    pengajuan.reviewed_at = utcnow()
+    buat_notifikasi(
+        pengajuan.dosen.user_id,
+        "Pengajuan lowongan ditolak",
+        f"Pengajuan \"{pengajuan.judul}\" ditolak. Alasan: {alasan}",
+        "warning",
+        link="/dosen/pengajuan",
+    )
+    db.session.commit()
+    return ok(pengajuan.to_dict(detail=True), "Pengajuan berhasil ditolak.")
 
 
 # ---------------------------------------------------------------------------

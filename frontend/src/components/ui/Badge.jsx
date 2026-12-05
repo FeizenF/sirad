@@ -1,5 +1,6 @@
 import {
   LOWONGAN_STATUS_META,
+  PENGAJUAN_STATUS_META,
   REKOMENDASI_META,
   SELEKSI_STATUS_META,
   cn,
@@ -62,6 +63,18 @@ export function StatusBadge({ status, dot = true }) {
 
 export function LowonganStatusBadge({ status }) {
   const meta = LOWONGAN_STATUS_META[status] || {
+    label: status || '-',
+    tone: 'neutral',
+  }
+  return (
+    <Badge tone={meta.tone} dot>
+      {meta.label}
+    </Badge>
+  )
+}
+
+export function PengajuanStatusBadge({ status }) {
+  const meta = PENGAJUAN_STATUS_META[status] || {
     label: status || '-',
     tone: 'neutral',
   }
