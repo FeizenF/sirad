@@ -13,7 +13,6 @@ export const adminService = {
   deleteDosen: (id) => api.delete(`/admin/dosen/${id}`).then((res) => res.data),
   lowongan: (params) => api.get('/admin/lowongan', { params }).then((res) => res.data),
   pengajuan: (params) => api.get('/admin/pengajuan', { params }).then((res) => res.data),
-  detailPengajuan: (id) => api.get(`/admin/pengajuan/${id}`).then((res) => res.data),
   setujuiPengajuan: (id) =>
     api.put(`/admin/pengajuan/${id}/setujui`).then((res) => res.data),
   tolakPengajuan: (id, payload) =>

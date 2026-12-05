@@ -3,7 +3,6 @@ import api from './api'
 export const dosenService = {
   dashboard: () => api.get('/dosen/dashboard').then((res) => res.data),
   pengajuan: (params) => api.get('/dosen/pengajuan', { params }).then((res) => res.data),
-  detailPengajuan: (id) => api.get(`/dosen/pengajuan/${id}`).then((res) => res.data),
   createPengajuan: (payload) =>
     api.post('/dosen/pengajuan', payload).then((res) => res.data),
   lowongan: (params) => api.get('/dosen/lowongan', { params }).then((res) => res.data),
