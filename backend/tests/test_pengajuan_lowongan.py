@@ -5,7 +5,7 @@ from datetime import date, timedelta
 import app.routes.auth as auth
 from flask import g
 from app import create_app
-from app.models import Dosen, Lowongan, Mahasiswa, PengajuanLowongan, User
+from app.models import Dosen, Lowongan, Mahasiswa, PengajuanLowongan, User, utcnow
 from extensions import db
 
 
@@ -219,6 +219,104 @@ class PengajuanLowonganTests(unittest.TestCase):
         )
         self.assertEqual(res.status_code, 409, res.get_json())
         self.assertIsNotNone(db.session.get(Dosen, self.dosen.id))
+
+    def test_duplicate_generated_code_is_retried_on_approval(self):
+        import app.routes.admin as admin
+
+        kode_bentrok = f"AD-{utcnow().year}-001"
+        db.session.add(
+            Lowongan(
+                kode_lowongan=kode_bentrok,
+                judul="Lowongan yang sudah ada",
+                deskripsi="Lowongan lama untuk memicu kode duplikat.",
+                program_studi="Informatika",
+                kuota=1,
+                periode_mulai=date.today(),
+                periode_selesai=date.today() + timedelta(days=30),
+                status="aktif",
+            )
+        )
+        db.session.commit()
+
+        data = self.submit()
+        calls = {"n": 0}
+        real = admin._generate_kode
+
+        def fake_generate():
+            calls["n"] += 1
+            if calls["n"] == 1:
+                return kode_bentrok
+            return f"AD-{utcnow().year}-099"
+
+        admin._generate_kode = fake_generate
+        try:
+            res = self.call(
+                "put",
+                f"/api/admin/pengajuan/{data['id']}/setujui",
+                headers=self.auth(self.admin_token),
+            )
+        finally:
+            admin._generate_kode = real
+
+        self.assertEqual(res.status_code, 200, res.get_json())
+        self.assertEqual(calls["n"], 2)
+        pengajuan = db.session.get(PengajuanLowongan, data["id"])
+        self.assertEqual(
+            pengajuan.lowongan.kode_lowongan, f"AD-{utcnow().year}-099"
+        )
+
+    def test_duplicate_generated_code_is_retried_on_create(self):
+        import app.routes.admin as admin
+
+        kode_bentrok = f"AD-{utcnow().year}-001"
+        db.session.add(
+            Lowongan(
+                kode_lowongan=kode_bentrok,
+                judul="Lowongan yang sudah ada",
+                deskripsi="Lowongan lama untuk memicu kode duplikat.",
+                program_studi="Informatika",
+                kuota=1,
+                periode_mulai=date.today(),
+                periode_selesai=date.today() + timedelta(days=30),
+                status="aktif",
+            )
+        )
+        db.session.commit()
+
+        calls = {"n": 0}
+        real = admin._generate_kode
+
+        def fake_generate():
+            calls["n"] += 1
+            if calls["n"] == 1:
+                return kode_bentrok
+            return f"AD-{utcnow().year}-099"
+
+        admin._generate_kode = fake_generate
+        try:
+            res = self.call(
+                "post",
+                "/api/admin/lowongan",
+                headers=self.auth(self.admin_token),
+                json={
+                    "judul": "Asisten Dosen Jaringan",
+                    "deskripsi": "Membantu pengajaran mata kuliah jaringan komputer.",
+                    "program_studi": "Informatika",
+                    "kuota": 1,
+                    "periode_mulai": date.today().isoformat(),
+                    "periode_selesai": (
+                        date.today() + timedelta(days=30)
+                    ).isoformat(),
+                },
+            )
+        finally:
+            admin._generate_kode = real
+
+        self.assertEqual(res.status_code, 201, res.get_json())
+        self.assertEqual(calls["n"], 2)
+        self.assertEqual(
+            res.get_json()["data"]["kode_lowongan"], f"AD-{utcnow().year}-099"
+        )
 
     def test_role_guards(self):
         res = self.call("get", 

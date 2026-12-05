@@ -1,5 +1,6 @@
 from flask import Blueprint, request
 from sqlalchemy import or_
+from sqlalchemy.exc import IntegrityError
 
 from app.models import (
     Dosen,
@@ -108,6 +109,21 @@ def _generate_kode():
         nomor += 1
         kode = f"{prefix}{nomor:03d}"
     return kode
+
+
+def _tambahkan_lowongan_kode_unik(lowongan):
+    """Add a lowongan, retrying with a new code if a concurrent request took it."""
+    for attempt in range(5):
+        lowongan.kode_lowongan = _generate_kode()
+        lowongan.id = None
+        try:
+            with db.session.begin_nested():
+                db.session.add(lowongan)
+                db.session.flush()
+            return lowongan
+        except IntegrityError:
+            if attempt == 4:
+                raise
 
 
 @admin_bp.get("/dashboard")
@@ -520,9 +536,11 @@ def create_lowongan():
             "periode_selesai": "Periode selesai",
         },
     )
+    kode = (data.get("kode_lowongan") or "").strip().upper()
+    if kode and Lowongan.query.filter_by(kode_lowongan=kode).first():
+        raise ValidationError({"kode_lowongan": "Kode lowongan sudah digunakan."})
     lowongan = Lowongan(
-        kode_lowongan=(data.get("kode_lowongan") or "").strip().upper()
-        or _generate_kode(),
+        kode_lowongan=kode,
         judul="",
         deskripsi="",
         program_studi="",
@@ -532,10 +550,11 @@ def create_lowongan():
         status=STATUS_DRAFT,
         created_by=current_user().id,
     )
-    if Lowongan.query.filter_by(kode_lowongan=lowongan.kode_lowongan).first():
-        raise ValidationError({"kode_lowongan": "Kode lowongan sudah digunakan."})
     _simpan_lowongan(lowongan, data)
-    db.session.add(lowongan)
+    if kode:
+        db.session.add(lowongan)
+    else:
+        _tambahkan_lowongan_kode_unik(lowongan)
     db.session.commit()
     return created(lowongan.to_dict(detail=True), "Lowongan berhasil dibuat.")
 
@@ -753,7 +772,7 @@ def setujui_pengajuan(pengajuan_id):
     if pengajuan.periode_mulai > pengajuan.periode_selesai:
         return fail("Periode pengajuan tidak valid.", 409)
     lowongan = Lowongan(
-        kode_lowongan=_generate_kode(),
+        kode_lowongan="",
         judul=pengajuan.judul,
         deskripsi=pengajuan.deskripsi,
         program_studi=pengajuan.program_studi,
@@ -763,8 +782,7 @@ def setujui_pengajuan(pengajuan_id):
         status=STATUS_AKTIF,
         created_by=current_user().id,
     )
-    db.session.add(lowongan)
-    db.session.flush()
+    _tambahkan_lowongan_kode_unik(lowongan)
     pengajuan.status = STATUS_DISETUJUI
     pengajuan.lowongan_id = lowongan.id
     pengajuan.reviewed_by = current_user().id
