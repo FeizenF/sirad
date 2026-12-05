@@ -214,7 +214,7 @@ browser. Screenshot dihasilkan sebagai artefak pendamping, tetapi tidak
 dijadikan klaim inspeksi visual manual.
 
 Regresi API dijalankan ulang setelah perubahan UI: **54/54 skenario PASS** (sesi sebelumnya).
-Verifikasi final readiness (sesi ini): blackbox **72/72 PASS** pada MySQL test DB fresh + migrate + seed, unit backend **41/41 PASS**, frontend `npm run build` PASS, `npm audit` 0 vulnerabilities.
+Verifikasi final readiness (sesi ini): blackbox **72/72 PASS** pada MySQL test DB fresh + migrate + seed, unit backend **53/53 PASS** (termasuk `backend/tests/test_pengajuan_lowongan.py` untuk alur pengajuan lowongan), frontend `npm run build` PASS, `npm audit` 0 vulnerabilities.
 
 ### 6.1 Catatan Redesain Antarmuka
 
