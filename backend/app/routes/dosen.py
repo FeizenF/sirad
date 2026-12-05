@@ -78,7 +78,13 @@ def daftar_pengajuan():
     if not dosen:
         return fail("Profil dosen tidak ditemukan.", 404)
     status = (request.args.get("status") or "").strip()
-    query = PengajuanLowongan.query.filter_by(dosen_id=dosen.id)
+    query = (
+        PengajuanLowongan.query.options(
+            selectinload(PengajuanLowongan.dosen).selectinload(Dosen.user),
+            selectinload(PengajuanLowongan.lowongan),
+        )
+        .filter_by(dosen_id=dosen.id)
+    )
     if status in PENGAJUAN_STATUS:
         query = query.filter(PengajuanLowongan.status == status)
     query = query.order_by(PengajuanLowongan.created_at.desc())

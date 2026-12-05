@@ -1,6 +1,7 @@
 from flask import Blueprint, request
 from sqlalchemy import or_
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import selectinload
 
 from app.models import (
     Dosen,
@@ -734,7 +735,14 @@ def assign_dosen(lowongan_id):
 def list_pengajuan():
     search = (request.args.get("search") or "").strip()
     status = (request.args.get("status") or "").strip()
-    query = PengajuanLowongan.query.join(Dosen).join(User)
+    query = (
+        PengajuanLowongan.query.options(
+            selectinload(PengajuanLowongan.dosen).selectinload(Dosen.user),
+            selectinload(PengajuanLowongan.lowongan),
+        )
+        .join(Dosen)
+        .join(User)
+    )
     if search:
         pola = f"%{search}%"
         query = query.filter(
