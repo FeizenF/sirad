@@ -97,6 +97,7 @@ export default function PengajuanPage() {
       })
       toast.success('Pengajuan lowongan berhasil dikirim dan menunggu tinjauan admin.')
       setModalOpen(false)
+      setStatus('')
       setPage(1)
       reload()
     } catch (err) {
