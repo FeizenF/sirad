@@ -811,15 +811,15 @@ def setujui_pengajuan(pengajuan_id):
 @admin_bp.put("/pengajuan/<int:pengajuan_id>/tolak")
 @admin_required
 def tolak_pengajuan(pengajuan_id):
-    data = get_json(request.get_json(silent=True))
-    alasan = (data.get("alasan_penolakan") or "").strip()
-    if not alasan:
-        raise ValidationError({"alasan_penolakan": "Alasan penolakan wajib diisi."})
     pengajuan = _kunci_pengajuan(pengajuan_id)
     if not pengajuan:
         return fail("Pengajuan tidak ditemukan.", 404)
     if pengajuan.status != STATUS_DIAJUKAN:
         return fail("Pengajuan ini sudah diproses.", 409)
+    data = get_json(request.get_json(silent=True))
+    alasan = (data.get("alasan_penolakan") or "").strip()
+    if not alasan:
+        raise ValidationError({"alasan_penolakan": "Alasan penolakan wajib diisi."})
     pengajuan.status = STATUS_DITOLAK
     pengajuan.alasan_penolakan = alasan
     pengajuan.reviewed_by = current_user().id

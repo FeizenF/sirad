@@ -370,6 +370,23 @@ class PengajuanLowonganTests(unittest.TestCase):
         self.assertEqual(res.status_code, 422, res.get_json())
         self.assertIn("program_studi", res.get_json()["errors"])
 
+    def test_reject_after_approval_returns_409_before_reason_validation(self):
+        data = self.submit()
+        res = self.call(
+            "put",
+            f"/api/admin/pengajuan/{data['id']}/setujui",
+            headers=self.auth(self.admin_token),
+        )
+        self.assertEqual(res.status_code, 200, res.get_json())
+
+        res = self.call(
+            "put",
+            f"/api/admin/pengajuan/{data['id']}/tolak",
+            headers=self.auth(self.admin_token),
+            json={},
+        )
+        self.assertEqual(res.status_code, 409, res.get_json())
+
     def test_role_guards(self):
         res = self.call("get", 
             "/api/dosen/pengajuan", headers=self.auth(self.mhs_token)
