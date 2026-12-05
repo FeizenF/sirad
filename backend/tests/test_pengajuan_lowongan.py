@@ -240,10 +240,12 @@ class PengajuanLowonganTests(unittest.TestCase):
 
         data = self.submit()
         calls = {"n": 0}
+        reads = []
         real = admin._generate_kode
 
-        def fake_generate():
+        def fake_generate(*args, **kwargs):
             calls["n"] += 1
+            reads.append(kwargs.get("current_read", False))
             if calls["n"] == 1:
                 return kode_bentrok
             return f"AD-{utcnow().year}-099"
@@ -260,6 +262,7 @@ class PengajuanLowonganTests(unittest.TestCase):
 
         self.assertEqual(res.status_code, 200, res.get_json())
         self.assertEqual(calls["n"], 2)
+        self.assertEqual(reads, [False, True])
         pengajuan = db.session.get(PengajuanLowongan, data["id"])
         self.assertEqual(
             pengajuan.lowongan.kode_lowongan, f"AD-{utcnow().year}-099"
@@ -284,10 +287,12 @@ class PengajuanLowonganTests(unittest.TestCase):
         db.session.commit()
 
         calls = {"n": 0}
+        reads = []
         real = admin._generate_kode
 
-        def fake_generate():
+        def fake_generate(*args, **kwargs):
             calls["n"] += 1
+            reads.append(kwargs.get("current_read", False))
             if calls["n"] == 1:
                 return kode_bentrok
             return f"AD-{utcnow().year}-099"
@@ -314,6 +319,7 @@ class PengajuanLowonganTests(unittest.TestCase):
 
         self.assertEqual(res.status_code, 201, res.get_json())
         self.assertEqual(calls["n"], 2)
+        self.assertEqual(reads, [False, True])
         self.assertEqual(
             res.get_json()["data"]["kode_lowongan"], f"AD-{utcnow().year}-099"
         )

@@ -89,14 +89,15 @@ def _pengumuman_published(lowongan_id):
     )
 
 
-def _generate_kode():
+def _generate_kode(current_read=False):
     year = utcnow().year
     prefix = f"AD-{year}-"
-    terakhir = (
-        Lowongan.query.filter(Lowongan.kode_lowongan.like(f"{prefix}%"))
-        .order_by(Lowongan.kode_lowongan.desc())
-        .first()
-    )
+    query = Lowongan.query.filter(Lowongan.kode_lowongan.like(f"{prefix}%"))
+    if current_read:
+        # MySQL REPEATABLE READ keeps the old snapshot after a duplicate-key
+        # rollback, so a retry must use a locking (current) read.
+        query = query.with_for_update()
+    terakhir = query.order_by(Lowongan.kode_lowongan.desc()).first()
     nomor = 1
     if terakhir:
         try:
@@ -115,7 +116,7 @@ def _generate_kode():
 def _tambahkan_lowongan_kode_unik(lowongan):
     """Add a lowongan, retrying with a new code if a concurrent request took it."""
     for attempt in range(5):
-        lowongan.kode_lowongan = _generate_kode()
+        lowongan.kode_lowongan = _generate_kode(current_read=attempt > 0)
         lowongan.id = None
         try:
             with db.session.begin_nested():
