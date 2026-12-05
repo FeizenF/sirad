@@ -410,6 +410,11 @@ def delete_dosen(dosen_id):
             "Dosen tidak dapat dihapus karena memiliki penugasan atau penilaian. Nonaktifkan akun sebagai gantinya.",
             409,
         )
+    if PengajuanLowongan.query.filter_by(dosen_id=dosen.id).first():
+        return fail(
+            "Dosen tidak dapat dihapus karena memiliki riwayat pengajuan lowongan. Nonaktifkan akun sebagai gantinya.",
+            409,
+        )
     user = dosen.user
     db.session.delete(user)
     db.session.commit()

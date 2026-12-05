@@ -245,7 +245,7 @@ export default function DosenPage() {
         onClose={() => setPendingDelete(null)}
         onConfirm={handleDelete}
         title="Hapus akun dosen"
-        description={`Akun "${pendingDelete?.nama || ''}" akan dihapus permanen. Dosen dengan penugasan atau penilaian tidak dapat dihapus; nonaktifkan sebagai gantinya.`}
+        description={`Akun "${pendingDelete?.nama || ''}" akan dihapus permanen. Dosen dengan penugasan, penilaian, atau riwayat pengajuan lowongan tidak dapat dihapus; nonaktifkan sebagai gantinya.`}
         confirmLabel="Hapus akun"
         loading={deleting}
       />
