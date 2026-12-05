@@ -487,6 +487,8 @@ def _simpan_lowongan(lowongan, data):
         judul = (data.get("judul") or "").strip()
         if len(judul) < 5:
             raise ValidationError({"judul": "Judul minimal 5 karakter."})
+        if len(judul) > 180:
+            raise ValidationError({"judul": "Judul maksimal 180 karakter."})
         lowongan.judul = judul
     if "deskripsi" in data:
         deskripsi = (data.get("deskripsi") or "").strip()
@@ -494,9 +496,14 @@ def _simpan_lowongan(lowongan, data):
             raise ValidationError({"deskripsi": "Deskripsi minimal 20 karakter."})
         lowongan.deskripsi = deskripsi
     if "program_studi" in data:
-        if not (data.get("program_studi") or "").strip():
+        program_studi = (data.get("program_studi") or "").strip()
+        if not program_studi:
             raise ValidationError({"program_studi": "Program studi wajib diisi."})
-        lowongan.program_studi = data["program_studi"].strip()
+        if len(program_studi) > 100:
+            raise ValidationError(
+                {"program_studi": "Program studi maksimal 100 karakter."}
+            )
+        lowongan.program_studi = program_studi
     if "kuota" in data:
         lowongan.kuota = validasi_int(data, "kuota", "Kuota", 1, 100)
     if "periode_mulai" in data:

@@ -108,9 +108,16 @@ def create_pengajuan():
     judul = (data.get("judul") or "").strip()
     if len(judul) < 5:
         raise ValidationError({"judul": "Judul minimal 5 karakter."})
+    if len(judul) > 180:
+        raise ValidationError({"judul": "Judul maksimal 180 karakter."})
     deskripsi = (data.get("deskripsi") or "").strip()
     if len(deskripsi) < 20:
         raise ValidationError({"deskripsi": "Deskripsi minimal 20 karakter."})
+    program_studi = (data.get("program_studi") or "").strip()
+    if len(program_studi) > 100:
+        raise ValidationError(
+            {"program_studi": "Program studi maksimal 100 karakter."}
+        )
     periode_mulai = validasi_tanggal(
         data["periode_mulai"], "periode_mulai", "Periode mulai"
     )
@@ -125,7 +132,7 @@ def create_pengajuan():
         dosen_id=dosen.id,
         judul=judul,
         deskripsi=deskripsi,
-        program_studi=(data.get("program_studi") or "").strip(),
+        program_studi=program_studi,
         kuota=validasi_int(data, "kuota", "Kuota", 1, 100),
         periode_mulai=periode_mulai,
         periode_selesai=periode_selesai,

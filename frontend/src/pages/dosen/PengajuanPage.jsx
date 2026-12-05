@@ -246,6 +246,7 @@ export default function PengajuanPage() {
             onChange={setField('judul')}
             error={errors.judul}
             placeholder="Asisten Dosen Mata Kuliah Struktur Data"
+            maxLength={180}
             required
           />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -255,6 +256,7 @@ export default function PengajuanPage() {
               onChange={setField('program_studi')}
               error={errors.program_studi}
               placeholder="Teknik Informatika"
+              maxLength={100}
               required
             />
             <Input

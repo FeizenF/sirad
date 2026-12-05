@@ -318,6 +318,58 @@ class PengajuanLowonganTests(unittest.TestCase):
             res.get_json()["data"]["kode_lowongan"], f"AD-{utcnow().year}-099"
         )
 
+    def test_submit_rejects_overlong_fields(self):
+        payload = self.payload()
+        payload["judul"] = "A" * 181
+        res = self.call(
+            "post",
+            "/api/dosen/pengajuan",
+            headers=self.auth(self.dosen_token),
+            json=payload,
+        )
+        self.assertEqual(res.status_code, 422, res.get_json())
+        self.assertIn("judul", res.get_json()["errors"])
+
+        payload = self.payload()
+        payload["program_studi"] = "B" * 101
+        res = self.call(
+            "post",
+            "/api/dosen/pengajuan",
+            headers=self.auth(self.dosen_token),
+            json=payload,
+        )
+        self.assertEqual(res.status_code, 422, res.get_json())
+        self.assertIn("program_studi", res.get_json()["errors"])
+
+    def test_admin_lowongan_rejects_overlong_fields(self):
+        base = {
+            "judul": "Asisten Dosen Jaringan",
+            "deskripsi": "Membantu pengajaran mata kuliah jaringan komputer.",
+            "program_studi": "Informatika",
+            "kuota": 1,
+            "periode_mulai": date.today().isoformat(),
+            "periode_selesai": (date.today() + timedelta(days=30)).isoformat(),
+        }
+        payload = {**base, "judul": "A" * 181}
+        res = self.call(
+            "post",
+            "/api/admin/lowongan",
+            headers=self.auth(self.admin_token),
+            json=payload,
+        )
+        self.assertEqual(res.status_code, 422, res.get_json())
+        self.assertIn("judul", res.get_json()["errors"])
+
+        payload = {**base, "program_studi": "B" * 101}
+        res = self.call(
+            "post",
+            "/api/admin/lowongan",
+            headers=self.auth(self.admin_token),
+            json=payload,
+        )
+        self.assertEqual(res.status_code, 422, res.get_json())
+        self.assertIn("program_studi", res.get_json()["errors"])
+
     def test_role_guards(self):
         res = self.call("get", 
             "/api/dosen/pengajuan", headers=self.auth(self.mhs_token)

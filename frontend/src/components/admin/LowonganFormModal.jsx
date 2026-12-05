@@ -141,6 +141,7 @@ export default function LowonganFormModal({ open, onClose, lowongan, onSaved }) 
             onChange={setField('program_studi')}
             error={errors.program_studi}
             placeholder="Teknik Informatika"
+            maxLength={100}
             required
           />
         </div>
@@ -150,6 +151,7 @@ export default function LowonganFormModal({ open, onClose, lowongan, onSaved }) 
           onChange={setField('judul')}
           error={errors.judul}
           placeholder="Asisten Dosen Mata Kuliah Struktur Data"
+          maxLength={180}
           required
         />
         <Textarea
